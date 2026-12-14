@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Gancho</title></head><body>
+<template id="s1_gancho">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #hk-bg { position: absolute; inset: -40px; background-image: url('assets/media/bg-barra.jpg'); background-size: cover; background-position: center 45%; filter: brightness(0.36) contrast(1.08); }
+    #hk-veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,12,0.9) 0%, rgba(10,8,12,0.52) 48%, rgba(10,8,12,0.94) 100%), radial-gradient(circle at 65% 45%, rgba(110,12,43,0.48) 0%, transparent 65%); }
+    #hk-eyebrow { position: absolute; left: 74px; right: 198px; top: 282px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
+    #hk-tit { position: absolute; left: 74px; right: 198px; font-family: var(--font-display); font-weight: 800; font-size: 74px; line-height: 0.98; letter-spacing: -0.03em; color: #F7F5F2; }
+    #hk-tit .oro { display: block; color: #F0C96F; margin-top: 8px; }
+    #hk-sub { position: absolute; left: 74px; right: 198px; font-family: var(--font-body); font-weight: 600; font-size: 32px; line-height: 1.3; color: rgba(247,245,242,0.88); }
+    
+    #hk-tit { top: 356px; text-align: left; }
+    #hk-sub { top: 575px; text-align: left; }
+    #hk-tachado { position: absolute; left: 74px; right: 198px; top: 695px; padding: 20px 24px; background: rgba(110,12,43,0.28); border: 1.5px solid rgba(255,90,130,0.45); border-radius: 18px; }
+    .hk-old { font-family: var(--font-display); font-weight: 700; font-size: 34px; color: rgba(247,245,242,0.85); }
+    #hk-linea { position: absolute; left: 18px; right: 18px; top: 50%; height: 5px; background: #FF5A82; transform-origin: left center; }
+    #hk-card { position: absolute; left: 74px; right: 198px; top: 825px; display: flex; flex-wrap: wrap; gap: 14px; }
+    .hk-chip { padding: 14px 24px; border-radius: 999px; background: rgba(16,12,18,0.94); border: 2px solid #D9B25C; font-family: var(--font-display); font-weight: 800; font-size: 29px; color: #F0C96F; }
+  </style>
+  <div id="root" data-composition-id="s1_gancho" data-width="1080" data-height="1920">
+    <div id="hk-bg" data-layout-allow-overflow></div>
+    <div id="hk-veil"></div>
+    <div id="hk-eyebrow" data-layout-allow-occlusion>Agencia DKitchen · Sin humo</div>
+    <div id="hk-tit" data-layout-allow-occlusion><span>NO ES UN CURSO.</span><span class="oro">ES EL MOTOR.</span></div>
+    <div id="hk-sub" data-layout-allow-occlusion>Monta apps reales de pedidos para restaurantes</div>
+    
+    <div id="hk-tachado" data-layout-allow-occlusion>
+      <span class="hk-old">Promesas vacías · Cursos teóricos</span>
+      <div id="hk-linea"></div>
+    </div>
+    <div id="hk-card" data-layout-allow-occlusion>
+      <div class="hk-chip">Fábrica real de apps</div>
+      <div class="hk-chip">Tu propio Stripe</div>
+      <div class="hk-chip">15 días de garantía</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-bg", { scale: 1.0, x: 0 }, { scale: 1.07, x: -16, duration: 3.2, ease: "sine.inOut" }, 0);
+    tl.fromTo("#hk-eyebrow", { y: 8, opacity: 0.95 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0);
+    tl.fromTo("#hk-tit", { y: 12, opacity: 0.96 }, { y: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#hk-sub", { y: 14, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 0.12);
+    if (document.getElementById("hk-linea")) {
+      tl.fromTo("#hk-linea", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.35);
+    }
+    if (document.getElementById("hk-card")) {
+      tl.fromTo("#hk-card", { y: 20, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, 0.25);
+    }
+    if (document.getElementById("hk-movil")) {
+      tl.fromTo("#hk-movil", { y: 14 }, { y: -6, duration: 2.8, ease: "sine.inOut" }, 0);
+      tl.fromTo("#hk-screen img", { y: 0 }, { y: -180, duration: 2.6, ease: "sine.inOut" }, 0.2);
+    }
+    tl.to("#hk-eyebrow, #hk-tit, #hk-sub", { y: -18, opacity: 0, duration: 0.25, ease: "power2.in" }, 2.92);
+    window.__timelines["s1_gancho"] = tl;
+  </script>
+</template></body></html>

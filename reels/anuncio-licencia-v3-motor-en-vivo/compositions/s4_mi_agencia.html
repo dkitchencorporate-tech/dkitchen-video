@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Mi Agencia</title></head><body>
+<template id="s4_mi_agencia">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ma-bg { position: absolute; inset: -50px; background-image: url('assets/media/bg-barra.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(5px); }
+    #ma-veil { position: absolute; inset: 0; background: radial-gradient(circle at 48% 45%, rgba(110,12,43,0.45) 0%, rgba(10,8,12,0.93) 78%); }
+    #ma-eyebrow { position: absolute; left: 74px; right: 198px; top: 282px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
+    #ma-tit { position: absolute; left: 74px; right: 198px; top: 340px; font-family: var(--font-display); font-weight: 800; font-size: 62px; line-height: 1.0; color: #F7F5F2; }
+    #ma-tit span { color: #F0C96F; }
+    #ma-panel { position: absolute; left: 74px; right: 198px; top: 492px; background: rgba(14,10,16,0.96); border: 2px solid rgba(217,178,92,0.48); border-radius: 26px; padding: 28px; box-shadow: 0 36px 80px rgba(0,0,0,0.88); display: flex; flex-direction: column; gap: 16px; }
+    .ma-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1.5px solid rgba(247,245,242,0.12); }
+    .ma-top b { font-family: var(--font-display); font-size: 30px; color: #F7F5F2; }
+    .ma-top span { padding: 6px 16px; border-radius: 999px; background: #6E0C2B; border: 1.5px solid #D9B25C; font-size: 23px; font-weight: 700; color: #F0C96F; }
+    .ma-row { display: flex; justify-content: space-between; align-items: center; padding: 15px 18px; border-radius: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(247,245,242,0.09); font-size: 28px; font-weight: 600; }
+    .ma-row strong { font-family: var(--font-display); font-weight: 800; font-size: 32px; color: #F0C96F; }
+    .ma-row.stripe strong { color: #34D399; }
+    .ma-foot { font-size: 24px; color: rgba(247,245,242,0.74); text-align: center; padding-top: 6px; }
+  </style>
+  <div id="root" data-composition-id="s4_mi_agencia" data-width="1080" data-height="1920">
+    <div id="ma-bg" data-layout-allow-overflow></div>
+    <div id="ma-veil"></div>
+    <div id="ma-eyebrow" data-layout-allow-occlusion>03 · Panel Mi Agencia</div>
+    <div id="ma-tit" data-layout-allow-occlusion>Contratos y cobros <span>a tu nombre</span></div>
+    <div id="ma-panel" data-layout-allow-occlusion>
+      <div class="ma-top"><b>Agencia DKitchen · Tu panel</b><span>ACTIVO</span></div>
+      <div class="ma-row stripe" id="mr1"><span>Pasarela de cobro</span><strong>Tu Stripe</strong></div>
+      <div class="ma-row" id="mr2"><span>Apps Signature y QR</span><strong>60 % / 70 %</strong></div>
+      <div class="ma-row" id="mr3"><span>Experience y Auditoría</span><strong>70 % / 80 %</strong></div>
+      <div class="ma-row" id="mr4"><span>Contratos y formación</span><strong>Incluidos</strong></div>
+      <div class="ma-foot">Reparto oficial por cada venta · Soporte técnico DKitchen</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ma-bg", { scale: 1.0, x: 10 }, { scale: 1.07, x: -12, duration: 5.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#ma-eyebrow, #ma-tit", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08, ease: "power2.out" }, 0);
+    tl.fromTo("#ma-panel", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.14);
+    tl.fromTo("#mr1, #mr2, #mr3, #mr4", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.35, ease: "power2.out" }, 0.45);
+    tl.to("#ma-eyebrow, #ma-tit, #ma-panel", { y: -20, opacity: 0, duration: 0.28, ease: "power2.in" }, 4.68);
+    window.__timelines["s4_mi_agencia"] = tl;
+  </script>
+</template></body></html>

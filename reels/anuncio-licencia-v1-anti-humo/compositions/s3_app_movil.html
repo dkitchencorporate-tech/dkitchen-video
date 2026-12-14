@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>App en Movil Recto</title></head><body>
+<template id="s3_app_movil">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #ap-bg { position: absolute; inset: -50px; background-image: url('assets/media/bg-cocina.jpg'); background-size: cover; background-position: center; filter: brightness(0.32) blur(6px); }
+    #ap-veil { position: absolute; inset: 0; background: radial-gradient(circle at 60% 48%, rgba(110,12,43,0.45) 0%, rgba(10,8,12,0.92) 76%); }
+    #ap-left { position: absolute; left: 74px; top: 295px; width: 390px; display: flex; flex-direction: column; gap: 22px; }
+    #ap-eyebrow { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
+    #ap-tit { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 0.98; color: #F7F5F2; }
+    #ap-tit span { color: #F0C96F; }
+    .ap-bullet { padding: 14px 18px; border-radius: 16px; background: rgba(16,12,18,0.92); border: 1.5px solid rgba(217,178,92,0.42); font-family: var(--font-display); font-weight: 700; font-size: 29px; color: #F7F5F2; }
+    .ap-bullet.verde { border-color: #10B981; color: #6EE7B7; }
+    #ap-movil-box { position: absolute; left: 492px; top: 292px; width: 386px; height: 790px; border-radius: 50px; padding: 11px; background: linear-gradient(145deg, #322A2F, #0C0A0D 50%, #231D21); box-shadow: 0 42px 90px rgba(0,0,0,0.92), 0 0 0 2px rgba(217,178,92,0.52); }
+    #ap-screen { position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: #FFFFFF; }
+    #ap-isla { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 106px; height: 24px; border-radius: 14px; background: #000; z-index: 8; }
+    #ap-barra { position: relative; z-index: 6; height: 36px; background: #FFFFFF; }
+    #ap-feed { position: relative; width: 100%; }
+    #ap-feed img { width: 100%; display: block; }
+    #ap-screen2 { position: absolute; inset: 0; background: #111; opacity: 0; z-index: 4; }
+    #ap-screen2 img { width: 100%; display: block; margin-top: 32px; }
+    #ap-ripple { position: absolute; left: 160px; top: 530px; width: 64px; height: 64px; border-radius: 50%; border: 5px solid #D9B25C; background: rgba(217,178,92,0.3); opacity: 0; z-index: 9; }
+  </style>
+  <div id="root" data-composition-id="s3_app_movil" data-width="1080" data-height="1920">
+    <div id="ap-bg" data-layout-allow-overflow></div>
+    <div id="ap-veil"></div>
+    <div id="ap-left" data-layout-allow-occlusion>
+      <div id="ap-eyebrow">02 · Producto real</div>
+      <div id="ap-tit">Su app propia <span>en el móvil</span></div>
+      <div class="ap-bullet" id="ab1">Carta con fotos</div>
+      <div class="ap-bullet" id="ab2">Pedido a cocina</div>
+      <div class="ap-bullet verde" id="ab3">0 % comisión</div>
+    </div>
+    <div id="ap-movil-box" data-layout-allow-occlusion>
+      <div id="ap-screen" data-layout-allow-overflow>
+        <div id="ap-isla"></div>
+        <div id="ap-barra"></div>
+        <div id="ap-feed" data-layout-allow-overflow><img src="assets/media/sevenfood_prev.jpg" alt="" /></div>
+        <div id="ap-screen2" data-layout-allow-overflow><img src="assets/media/wingboss_prev.jpg" alt="" /></div>
+        <div id="ap-ripple"></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#ap-bg", { scale: 1.0, x: 12 }, { scale: 1.07, x: -12, duration: 5.7, ease: "sine.inOut" }, 0);
+    tl.fromTo("#ap-left", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#ap-movil-box", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.08);
+    tl.fromTo("#ap-feed", { y: 0 }, { y: -420, duration: 2.5, ease: "power2.inOut" }, 0.45);
+    tl.fromTo("#ap-ripple", { scale: 0.4, opacity: 1 }, { scale: 2.2, opacity: 0, duration: 0.55, ease: "power2.out" }, 2.2);
+    tl.fromTo("#ap-screen2", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 2.95);
+    tl.fromTo("#ap-screen2 img", { y: 0 }, { y: -280, duration: 2.1, ease: "sine.inOut" }, 3.15);
+    tl.fromTo("#ab1, #ab2, #ab3", { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.35, ease: "power2.out" }, 0.4);
+    tl.to("#ap-left, #ap-movil-box", { y: -22, opacity: 0, duration: 0.28, ease: "power2.in" }, 5.38);
+    window.__timelines["s3_app_movil"] = tl;
+  </script>
+</template></body></html>

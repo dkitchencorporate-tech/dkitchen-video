@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Oferta y Garantia</title></head><body>
+<template id="s5_cierre_oferta">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cf-bg { position: absolute; inset: -50px; background-image: url('assets/media/bg-barra.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(4px); }
+    #cf-veil { position: absolute; inset: 0; background: radial-gradient(circle at 46% 42%, rgba(110,12,43,0.52) 0%, rgba(10,8,12,0.94) 76%); }
+    #cf-cuenta { position: absolute; left: 74px; top: 284px; padding: 12px 26px; border-radius: 999px; background: #6E0C2B; border: 2px solid #D9B25C; font-family: var(--font-display); font-weight: 800; font-size: 30px; color: #F0C96F; }
+    #cf-precio { position: absolute; left: 74px; top: 368px; font-family: var(--font-display); font-weight: 800; font-size: 108px; line-height: 0.92; letter-spacing: -0.03em; color: #F0C96F; }
+    #cf-meta { position: absolute; left: 74px; top: 478px; font-family: var(--font-body); font-weight: 700; font-size: 34px; color: #F7F5F2; }
+    #cf-meta span { text-decoration: line-through; color: rgba(247,245,242,0.52); margin-left: 10px; }
+    #cf-lacre { position: absolute; left: 74px; top: 556px; width: 420px; padding: 24px 28px; border-radius: 22px; background: rgba(16,12,18,0.95); border: 2.5px solid #D9B25C; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 28px 60px rgba(0,0,0,0.85); }
+    #cf-lacre b { font-family: var(--font-display); font-weight: 800; font-size: 40px; color: #6EE7B7; }
+    #cf-lacre span { font-size: 28px; font-weight: 600; color: rgba(247,245,242,0.9); }
+    #cf-movil { position: absolute; left: 530px; top: 360px; width: 346px; height: 670px; border-radius: 44px; padding: 10px; background: linear-gradient(145deg, #322A2F, #0C0A0D); box-shadow: 0 36px 80px rgba(0,0,0,0.9), 0 0 0 2px rgba(217,178,92,0.52); }
+    #cf-screen { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #fff; }
+    #cf-isla { position: absolute; left: 50%; top: 9px; transform: translateX(-50%); width: 96px; height: 22px; border-radius: 12px; background: #000; z-index: 4; }
+    #cf-screen img { width: 100%; display: block; margin-top: 28px; }
+    #cf-cta { position: absolute; left: 74px; right: 198px; top: 1055px; font-family: var(--font-display); font-weight: 800; font-size: 42px; color: #F0C96F; text-align: left; }
+  </style>
+  <div id="root" data-composition-id="s5_cierre_oferta" data-width="1080" data-height="1920">
+    <div id="cf-bg" data-layout-allow-overflow></div>
+    <div id="cf-veil"></div>
+    <div id="cf-cuenta" data-layout-allow-occlusion>HASTA EL 31/01/2027 · QUEDAN 48 DÍAS</div>
+    <div id="cf-precio" data-layout-allow-occlusion>239,99 €</div>
+    <div id="cf-meta" data-layout-allow-occlusion>Vitalicia · IVA incl. <span>359,99 €</span></div>
+    <div id="cf-lacre" data-layout-allow-occlusion><b>15 DÍAS DE GARANTÍA</b><span>Sin preguntas · Sin cuota fija mensual</span></div>
+    <div id="cf-movil" data-layout-allow-occlusion>
+      <div id="cf-screen" data-layout-allow-overflow><div id="cf-isla"></div><img src="assets/media/sevenfood_prev.jpg" alt="" /></div>
+    </div>
+    <div id="cf-cta" data-layout-allow-occlusion>dkitchencorporate.es/emprende</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cf-bg", { scale: 1.0, x: -10 }, { scale: 1.06, x: 10, duration: 4.8, ease: "sine.inOut" }, 0);
+    tl.fromTo("#cf-cuenta, #cf-precio, #cf-meta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.08, ease: "power2.out" }, 0);
+    tl.fromTo("#cf-lacre", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.35);
+    tl.fromTo("#cf-movil", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.12);
+    tl.fromTo("#cf-screen img", { y: 0 }, { y: -160, duration: 4.2, ease: "sine.inOut" }, 0.3);
+    tl.fromTo("#cf-cta", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.5);
+    window.__timelines["s5_cierre_oferta"] = tl;
+  </script>
+</template></body></html>

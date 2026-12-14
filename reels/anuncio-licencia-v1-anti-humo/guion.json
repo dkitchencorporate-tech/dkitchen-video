@@ -1,42 +1,42 @@
 {
   "pieza": "anuncio-licencia-v1-anti-humo",
   "titulo": "Agencia DKitchen · No es un curso, es el motor",
-  "duracion": 24,
+  "duracion": 29,
   "fps": 30,
   "voz": {
     "model": "edge-tts",
     "voice": "es-ES-AlvaroNeural",
-    "rate": "+12%"
+    "rate": "+15%"
   },
   "tramos_voz": [
     {
       "id": "t1",
       "inicio": 0.1,
-      "fin_max": 3.2,
+      "fin_max": 5.05,
       "texto": "No te vendo un curso. Te doy el motor que monta apps de pedidos para restaurantes."
     },
     {
       "id": "t2",
-      "inicio": 3.3,
-      "fin_max": 8.4,
+      "inicio": 5.2,
+      "fin_max": 10.55,
       "texto": "Eliges la marca del restaurante, cargas su carta y el motor despliega su app propia."
     },
     {
       "id": "t3",
-      "inicio": 8.6,
-      "fin_max": 14.1,
+      "inicio": 10.7,
+      "fin_max": 16.65,
       "texto": "Una app instalable con su marca, sus fotos y pedidos directos a cocina, sin comisiones por pedido."
     },
     {
       "id": "t4",
-      "inicio": 14.3,
-      "fin_max": 19.1,
+      "inicio": 16.8,
+      "fin_max": 22.15,
       "texto": "Desde Mi Agencia gestionas contratos, cobras en tu Stripe y te quedas sesenta o setenta por ciento."
     },
     {
       "id": "t5",
-      "inicio": 19.3,
-      "fin_max": 23.85,
+      "inicio": 22.3,
+      "fin_max": 28.8,
       "texto": "Vitalicia doscientos treinta y nueve con noventa y nueve hasta el treinta y uno de enero. Quince días de garantía."
     }
   ],

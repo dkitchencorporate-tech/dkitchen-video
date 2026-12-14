@@ -6,8 +6,8 @@
     #cf-bg { position: absolute; inset: -50px; background-image: url('assets/media/bg-barra.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(4px); }
     #cf-veil { position: absolute; inset: 0; background: radial-gradient(circle at 46% 42%, rgba(110,12,43,0.52) 0%, rgba(10,8,12,0.94) 76%); }
     #cf-cuenta { position: absolute; left: 74px; top: 284px; padding: 12px 26px; border-radius: 999px; background: #6E0C2B; border: 2px solid #D9B25C; font-family: var(--font-display); font-weight: 800; font-size: 30px; color: #F0C96F; }
-    #cf-precio { position: absolute; left: 74px; top: 368px; font-family: var(--font-display); font-weight: 800; font-size: 108px; line-height: 0.92; letter-spacing: -0.03em; color: #F0C96F; }
-    #cf-meta { position: absolute; left: 74px; top: 478px; font-family: var(--font-body); font-weight: 700; font-size: 34px; color: #F7F5F2; }
+    #cf-precio { position: absolute; left: 74px; top: 368px; font-family: var(--font-display); font-weight: 800; font-size: 92px; line-height: 0.92; letter-spacing: -0.03em; color: #F0C96F; white-space: nowrap; }
+    #cf-meta { position: absolute; left: 74px; top: 478px; font-family: var(--font-body); font-weight: 700; font-size: 30px; color: #F7F5F2; }
     #cf-meta span { text-decoration: line-through; color: rgba(247,245,242,0.52); margin-left: 10px; }
     #cf-lacre { position: absolute; left: 74px; top: 556px; width: 420px; padding: 24px 28px; border-radius: 22px; background: rgba(16,12,18,0.95); border: 2.5px solid #D9B25C; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 28px 60px rgba(0,0,0,0.85); }
     #cf-lacre b { font-family: var(--font-display); font-weight: 800; font-size: 40px; color: #6EE7B7; }
@@ -32,11 +32,11 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#cf-bg", { scale: 1.0, x: -10 }, { scale: 1.06, x: 10, duration: 4.8, ease: "sine.inOut" }, 0);
+    tl.fromTo("#cf-bg", { scale: 1.0, x: -10 }, { scale: 1.07, x: 10, duration: 6.8, ease: "sine.inOut" }, 0);
     tl.fromTo("#cf-cuenta, #cf-precio, #cf-meta", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, stagger: 0.08, ease: "power2.out" }, 0);
     tl.fromTo("#cf-lacre", { scale: 0.9, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.35);
     tl.fromTo("#cf-movil", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.12);
-    tl.fromTo("#cf-screen img", { y: 0 }, { y: -160, duration: 4.2, ease: "sine.inOut" }, 0.3);
+    tl.fromTo("#cf-screen img", { y: 0 }, { y: -220, duration: 6.0, ease: "sine.inOut" }, 0.3);
     tl.fromTo("#cf-cta", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.5);
     window.__timelines["s5_cierre_oferta"] = tl;
   </script>

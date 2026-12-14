@@ -32,11 +32,12 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#m3-bg", { scale: 1.0 }, { scale: 1.07, duration: 9.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#m3-bg", { scale: 1.0, x: -18 }, { scale: 1.09, x: 18, duration: 9.0, ease: "none" }, 0);
     tl.fromTo("#m3-tit", { y: 12, opacity: 0.95 }, { y: 0, opacity: 1, duration: 0.45 }, 0);
+    tl.fromTo("#m3-term", { y: 12 }, { y: -10, duration: 8.6, ease: "none" }, 0);
     tl.fromTo("#ml1, #ml2, #ml3", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 1.4 }, 0.8);
-    tl.fromTo("#m3-bar", { scaleX: 0.1 }, { scaleX: 1, duration: 6.5, ease: "power2.inOut" }, 0.5);
-    tl.to("#m3-ey, #m3-tit, #m3-term", { y: -20, opacity: 0, duration: 0.25 }, 8.7);
+    tl.fromTo("#m3-bar", { scaleX: 0.1 }, { scaleX: 1, duration: 7.5, ease: "none" }, 0.5);
+    tl.to("#m3-ey, #m3-tit, #m3-term", { y: -20, opacity: 0, duration: 0.22 }, 8.75);
     window.__timelines["p3_motor"] = tl;
   </script>
 </template></body></html>

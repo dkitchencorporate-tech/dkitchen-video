@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Motor en directo</title></head><body>
+<template id="p3_motor">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #m3-bg { position: absolute; inset: -40px; background-image: url('assets/media/bg-barra.jpg'); background-size: cover; background-position: center; filter: brightness(0.32) blur(4px); }
+    #m3-veil { position: absolute; inset: 0; background: radial-gradient(circle at 46% 42%, rgba(110,12,43,0.48) 0%, rgba(10,8,12,0.93) 76%); }
+    #m3-ey { position: absolute; left: 74px; right: 198px; top: 282px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
+    #m3-tit { position: absolute; left: 74px; right: 198px; top: 340px; font-family: var(--font-display); font-weight: 800; font-size: 62px; line-height: 1.0; color: #F7F5F2; }
+    #m3-tit span { color: #F0C96F; }
+    #m3-term { position: absolute; left: 74px; right: 198px; top: 505px; background: rgba(14,10,16,0.96); border: 2px solid rgba(217,178,92,0.48); border-radius: 26px; padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 36px 80px rgba(0,0,0,0.88); }
+    .m3-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1.5px solid rgba(247,245,242,0.12); }
+    .m3-top b { font-family: var(--font-display); font-size: 31px; color: #F7F5F2; }
+    .m3-top span { padding: 6px 16px; border-radius: 999px; background: rgba(16,185,129,0.18); border: 1.5px solid #10B981; font-size: 28px; font-weight: 700; color: #6EE7B7; white-space: nowrap; }
+    .m3-line { padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,0.04); font-size: 28px; font-weight: 600; display: flex; justify-content: space-between; }
+    .m3-line strong { color: #34D399; font-family: var(--font-display); }
+    #m3-bar-w { height: 18px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
+    #m3-bar { height: 100%; width: 100%; background: linear-gradient(90deg, #6E0C2B, #D9B25C, #34D399); transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="p3_motor" data-width="1080" data-height="1920">
+    <div id="m3-bg" data-layout-allow-overflow></div>
+    <div id="m3-veil"></div>
+    <div id="m3-ey" data-layout-allow-occlusion>Agencia DKitchen · En directo</div>
+    <div id="m3-tit" data-layout-allow-occlusion>Así monta el motor <span>una app</span></div>
+    <div id="m3-term" data-layout-allow-occlusion>
+      <div class="m3-top"><b>Muestra: Wing Boss</b><span>EN LÍNEA</span></div>
+      <div class="m3-line" id="ml1"><span>1. Importando carta y fotos</span><strong>OK</strong></div>
+      <div class="m3-line" id="ml2"><span>2. Aplicando diseño propio</span><strong>OK</strong></div>
+      <div class="m3-line" id="ml3"><span>3. Publicando en la nube</span><strong>LISTO</strong></div>
+      <div id="m3-bar-w" data-layout-allow-overflow><div id="m3-bar"></div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#m3-bg", { scale: 1.0 }, { scale: 1.07, duration: 9.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#m3-tit", { y: 12, opacity: 0.95 }, { y: 0, opacity: 1, duration: 0.45 }, 0);
+    tl.fromTo("#ml1, #ml2, #ml3", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 1.4 }, 0.8);
+    tl.fromTo("#m3-bar", { scaleX: 0.1 }, { scaleX: 1, duration: 6.5, ease: "power2.inOut" }, 0.5);
+    tl.to("#m3-ey, #m3-tit, #m3-term", { y: -20, opacity: 0, duration: 0.25 }, 8.7);
+    window.__timelines["p3_motor"] = tl;
+  </script>
+</template></body></html>

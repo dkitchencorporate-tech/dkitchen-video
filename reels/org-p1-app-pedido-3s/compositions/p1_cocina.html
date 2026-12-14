@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Cocina 3s</title></head><body>
+<template id="p1_cocina">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #c1-bg { position: absolute; inset: -40px; background-image: url('assets/media/bg-barra.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(5px); }
+    #c1-veil { position: absolute; inset: 0; background: radial-gradient(circle at 48% 45%, rgba(110,12,43,0.45) 0%, rgba(10,8,12,0.93) 76%); }
+    #c1-ey { position: absolute; left: 74px; right: 198px; top: 282px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
+    #c1-tit { position: absolute; left: 74px; right: 198px; top: 340px; font-family: var(--font-display); font-weight: 800; font-size: 62px; line-height: 1.0; color: #F7F5F2; }
+    #c1-tit span { color: #34D399; }
+    #c1-card { position: absolute; left: 74px; right: 198px; top: 492px; background: rgba(14,10,16,0.96); border: 2px solid #10B981; border-radius: 26px; padding: 28px; box-shadow: 0 36px 80px rgba(0,0,0,0.88); display: flex; flex-direction: column; gap: 16px; }
+    .c1-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid rgba(247,245,242,0.12); padding-bottom: 14px; }
+    .c1-top b { font-family: var(--font-display); font-size: 30px; color: #F7F5F2; }
+    .c1-top span { padding: 6px 16px; border-radius: 999px; background: rgba(16,185,129,0.18); border: 1.5px solid #10B981; font-size: 28px; font-weight: 700; color: #6EE7B7; white-space: nowrap; }
+    .c1-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; border-radius: 14px; background: rgba(255,255,255,0.04); font-size: 28px; font-weight: 600; }
+    .c1-row strong { font-family: var(--font-display); font-size: 32px; color: #F0C96F; }
+    .c1-foot { padding: 14px 18px; border-radius: 14px; background: rgba(110,12,43,0.4); border: 1.5px solid #D9B25C; font-family: var(--font-display); font-weight: 700; font-size: 28px; color: #F0C96F; text-align: center; }
+  </style>
+  <div id="root" data-composition-id="p1_cocina" data-width="1080" data-height="1920">
+    <div id="c1-bg" data-layout-allow-overflow></div>
+    <div id="c1-veil"></div>
+    <div id="c1-ey" data-layout-allow-occlusion>Pantalla de cocina</div>
+    <div id="c1-tit" data-layout-allow-occlusion>Entra en cocina en <span>3 segundos</span></div>
+    <div id="c1-card" data-layout-allow-occlusion>
+      <div class="c1-top"><b>Comanda #231 · Directa</b><span>EN COCINA</span></div>
+      <div class="c1-row" id="cr1"><span>2x Smash Burger · Patatas</span><strong>21,80 €</strong></div>
+      <div class="c1-row" id="cr2"><span>Comisión de plataforma</span><strong>0,00 €</strong></div>
+      <div class="c1-row" id="cr3"><span>Cobro del restaurante</span><strong>Directo a tu cuenta</strong></div>
+      <div class="c1-foot" id="cr4">Botón de pausa activo en horas punta</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c1-bg", { scale: 1.0 }, { scale: 1.07, duration: 7.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#c1-ey, #c1-tit", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.08, ease: "power2.out" }, 0);
+    tl.fromTo("#c1-card", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.14);
+    tl.fromTo("#cr1, #cr2, #cr3, #cr4", { x: -18, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.4, ease: "power2.out" }, 0.4);
+    tl.to("#c1-ey, #c1-tit, #c1-card", { y: -20, opacity: 0, duration: 0.25, ease: "power2.in" }, 7.2);
+    window.__timelines["p1_cocina"] = tl;
+  </script>
+</template></body></html>

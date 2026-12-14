@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Resultado en movil</title></head><body>
+<template id="p3_movil">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #r3-bg { position: absolute; inset: -40px; background-image: url('assets/media/bg-cocina.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(5px); }
+    #r3-veil { position: absolute; inset: 0; background: radial-gradient(circle at 55% 45%, rgba(110,12,43,0.48) 0%, rgba(10,8,12,0.93) 76%); }
+    #r3-left { position: absolute; left: 74px; top: 300px; width: 416px; display: flex; flex-direction: column; gap: 18px; }
+    #r3-ey { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
+    #r3-tit { font-family: var(--font-display); font-weight: 800; font-size: 56px; line-height: 0.98; color: #F7F5F2; }
+    #r3-tit span { color: #F0C96F; }
+    .r3-c { padding: 15px 18px; border-radius: 16px; background: rgba(16,12,18,0.94); border: 1.5px solid #D9B25C; font-family: var(--font-display); font-weight: 700; font-size: 29px; color: #F7F5F2; }
+    .r3-c.ok { border-color: #10B981; color: #6EE7B7; }
+    #r3-movil { position: absolute; left: 522px; top: 310px; width: 356px; height: 720px; border-radius: 46px; padding: 10px; background: linear-gradient(145deg, #322A2F, #0C0A0D); box-shadow: 0 36px 80px rgba(0,0,0,0.9), 0 0 0 2px rgba(217,178,92,0.52); }
+    #r3-scr { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #111; }
+    #r3-isla { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 96px; height: 22px; border-radius: 12px; background: #000; z-index: 4; }
+    #r3-scr img { width: 100%; display: block; margin-top: 28px; }
+  </style>
+  <div id="root" data-composition-id="p3_movil" data-width="1080" data-height="1920">
+    <div id="r3-bg" data-layout-allow-overflow></div>
+    <div id="r3-veil"></div>
+    <div id="r3-left" data-layout-allow-occlusion>
+      <div id="r3-ey">Listo en minutos</div>
+      <div id="r3-tit">Tu agencia y <span>tu Stripe</span></div>
+      <div class="r3-c" id="rc1">60 % vitalicia · 70 % Pro</div>
+      <div class="r3-c ok" id="rc2">Sin programar nada</div>
+      <div class="r3-c" id="rc3">Contratos automáticos</div>
+    </div>
+    <div id="r3-movil" data-layout-allow-occlusion><div id="r3-scr" data-layout-allow-overflow><div id="r3-isla"></div><img src="assets/media/wingboss_prev.jpg" alt="" /></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#r3-bg", { scale: 1.0 }, { scale: 1.07, duration: 7.5, ease: "sine.inOut" }, 0);
+    tl.fromTo("#r3-left", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45 }, 0);
+    tl.fromTo("#r3-movil", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.1);
+    tl.fromTo("#r3-scr img", { y: 0 }, { y: -320, duration: 6.4, ease: "sine.inOut" }, 0.3);
+    tl.fromTo("#rc1, #rc2, #rc3", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.4 }, 0.45);
+    tl.to("#r3-left, #r3-movil", { y: -18, opacity: 0, duration: 0.25 }, 7.2);
+    window.__timelines["p3_movil"] = tl;
+  </script>
+</template></body></html>

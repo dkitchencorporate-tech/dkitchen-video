@@ -1,0 +1,40 @@
+{
+  "pieza": "org-p3-motor-en-directo",
+  "titulo": "Agencia DKitchen · Así monta el motor una app en directo",
+  "duracion": 25,
+  "fps": 30,
+  "voz": {
+    "model": "edge-tts",
+    "voice": "es-ES-AlvaroNeural",
+    "rate": "+12%"
+  },
+  "tramos_voz": [
+    {
+      "id": "t1",
+      "inicio": 0.1,
+      "fin_max": 8.8,
+      "texto": "Así monta nuestro motor una app de pedidos en directo: importa la carta, aplica el diseño y la deja en línea."
+    },
+    {
+      "id": "t2",
+      "inicio": 9.1,
+      "fin_max": 16.3,
+      "texto": "Tú la presentas a restaurantes y cobras en tu propia cuenta de Stripe, sin programar y con contratos incluidos."
+    },
+    {
+      "id": "t3",
+      "inicio": 16.6,
+      "fin_max": 24.8,
+      "texto": "Vitalicia doscientos treinta y nueve con noventa y nueve hasta el treinta y uno de enero, con quince días de garantía en barra emprende."
+    }
+  ],
+  "musica": "Vibing Over Venus — Kevin MacLeod (CC-BY 4.0)",
+  "qc": {
+    "lufs": -14,
+    "tolerancia_lufs": 1,
+    "true_peak_max": -1,
+    "lra_max": 11,
+    "congelado_max_s": 0.6,
+    "negro_max_s": 0.1
+  }
+}

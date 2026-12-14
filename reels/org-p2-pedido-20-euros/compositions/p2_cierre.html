@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Cierre 20 euros</title></head><body>
+<template id="p2_cierre">
+  <style>
+    #root { position: absolute; inset: 0; }
+    #c2-bg { position: absolute; inset: -40px; background-image: url('assets/media/bg-cocina.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(5px); }
+    #c2-veil { position: absolute; inset: 0; background: radial-gradient(circle at 48% 45%, rgba(110,12,43,0.52) 0%, rgba(10,8,12,0.95) 76%); }
+    #c2-box { position: absolute; left: 74px; right: 198px; top: 340px; background: rgba(16,12,18,0.95); border: 2px solid #D9B25C; border-radius: 26px; padding: 36px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 36px 80px rgba(0,0,0,0.88); }
+    #c2-ey { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 46px; color: #F0C96F; }
+    #c2-tit { font-family: var(--font-display); font-weight: 800; font-size: 62px; line-height: 1.0; color: #F7F5F2; }
+    #c2-sub { font-size: 32px; font-weight: 600; color: rgba(247,245,242,0.88); }
+    #c2-url { font-family: var(--font-display); font-weight: 800; font-size: 44px; color: #6EE7B7; padding-top: 10px; border-top: 1.5px solid rgba(217,178,92,0.4); }
+  </style>
+  <div id="root" data-composition-id="p2_cierre" data-width="1080" data-height="1920">
+    <div id="c2-bg" data-layout-allow-overflow></div>
+    <div id="c2-veil"></div>
+    <div id="c2-box" data-layout-allow-occlusion>
+      <div id="c2-ey">Tus clientes, en tu casa</div>
+      <div id="c2-tit">Haz tu cuenta real con tus números</div>
+      <div id="c2-sub">Calculadora oficial y apps modelo funcionando en vivo</div>
+      <div id="c2-url">dkitchencorporate.es/signature</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#c2-bg", { scale: 1.0 }, { scale: 1.07, duration: 6.0, ease: "sine.inOut" }, 0);
+    tl.fromTo("#c2-box", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0);
+    tl.to("#c2-box", { scale: 1.015, duration: 5.2, ease: "sine.inOut" }, 0.5);
+    window.__timelines["p2_cierre"] = tl;
+  </script>
+</template></body></html>

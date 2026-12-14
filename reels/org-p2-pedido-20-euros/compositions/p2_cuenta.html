@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Pedido 20 euros</title></head><body>
+<template id="p2_cuenta">
+  <style>
+    #root { position: absolute; inset: 0; background: #0A080C; color: #F7F5F2; }
+    #k2-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(110,12,43,0.48) 0%, #0A080C 76%); border-top: 12px solid #6E0C2B; }
+    #k2-ey { position: absolute; left: 74px; right: 198px; top: 282px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
+    #k2-tit { position: absolute; left: 74px; right: 198px; top: 340px; font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: 0.98; color: #F7F5F2; }
+    #k2-tit span { color: #F0C96F; }
+    #k2-box { position: absolute; left: 74px; right: 198px; top: 500px; background: #FFFFFF; border: 2px solid #D6D6D1; border-top: 10px solid #6E0C2B; border-radius: 22px; padding: 30px; box-shadow: 0 24px 60px rgba(10,8,12,0.12); display: flex; flex-direction: column; gap: 18px; }
+    .k2-row { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1.5px dashed #D6D6D1; font-size: 31px; font-weight: 600; color: #17191E; }
+    .k2-row b { font-family: var(--font-display); font-size: 40px; }
+    .k2-row.bad b { color: #B01238; }
+    .k2-net { display: flex; justify-content: space-between; align-items: baseline; padding-top: 6px; font-family: var(--font-display); font-weight: 800; font-size: 36px; color: #17191E; }
+    .k2-net b { font-size: 74px; color: #6E0C2B; }
+    #k2-nota { position: absolute; left: 74px; right: 198px; top: 890px; font-size: 28px; font-weight: 600; color: rgba(247,245,242,0.82); }
+  </style>
+  <div id="root" data-composition-id="p2_cuenta" data-width="1080" data-height="1920">
+    <div id="k2-bg" data-layout-allow-overflow></div>
+    <div id="k2-ey" data-layout-allow-occlusion>Ejemplo orientativo</div>
+    <div id="k2-tit" data-layout-allow-occlusion>Un pedido de <span>20,00 €</span></div>
+    <div id="k2-box" data-layout-allow-occlusion>
+      <div class="k2-row"><span>Total del pedido</span><b>20,00 €</b></div>
+      <div class="k2-row bad" id="kr1"><span>Comisión externa (hasta 30 %)</span><b>- 6,00 €</b></div>
+      <div class="k2-net"><span>Bruto antes de cocina</span><b id="k2-val">20,00 €</b></div>
+    </div>
+    <div id="k2-nota" data-layout-allow-occlusion>Cifra orientativa según condiciones de cada contrato.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const val = document.getElementById("k2-val");
+    const c = { n: 20 };
+    tl.fromTo("#k2-bg", { opacity: 0.96 }, { opacity: 1, duration: 8.5 }, 0);
+    tl.fromTo("#k2-tit", { y: 10, opacity: 0.95 }, { y: 0, opacity: 1, duration: 0.45 }, 0);
+    tl.fromTo("#kr1", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45 }, 1.2);
+    tl.to(c, { n: 14, duration: 1.0, ease: "power2.out", onUpdate: () => { val.textContent = c.n.toFixed(2).replace(".", ",") + " €"; } }, 2.2);
+    tl.fromTo("#k2-nota", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.0);
+    tl.to("#k2-ey, #k2-tit, #k2-box, #k2-nota", { y: -20, opacity: 0, duration: 0.25 }, 8.2);
+    window.__timelines["p2_cuenta"] = tl;
+  </script>
+</template></body></html>

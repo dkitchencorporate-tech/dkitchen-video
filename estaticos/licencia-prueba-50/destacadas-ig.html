@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="exportar" content="png 1080x1080 paginas=1,2,3" />
+  <title>Destacadas Instagram DKitchen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Cormorant+Garamond:ital,wght@1,700&display=block" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1080px;
+      height: 1080px;
+      overflow: hidden;
+      background: radial-gradient(circle at 35% 30%, #8E153A 0%, #6E0C2B 45%, #2D0410 100%);
+      color: #F7F5F2;
+      display: grid;
+      place-items: center;
+    }
+    .pg {
+      display: none;
+      width: 1080px;
+      height: 1080px;
+      place-items: center;
+      position: relative;
+    }
+    .pg.activa { display: grid; }
+    .anillo-ext {
+      width: 740px;
+      height: 740px;
+      border-radius: 50%;
+      border: 4px solid rgba(217,178,92,0.45);
+      background: radial-gradient(circle at 50% 45%, #160A10 0%, #0A080C 82%);
+      box-shadow: 0 30px 90px rgba(0,0,0,0.65), inset 0 0 60px rgba(110,12,43,0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      text-align: center;
+      padding: 60px;
+    }
+    .eyebrow {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 54px;
+      color: #D9B25C;
+      letter-spacing: 0.02em;
+    }
+    .titulo {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 112px;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: #F7F5F2;
+    }
+    .titulo span { color: #F0C96F; }
+    .filete {
+      width: 180px;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, #D9B25C, transparent);
+    }
+  </style>
+</head>
+<body>
+  <section class="pg" id="p1">
+    <div class="anillo-ext">
+      <div class="eyebrow">Signature</div>
+      <div class="titulo">APPS<br /><span>REALES</span></div>
+      <div class="filete"></div>
+    </div>
+  </section>
+  <section class="pg" id="p2">
+    <div class="anillo-ext">
+      <div class="eyebrow">Proceso</div>
+      <div class="titulo">CÓMO<br /><span>VA</span></div>
+      <div class="filete"></div>
+    </div>
+  </section>
+  <section class="pg" id="p3">
+    <div class="anillo-ext">
+      <div class="eyebrow">Licencias</div>
+      <div class="titulo">AGENCIA<br /><span>DK</span></div>
+      <div class="filete"></div>
+    </div>
+  </section>
+  <script>
+    const h = (location.hash || '#1').replace('#', '');
+    const el = document.getElementById('p' + h) || document.getElementById('p1');
+    el.classList.add('activa');
+  </script>
+</body>
+</html>

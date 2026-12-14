@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="exportar" content="png 820x312" />
+  <title>Portada Facebook DKitchen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@1,700&family=Inter:wght@500;600&display=block" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 820px;
+      height: 312px;
+      overflow: hidden;
+      background: #0A080C;
+      color: #F7F5F2;
+      font-family: 'Inter', system-ui, sans-serif;
+      position: relative;
+    }
+    .fondo {
+      position: absolute;
+      inset: 0;
+      background: url('img/bg-cocina.jpg') center 62% / cover no-repeat;
+      filter: brightness(0.28) contrast(1.08);
+    }
+    .velo {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, #0A080C 0%, rgba(10,8,12,0.88) 54%, rgba(110,12,43,0.42) 100%),
+        radial-gradient(360px 260px at 78% 50%, rgba(217,178,92,0.22) 0%, transparent 72%);
+    }
+    .contenido {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 36px 56px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .texto {
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .firma {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 20px;
+      color: #F0C96F;
+    }
+    .firma::before {
+      content: "";
+      width: 30px;
+      height: 1.5px;
+      background: #D9B25C;
+    }
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+    }
+    h1 span { color: #F0C96F; }
+    .sub {
+      font-size: 14.5px;
+      line-height: 1.4;
+      color: rgba(247,245,242,0.82);
+    }
+    .url {
+      margin-top: 2px;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      color: #F0C96F;
+      letter-spacing: 0.01em;
+    }
+    .moviles {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding-right: 10px;
+    }
+    .tel {
+      width: 122px;
+      height: 244px;
+      border-radius: 22px;
+      padding: 5px;
+      background: linear-gradient(145deg, #322A2F, #0F0C10);
+      box-shadow: 0 20px 44px rgba(0,0,0,0.85), 0 0 0 1.5px rgba(217,178,92,0.5);
+    }
+    .tel-in {
+      width: 100%;
+      height: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #fff;
+      position: relative;
+    }
+    .tel-in.dark { background: #111; }
+    .tel-in::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 5px;
+      transform: translateX(-50%);
+      width: 38px;
+      height: 9px;
+      border-radius: 6px;
+      background: #080709;
+      z-index: 4;
+    }
+    .tel-in img {
+      width: 100%;
+      display: block;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="fondo"></div>
+  <div class="velo"></div>
+  <div class="contenido">
+    <div class="texto">
+      <div class="firma">DKitchen · Signature</div>
+      <h1>Tu propia app de pedidos. <span>Sin comisiones.</span></h1>
+      <p class="sub">Tu marca, tu carta, club de puntos y cobro directo en tu cuenta para bares y restaurantes.</p>
+      <div class="url">dkitchencorporate.es/signature</div>
+    </div>
+    <div class="moviles">
+      <div class="tel"><div class="tel-in"><img src="img/sevenfood_prev.jpg" alt="" /></div></div>
+      <div class="tel"><div class="tel-in dark"><img src="img/wingboss_prev.jpg" alt="" /></div></div>
+    </div>
+  </div>
+</body>
+</html>

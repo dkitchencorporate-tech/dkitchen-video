@@ -225,10 +225,10 @@
     /* Sello lacre garantia */
     .lacre {
       position: absolute;
-      left: -58px;
-      bottom: 26px;
-      width: 176px;
-      height: 176px;
+      left: -82px;
+      bottom: -14px;
+      width: 158px;
+      height: 158px;
       background: radial-gradient(circle at 35% 30%, #9E1C42 0%, var(--vino) 52%, var(--vino-osc) 100%);
       box-shadow: 0 18px 40px rgba(0,0,0,0.75);
       display: grid;
@@ -239,30 +239,30 @@
       clip-path: polygon(50% 0,58% 3%,66% 1%,73% 6%,81% 6%,86% 13%,93% 17%,95% 25%,100% 33%,98% 42%,100% 50%,98% 58%,100% 67%,95% 75%,93% 83%,86% 87%,81% 94%,73% 94%,66% 99%,58% 97%,50% 100%,42% 97%,34% 99%,27% 94%,19% 94%,14% 87%,7% 83%,5% 75%,0 67%,2% 58%,0 50%,2% 42%,0 33%,5% 25%,7% 17%,14% 13%,19% 6%,27% 6%,34% 1%,42% 3%);
     }
     .lacre-int {
-      width: 138px;
-      height: 138px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       border: 2px solid rgba(240,201,111,0.68);
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 8px;
+      padding: 6px;
     }
     .lacre-int b {
       font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 800;
-      font-size: 38px;
+      font-size: 32px;
       line-height: 0.95;
       color: var(--oro-claro);
     }
     .lacre-int span {
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--crema);
-      margin-top: 5px;
+      margin-top: 4px;
       line-height: 1.15;
     }
 
@@ -288,15 +288,17 @@
     .precio-num {
       font-family: 'Bricolage Grotesque', sans-serif;
       font-weight: 800;
-      font-size: 64px;
+      font-size: 56px;
       line-height: 0.95;
       letter-spacing: -0.03em;
       color: var(--oro-claro);
+      white-space: nowrap;
     }
     .precio-meta {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--crema);
+      white-space: nowrap;
     }
     .precio-tachado {
       text-decoration: line-through;
@@ -304,9 +306,10 @@
       margin-left: 6px;
     }
     .plazo {
-      font-size: 21px;
+      font-size: 19px;
       color: rgba(247,245,242,0.84);
       font-weight: 500;
+      white-space: nowrap;
     }
     .plazo strong { color: var(--oro-claro); }
     .url-firma {

@@ -3,7 +3,8 @@
 <template id="p2_cuenta">
   <style>
     #root { position: absolute; inset: 0; background: #0A080C; color: #F7F5F2; }
-    #k2-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, rgba(110,12,43,0.48) 0%, #0A080C 76%); border-top: 12px solid #6E0C2B; }
+    #k2-bg { position: absolute; inset: -50px; background-image: url('assets/media/bg-cocina.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(5px); }
+    #k2-veil { position: absolute; inset: 0; background: radial-gradient(circle at 48% 44%, rgba(110,12,43,0.46) 0%, rgba(10,8,12,0.92) 78%); border-top: 12px solid #6E0C2B; }
     #k2-ey { position: absolute; left: 74px; right: 198px; top: 282px; font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
     #k2-tit { position: absolute; left: 74px; right: 198px; top: 340px; font-family: var(--font-display); font-weight: 800; font-size: 64px; line-height: 0.98; color: #F7F5F2; }
     #k2-tit span { color: #F0C96F; }
@@ -17,6 +18,7 @@
   </style>
   <div id="root" data-composition-id="p2_cuenta" data-width="1080" data-height="1920">
     <div id="k2-bg" data-layout-allow-overflow></div>
+    <div id="k2-veil"></div>
     <div id="k2-ey" data-layout-allow-occlusion>Ejemplo orientativo</div>
     <div id="k2-tit" data-layout-allow-occlusion>Un pedido de <span>20,00 €</span></div>
     <div id="k2-box" data-layout-allow-occlusion>
@@ -30,12 +32,13 @@
     const tl = gsap.timeline({ paused: true });
     const val = document.getElementById("k2-val");
     const c = { n: 20 };
-    tl.fromTo("#k2-bg", { opacity: 0.96 }, { opacity: 1, duration: 8.5 }, 0);
+    tl.fromTo("#k2-bg", { scale: 1.0, x: -18 }, { scale: 1.09, x: 18, duration: 8.5, ease: "none" }, 0);
     tl.fromTo("#k2-tit", { y: 10, opacity: 0.95 }, { y: 0, opacity: 1, duration: 0.45 }, 0);
+    tl.fromTo("#k2-box", { y: 14 }, { y: -12, duration: 8.2, ease: "none" }, 0);
     tl.fromTo("#kr1", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45 }, 1.2);
-    tl.to(c, { n: 14, duration: 1.0, ease: "power2.out", onUpdate: () => { val.textContent = c.n.toFixed(2).replace(".", ",") + " €"; } }, 2.2);
-    tl.fromTo("#k2-nota", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.0);
-    tl.to("#k2-ey, #k2-tit, #k2-box, #k2-nota", { y: -20, opacity: 0, duration: 0.25 }, 8.2);
+    tl.to(c, { n: 14, duration: 1.4, ease: "none", onUpdate: () => { val.textContent = c.n.toFixed(2).replace(".", ",") + " €"; } }, 2.2);
+    tl.fromTo("#k2-nota", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 3.8);
+    tl.to("#k2-ey, #k2-tit, #k2-box, #k2-nota", { y: -18, opacity: 0, duration: 0.22 }, 8.25);
     window.__timelines["p2_cuenta"] = tl;
   </script>
 </template></body></html>

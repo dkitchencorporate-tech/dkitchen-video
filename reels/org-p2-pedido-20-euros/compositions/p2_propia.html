@@ -30,12 +30,12 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p2-bg", { scale: 1.0 }, { scale: 1.07, duration: 8.5, ease: "sine.inOut" }, 0);
-    tl.fromTo("#p2-left", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45 }, 0);
-    tl.fromTo("#p2-movil", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45 }, 0.1);
-    tl.fromTo("#p2-scr img", { y: 0 }, { y: -360, duration: 7.4, ease: "sine.inOut" }, 0.35);
+    tl.fromTo("#p2-bg", { scale: 1.0, x: 14 }, { scale: 1.09, x: -14, duration: 8.5, ease: "none" }, 0);
+    tl.fromTo("#p2-left", { x: -16, opacity: 0.78 }, { x: 0, opacity: 1, duration: 0.35 }, 0);
+    tl.fromTo("#p2-movil", { y: 20, opacity: 0.78 }, { y: 0, opacity: 1, duration: 0.35 }, 0);
+    tl.fromTo("#p2-scr img", { y: 0 }, { y: -360, duration: 8.0, ease: "none" }, 0.2);
     tl.fromTo("#pc1, #pc2, #pc3", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.35, stagger: 0.4 }, 0.45);
-    tl.to("#p2-left, #p2-movil", { y: -18, opacity: 0, duration: 0.25 }, 8.2);
+    tl.to("#p2-left, #p2-movil", { y: -18, opacity: 0, duration: 0.22 }, 8.25);
     window.__timelines["p2_propia"] = tl;
   </script>
 </template></body></html>

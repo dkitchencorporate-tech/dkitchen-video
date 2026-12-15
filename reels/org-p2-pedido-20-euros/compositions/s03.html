@@ -17,6 +17,7 @@
     #root { position: absolute; inset: 0; overflow: hidden; }
     .bg-mint { position: absolute; inset: 0; background: #F3FBF8; }
     .bg-warm { position: absolute; inset: 0; background: #FFF8F3; }
+    .bg-photo { position: absolute; inset: 0; background: linear-gradient(170deg, #0E2624 0%, #143633 55%, #08807B 100%); }
     .bg-teal { position: absolute; inset: 0; background: linear-gradient(155deg, #09918B 0%, #08807B 48%, #044D4A 100%); }
     .halo-turq { position: absolute; left: -200px; top: -160px; width: 880px; height: 880px; border-radius: 50%; filter: blur(85px); background: radial-gradient(closest-side, rgba(8,128,123,0.18), transparent); }
     .halo-mango { position: absolute; right: -180px; bottom: 80px; width: 820px; height: 820px; border-radius: 50%; filter: blur(85px); background: radial-gradient(closest-side, rgba(255,194,51,0.28), transparent); }
@@ -67,16 +68,14 @@
 
     .lt { display: inline-block; }
 
-    /* Full-bleed live app container */
-    .full-shot { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
-    .top-scrim {
-      position: absolute; left: 0; right: 0; top: 0; height: 780px; z-index: 4; pointer-events: none;
-      background: linear-gradient(180deg, rgba(16,34,32,0.90) 0%, rgba(16,34,32,0.72) 52%, rgba(16,34,32,0.0) 100%);
+    /* Live app viewport cleanly below top header y=505..1920 */
+    .app-window {
+      position: absolute; left: 40px; top: 508px; width: 1000px; height: 1412px;
+      border-radius: 36px 36px 0 0; overflow: hidden; background: #FFFFFF;
+      box-shadow: 0 -10px 44px rgba(10,34,32,0.18);
+      border-top: 3px solid rgba(8,128,123,0.22);
     }
-    .bot-scrim {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 340px; z-index: 4; pointer-events: none;
-      background: linear-gradient(0deg, rgba(16,34,32,0.68) 0%, rgba(16,34,32,0.0) 100%);
-    }
+    .full-shot { position: absolute; left: 0; top: 0; width: 1000px; display: block; }
 
     /* Toque animado y avisos claros luminosos (sin cajas negras) */
     .tap-ring {
@@ -116,19 +115,20 @@
 
   </style>
   <div id="root" data-composition-id="s03" data-width="1080" data-height="1920">
-    <div id="escena" class="th-photo_top" style="position:absolute;inset:0;overflow:hidden;" data-layout-allow-overflow>
+    <div id="escena" class="th-mint" style="position:absolute;inset:0;overflow:hidden;" data-layout-allow-overflow>
       <div class="bg-mint" data-layout-allow-overflow><div class="halo-turq" data-layout-allow-overflow></div><div class="halo-avo" data-layout-allow-overflow></div><div class="malla-suave" id="malla" data-layout-allow-overflow></div></div>
       <div id="stage" data-layout-allow-overflow>
         <div id="visual" data-layout-allow-overflow data-layout-allow-occlusion>
           
-        <img id="full-img" class="full-shot" src="assets/capturas/mlb_pedido.jpg" alt="" data-layout-allow-overflow data-layout-ignore />
-        <div class="top-scrim" data-layout-allow-overflow></div>
+        <div class="app-window" data-layout-allow-overflow>
+          <img id="full-img" class="full-shot" src="assets/capturas/mlb_pedido.jpg" alt="" data-layout-allow-overflow data-layout-ignore />
+        </div>
         <div id="tap-ring" class="tap-ring" data-layout-allow-occlusion></div>
         </div>
       </div>
       <div id="texto" data-layout-allow-occlusion>
         <div class="chico"><span style="display:inline-block;white-space:nowrap"><span class="lt">P</span><span class="lt">i</span><span class="lt">d</span><span class="lt">e</span><span class="lt">n</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">d</span><span class="lt">e</span><span class="lt">s</span><span class="lt">d</span><span class="lt">e</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">s</span><span class="lt">u</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">m</span><span class="lt">ó</span><span class="lt">v</span><span class="lt">i</span><span class="lt">l</span></span></div>
-        <div id="clave-wrap"><div class="clave" style="font-size:100px;"><span style="display:inline-block;white-space:nowrap"><span class="lt">E</span><span class="lt">N</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">S</span><span class="lt">E</span><span class="lt">G</span><span class="lt">U</span><span class="lt">N</span><span class="lt">D</span><span class="lt">O</span><span class="lt">S</span></span></div></div>
+        <div id="clave-wrap"><div class="clave" style="font-size:96px;"><span style="display:inline-block;white-space:nowrap"><span class="lt">E</span><span class="lt">N</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">S</span><span class="lt">E</span><span class="lt">G</span><span class="lt">U</span><span class="lt">N</span><span class="lt">D</span><span class="lt">O</span><span class="lt">S</span></span></div></div>
       </div>
       
       <div id="flash" data-layout-allow-overflow></div>

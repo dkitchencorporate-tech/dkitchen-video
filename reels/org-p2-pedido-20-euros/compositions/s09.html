@@ -17,6 +17,7 @@
     #root { position: absolute; inset: 0; overflow: hidden; }
     .bg-mint { position: absolute; inset: 0; background: #F3FBF8; }
     .bg-warm { position: absolute; inset: 0; background: #FFF8F3; }
+    .bg-photo { position: absolute; inset: 0; background: linear-gradient(170deg, #0E2624 0%, #143633 55%, #08807B 100%); }
     .bg-teal { position: absolute; inset: 0; background: linear-gradient(155deg, #09918B 0%, #08807B 48%, #044D4A 100%); }
     .halo-turq { position: absolute; left: -200px; top: -160px; width: 880px; height: 880px; border-radius: 50%; filter: blur(85px); background: radial-gradient(closest-side, rgba(8,128,123,0.18), transparent); }
     .halo-mango { position: absolute; right: -180px; bottom: 80px; width: 820px; height: 820px; border-radius: 50%; filter: blur(85px); background: radial-gradient(closest-side, rgba(255,194,51,0.28), transparent); }
@@ -67,16 +68,14 @@
 
     .lt { display: inline-block; }
 
-    /* Full-bleed live app container */
-    .full-shot { position: absolute; left: 0; top: 0; width: 1080px; display: block; }
-    .top-scrim {
-      position: absolute; left: 0; right: 0; top: 0; height: 780px; z-index: 4; pointer-events: none;
-      background: linear-gradient(180deg, rgba(16,34,32,0.90) 0%, rgba(16,34,32,0.72) 52%, rgba(16,34,32,0.0) 100%);
+    /* Live app viewport cleanly below top header y=505..1920 */
+    .app-window {
+      position: absolute; left: 40px; top: 508px; width: 1000px; height: 1412px;
+      border-radius: 36px 36px 0 0; overflow: hidden; background: #FFFFFF;
+      box-shadow: 0 -10px 44px rgba(10,34,32,0.18);
+      border-top: 3px solid rgba(8,128,123,0.22);
     }
-    .bot-scrim {
-      position: absolute; left: 0; right: 0; bottom: 0; height: 340px; z-index: 4; pointer-events: none;
-      background: linear-gradient(0deg, rgba(16,34,32,0.68) 0%, rgba(16,34,32,0.0) 100%);
-    }
+    .full-shot { position: absolute; left: 0; top: 0; width: 1000px; display: block; }
 
     /* Toque animado y avisos claros luminosos (sin cajas negras) */
     .tap-ring {

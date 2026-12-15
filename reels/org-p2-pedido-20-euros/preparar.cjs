@@ -15,31 +15,35 @@ fs.mkdirSync(capDir, { recursive: true });
 
   async function prep(url) {
     await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+    for (const y of [450, 950, 1450, 0]) {
+      await page.evaluate((pos) => window.scrollTo(0, pos), y);
+      await page.waitForTimeout(350);
+    }
     await page.evaluate(async () => {
       if (document.fonts && document.fonts.ready) await document.fonts.ready;
       const imgs = Array.from(document.querySelectorAll('img'));
       await Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; setTimeout(r, 4000); })));
     });
-    await page.waitForTimeout(1600);
+    await page.waitForTimeout(1200);
   }
 
   // 1. My Latin Bowl live
   await prep('https://my-latin-bowl.dkitchencorporate.es');
+  await page.evaluate(() => window.scrollTo(0, 110));
+  await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(capDir, 'mlb_home.jpg'), type: 'jpeg', quality: 92 });
   const fullH = await page.evaluate(() => Math.min(2800, document.body.scrollHeight));
-  await page.evaluate(() => window.scrollTo(0, 420));
-  await page.waitForTimeout(500);
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: path.join(capDir, 'mlb_scroll.jpg'), type: 'jpeg', quality: 92, clip: { x: 0, y: 0, width: 432, height: Math.max(960, Math.round(fullH * 0.72)) } });
 
   // Interact with first product / add button for live order view
   await page.evaluate(() => {
+    window.scrollTo(0, 620);
     const btns = Array.from(document.querySelectorAll('button, [role="button"], article'));
-    const tgt = btns.find(b => /pedir|añadir|elegir|bowl|salmón|pabellón|ver/i.test(b.innerText || '') && b.offsetHeight > 28 && b.offsetHeight < 220);
+    const tgt = btns.find(b => /pedir|añadir|elegir|salmón/i.test(b.innerText || '') && b.offsetHeight > 28 && b.offsetHeight < 220);
     if (tgt) tgt.click();
-    else window.scrollTo(0, 520);
   });
-  await page.waitForTimeout(1000);
+  await page.waitForTimeout(1200);
   await page.screenshot({ path: path.join(capDir, 'mlb_pedido.jpg'), type: 'jpeg', quality: 92 });
 
   // 2. Seven Food live

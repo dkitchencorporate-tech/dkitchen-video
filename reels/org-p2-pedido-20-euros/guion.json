@@ -1,34 +1,52 @@
 {
   "pieza": "org-p2-pedido-20-euros",
-  "titulo": "DKitchen · Tú haces la comida, otro se queda al cliente",
-  "duracion": 18,
+  "titulo": "DKitchen · Tú haces la comida, otro se queda al cliente (v2 línea fresca)",
+  "duracion": 22,
   "fps": 30,
+  "carve_fuerza": 0.6,
   "voz": {
-    "model": "edge-tts",
-    "voice": "es-ES-AlvaroNeural",
-    "rate": "+6%"
+    "voice_id": "dlGxemPxFMTY7iXagmOj",
+    "nombre": "Fernando Martínez",
+    "modelo": "eleven_v3",
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.85,
+      "use_speaker_boost": true,
+      "speed": 1.06
+    }
   },
   "tramos_voz": [
     {
-      "id": "t1",
-      "inicio": 0.1,
-      "fin_max": 5.8,
-      "texto": "Te cuesta mucho llenar tu cocina, y cuando el cliente repite desde casa lo regalas."
+      "id": "v1",
+      "inicio": 0.08,
+      "fin_max": 3.1,
+      "texto": "[serious] Tú haces la comida... y otro se queda al cliente."
     },
     {
-      "id": "t2",
-      "inicio": 6.1,
-      "fin_max": 11.8,
-      "texto": "Con tu propia app cobran en tu cuenta, entra a cocina y suman puntos contigo."
+      "id": "v2",
+      "inicio": 3.2,
+      "fin_max": 11.9,
+      "texto": "[excited] Mira tu propia app en marcha: tu carta viva, el pedido entra directo en cocina, cobras en tu cuenta y cada cliente suma puntos contigo."
     },
     {
-      "id": "t3",
-      "inicio": 12.1,
-      "fin_max": 17.8,
-      "texto": "Haz cuentas con los números reales de tu local en dkitchencorporate punto es barra signature."
+      "id": "v3",
+      "inicio": 12.0,
+      "fin_max": 18.95,
+      "texto": "[focused] Ejemplo orientativo: de un pedido de veinte euros, por fuera se van hasta seis. En tu app, cero comisión: tu marca y tus datos."
+    },
+    {
+      "id": "v4",
+      "inicio": 19.05,
+      "fin_max": 21.92,
+      "texto": "[warm] Escribe APP y te enseñamos cómo quedaría la tuya."
     }
   ],
-  "musica": "Lobby Time — Kevin MacLeod (CC-BY 4.0)",
+  "musica": {
+    "api": true,
+    "origen": "ElevenLabs Music (API)",
+    "prompt": "Fresh, colorful, upbeat modern lifestyle brand instrumental for a 23-second vertical reel, poke and gourmet food vibe, bright crisp percussion, sunny warm bassline, playful marimba and clean synth plucks, no vocals. 0 to 3 seconds: crisp intriguing pop hit. 3 to 12 seconds: lively energetic daytime groove with crisp claps. 12 to 19 seconds: focused rhythmic pulse leaving clear space for voiceover. 19 to 22 seconds: warm uplifting lift with clean bright button ending at 22 seconds."
+  },
+  "sfx_api": [],
   "qc": {
     "lufs": -14,
     "tolerancia_lufs": 1,

@@ -1,46 +1,60 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { execFileSync, spawnSync } = require('child_process');
+const { execFileSync } = require('child_process');
+const { chromium } = require('playwright');
 
 const carpeta = __dirname;
-const g = JSON.parse(fs.readFileSync(path.join(carpeta, 'guion.json'), 'utf8'));
-const dirOrig = path.join(carpeta, 'audio', 'originales');
-fs.mkdirSync(dirOrig, { recursive: true });
+const capDir = path.join(carpeta, 'assets', 'capturas');
+fs.mkdirSync(capDir, { recursive: true });
 
-function dur(f) {
-  return Number(execFileSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', f], { encoding: 'utf8' }).trim());
-}
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const ctx = await browser.newContext({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, locale: 'es-ES' });
+  const page = await ctx.newPage();
 
-console.log('[Preparar] Instalando edge-tts...');
-execFileSync('pip', ['install', '-q', 'edge-tts'], { stdio: 'inherit' });
-
-for (const t of g.tramos_voz) {
-  const out = path.join(dirOrig, `voz-${t.id}.mp3`);
-  const ventana = Number(t.fin_max) - Number(t.inicio);
-  let generado = false;
-  for (const rate of ['+6%', '+12%', '+18%', '+24%']) {
-    spawnSync('python3', ['-m', 'edge_tts', '--voice', 'es-ES-AlvaroNeural', `--rate=${rate}`, '--text', t.texto, '--write-media', out], { stdio: 'inherit' });
-    if (fs.existsSync(out) && fs.statSync(out).size > 1000) {
-      const d = dur(out);
-      console.log(`[Preparar] ${t.id} rate=${rate} dur=${d.toFixed(2)}s / ventana=${ventana.toFixed(2)}s`);
-      if (d <= ventana * 1.05) { generado = true; break; }
-    }
+  async function prep(url) {
+    await page.goto(url, { waitUntil: 'networkidle', timeout: 45000 });
+    await page.evaluate(async () => {
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const imgs = Array.from(document.querySelectorAll('img'));
+      await Promise.all(imgs.map(im => im.complete ? Promise.resolve() : new Promise(r => { im.onload = r; im.onerror = r; setTimeout(r, 4000); })));
+    });
+    await page.waitForTimeout(1600);
   }
-  if (!generado && !fs.existsSync(out)) {
-    throw new Error('No se pudo generar voz para ' + t.id);
-  }
-}
 
-const musOut = path.join(dirOrig, 'musica.mp3');
-const r = spawnSync('curl', ['-fsSL', '-A', 'Mozilla/5.0', '-o', musOut, 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/Lobby%20Time.mp3'], { stdio: 'inherit' });
-let ok = r.status === 0 && fs.existsSync(musOut) && fs.statSync(musOut).size > 50000;
-if (ok) {
-  try { if (dur(musOut) < g.duracion + 1) ok = false; } catch { ok = false; }
-}
-if (!ok) {
-  const fb = path.resolve(carpeta, '../..', 'reels/lote1-r2-comision/audio/originales/musica.mp3');
-  console.log('[Preparar] Fallback musica ->', fb);
-  fs.copyFileSync(fb, musOut);
-}
-console.log('[Preparar] Listo. Musica dur =', dur(musOut).toFixed(2), 's');
+  // 1. My Latin Bowl live
+  await prep('https://my-latin-bowl.dkitchencorporate.es');
+  await page.screenshot({ path: path.join(capDir, 'mlb_home.jpg'), type: 'jpeg', quality: 92 });
+  const fullH = await page.evaluate(() => Math.min(2800, document.body.scrollHeight));
+  await page.evaluate(() => window.scrollTo(0, 420));
+  await page.waitForTimeout(500);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.screenshot({ path: path.join(capDir, 'mlb_scroll.jpg'), type: 'jpeg', quality: 92, clip: { x: 0, y: 0, width: 432, height: Math.max(960, Math.round(fullH * 0.72)) } });
+
+  // Interact with first product / add button for live order view
+  await page.evaluate(() => {
+    const btns = Array.from(document.querySelectorAll('button, [role="button"], article'));
+    const tgt = btns.find(b => /pedir|añadir|elegir|bowl|salmón|pabellón|ver/i.test(b.innerText || '') && b.offsetHeight > 28 && b.offsetHeight < 220);
+    if (tgt) tgt.click();
+    else window.scrollTo(0, 520);
+  });
+  await page.waitForTimeout(1000);
+  await page.screenshot({ path: path.join(capDir, 'mlb_pedido.jpg'), type: 'jpeg', quality: 92 });
+
+  // 2. Seven Food live
+  await prep('https://sevenfood.dkitchencorporate.es');
+  await page.screenshot({ path: path.join(capDir, 'sf_home.jpg'), type: 'jpeg', quality: 92 });
+  await page.screenshot({ path: path.join(capDir, 'sf_scroll.jpg'), type: 'jpeg', quality: 92, fullPage: true });
+
+  // 3. Bokadipan live
+  await prep('https://bokadipan.dkitchencorporate.es');
+  await page.screenshot({ path: path.join(capDir, 'bk_home.jpg'), type: 'jpeg', quality: 92 });
+  await page.screenshot({ path: path.join(capDir, 'bk_scroll.jpg'), type: 'jpeg', quality: 92, fullPage: true });
+
+  await browser.close();
+
+  const env = Object.assign({}, process.env, { REEL_DIR: carpeta });
+  execFileSync('python3', ['-m', 'pip', 'install', '-q', 'pillow', 'numpy', 'faster-whisper'], { stdio: 'inherit', env });
+  execFileSync('python3', [path.join(carpeta, 'preparar_p0.py')], { stdio: 'inherit', env });
+})();

@@ -19,32 +19,31 @@
     {
       "id": "v1",
       "inicio": 0.08,
-      "fin_max": 3.1,
+      "fin_max": 3.05,
       "texto": "[serious] Tú haces la comida... y otro se queda al cliente."
     },
     {
       "id": "v2",
-      "inicio": 3.2,
-      "fin_max": 11.9,
+      "inicio": 3.15,
+      "fin_max": 11.35,
       "texto": "[excited] Mira tu propia app en marcha: tu carta viva, el pedido entra directo en cocina, cobras en tu cuenta y cada cliente suma puntos contigo."
     },
     {
       "id": "v3",
-      "inicio": 12.0,
-      "fin_max": 18.95,
+      "inicio": 11.45,
+      "fin_max": 18.6,
       "texto": "[focused] Ejemplo orientativo: de un pedido de veinte euros, por fuera se van hasta seis. En tu app, cero comisión: tu marca y tus datos."
     },
     {
       "id": "v4",
-      "inicio": 19.05,
+      "inicio": 18.75,
       "fin_max": 21.92,
       "texto": "[warm] Escribe APP y te enseñamos cómo quedaría la tuya."
     }
   ],
   "musica": {
     "api": true,
-    "origen": "ElevenLabs Music (API)",
-    "prompt": "Fresh, colorful, upbeat modern lifestyle brand instrumental for a 23-second vertical reel, poke and gourmet food vibe, bright crisp percussion, sunny warm bassline, playful marimba and clean synth plucks, no vocals. 0 to 3 seconds: crisp intriguing pop hit. 3 to 12 seconds: lively energetic daytime groove with crisp claps. 12 to 19 seconds: focused rhythmic pulse leaving clear space for voiceover. 19 to 22 seconds: warm uplifting lift with clean bright button ending at 22 seconds."
+    "origen": "ElevenLabs Music (API)"
   },
   "sfx_api": [],
   "qc": {

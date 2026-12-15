@@ -1,34 +1,34 @@
 {
   "pieza": "org-p2-pedido-20-euros",
   "titulo": "DKitchen · Tú haces la comida, otro se queda al cliente",
-  "duracion": 22,
+  "duracion": 18,
   "fps": 30,
   "voz": {
     "model": "edge-tts",
     "voice": "es-ES-AlvaroNeural",
-    "rate": "+14%"
+    "rate": "+6%"
   },
   "tramos_voz": [
     {
       "id": "t1",
       "inicio": 0.1,
-      "fin_max": 7.4,
+      "fin_max": 5.8,
       "texto": "Te cuesta mucho llenar tu cocina, y cuando el cliente repite desde casa lo regalas."
     },
     {
       "id": "t2",
-      "inicio": 7.7,
-      "fin_max": 15.0,
+      "inicio": 6.1,
+      "fin_max": 11.8,
       "texto": "Con tu propia app cobran en tu cuenta, entra a cocina y suman puntos contigo."
     },
     {
       "id": "t3",
-      "inicio": 15.3,
-      "fin_max": 21.8,
+      "inicio": 12.1,
+      "fin_max": 17.8,
       "texto": "Haz cuentas con los números reales de tu local en dkitchencorporate punto es barra signature."
     }
   ],
-  "musica": "Night Vigil — Kevin MacLeod (CC-BY 4.0)",
+  "musica": "Lobby Time — Kevin MacLeod (CC-BY 4.0)",
   "qc": {
     "lufs": -14,
     "tolerancia_lufs": 1,

@@ -121,7 +121,7 @@
     #root { position: absolute; inset: 0; overflow: hidden; }
     #c2-foto { position: absolute; inset: -40px; background-image: url('assets/media/bg-barra.jpg'); background-size: cover; background-position: center; filter: brightness(0.42) contrast(1.06); }
     #c2-velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,8,12,0.82) 0%, rgba(10,8,12,0.45) 45%, rgba(10,8,12,0.94) 100%); }
-    #c2-marq { position: absolute; left: 0; right: 0; top: 320px; }
+    #c2-marq { position: absolute; left: 74px; width: 836px; top: 310px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); padding: 14px 0; }
     #c2-centro { position: absolute; left: 74px; right: 198px; top: 470px; }
     #c2-tit { font-size: 66px; }
     #c2-sub { margin-top: 24px; }
@@ -146,15 +146,15 @@
       <div id="c2-sub" class="sub-editorial">Haz tu cuenta con tus propios datos en la calculadora oficial de Signature.</div>
     </div>
     <div id="c2-btn" class="btn-vino" data-layout-allow-occlusion>
-      <div class="btn-destello" id="c2-sheen"></div>
+      <div class="btn-destello" id="c2-sheen" data-layout-allow-overflow></div>
       dkitchencorporate.es/signature
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#c2-foto", { scale: 1.0, x: -16 }, { scale: 1.09, x: 16, duration: 6.8, ease: "none" }, 0);
-    tl.fromTo("#c2-marq-fila", { x: 0 }, { x: -640, duration: 6.8, ease: "none" }, 0);
-    tl.fromTo("#c2-centro", { y: 12, opacity: 0.9 }, { y: -8, opacity: 1, duration: 6.8, ease: "none" }, 0);
+    tl.fromTo("#c2-foto", { scale: 1.0, x: -16 }, { scale: 1.09, x: 16, duration: 6.0, ease: "none" }, 0);
+    tl.fromTo("#c2-marq-fila", { x: 0 }, { x: -640, duration: 6.0, ease: "none" }, 0);
+    tl.fromTo("#c2-centro", { y: 12, opacity: 0.9 }, { y: -8, opacity: 1, duration: 6.0, ease: "none" }, 0);
     tl.fromTo("#c2-sheen", { xPercent: -120 }, { xPercent: 120, duration: 2.2, ease: "sine.inOut", repeat: 2 }, 0.4);
     window.__timelines["p2_cierre"] = tl;
   </script>

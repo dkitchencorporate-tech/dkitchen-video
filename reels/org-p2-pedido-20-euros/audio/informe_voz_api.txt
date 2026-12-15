@@ -1,0 +1,8 @@
+voz v1: 2.42 s (hueco 3.02 s, speed 1.06) CABE
+voz v2: 6.80 s (hueco 8.70 s, speed 1.06) CABE
+voz v3: 7.17 s (hueco 6.95 s, speed 1.06) NO CABE
+voz v3: 6.84 s (hueco 6.95 s, speed 1.12) CABE
+voz v4: 3.31 s (hueco 2.87 s, speed 1.06) NO CABE
+voz v4: 3.12 s (hueco 2.87 s, speed 1.12) NO CABE
+voz v4: 2.68 s (hueco 2.87 s, speed 1.15) CABE
+musica: 23.07 s (pedido 23 s)

@@ -59,9 +59,11 @@
       display: flex; align-items: flex-end; justify-content: center;
     }
     .obj-box.cerca { top: 540px; height: 1480px; }
+    .obj-box.libre { top: 580px; height: 890px; align-items: center; }
     .obj-img {
       width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block;
     }
+    .obj-box.libre .obj-img { object-position: center center; }
     .bg-noche-wrap .obj-img {
       filter: drop-shadow(0 0 28px rgba(217,178,92,0.32)) brightness(1.06);
     }
@@ -112,19 +114,20 @@
     }
 
   </style>
-  <div id="root" class="bg-noche-wrap claro-txt" data-composition-id="s01" data-width="1080" data-height="1920">
-    <div class="bg-noche" data-layout-allow-overflow>
+  <div id="root" data-composition-id="s01" data-width="1080" data-height="1920">
+    <div id="escena" class="bg-noche-wrap claro-txt" style="position:absolute;inset:0;overflow:hidden;" data-layout-allow-overflow>
+      <div class="bg-noche" data-layout-allow-overflow>
           <div class="halo-vino" data-layout-allow-overflow></div>
           <div class="halo-oro" data-layout-allow-overflow></div>
           <div class="malla-noche" id="malla" data-layout-allow-overflow></div>
         </div>
-    <div class="anillo-wrap" id="anillos" data-layout-allow-overflow>
-      <div class="anillo" style="width:740px;height:740px;"></div>
-      <div class="anillo" style="width:1120px;height:1120px;"></div>
-    </div>
-    <div id="stage" data-layout-allow-overflow>
-      <div id="visual" data-layout-allow-overflow data-layout-allow-occlusion>
-        
+      <div class="anillo-wrap" id="anillos" data-layout-allow-overflow>
+        <div class="anillo" style="width:740px;height:740px;"></div>
+        <div class="anillo" style="width:1120px;height:1120px;"></div>
+      </div>
+      <div id="stage" data-layout-allow-overflow>
+        <div id="visual" data-layout-allow-overflow data-layout-allow-occlusion>
+          
         <div style="position:absolute;inset:-40px;background-image:url('assets/media/bg-cocina.jpg');background-size:cover;background-position:center;filter:brightness(0.42) contrast(1.08);" data-layout-allow-overflow></div>
         <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(10,8,12,0.88) 0%, rgba(10,8,12,0.52) 48%, rgba(10,8,12,0.92) 100%);" data-layout-allow-overflow></div>
         <div style="position:absolute;left:130px;top:720px;width:720px;" class="pildora-viva" data-layout-allow-occlusion>
@@ -132,21 +135,23 @@
           <div><div class="pv-t">Cocina a tope cada servicio</div><div class="pv-d">Pero el cliente habitual no vuelve contigo</div></div>
         </div>
         
+        </div>
+        <div id="texto" data-layout-allow-occlusion>
+          <div class="chico"><span style="display:inline-block;white-space:nowrap"><span class="lt">T</span><span class="lt">ú</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">s</span><span class="lt">a</span><span class="lt">c</span><span class="lt">a</span><span class="lt">s</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">c</span><span class="lt">o</span><span class="lt">c</span><span class="lt">i</span><span class="lt">n</span><span class="lt">a</span></span></div>
+          <div id="clave-wrap"><div class="clave" style="font-size:130px;"><span style="display:inline-block;white-space:nowrap"><span class="lt">C</span><span class="lt">A</span><span class="lt">D</span><span class="lt">A</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">N</span><span class="lt">O</span><span class="lt">C</span><span class="lt">H</span><span class="lt">E</span></span></div></div>
+          
+        </div>
       </div>
-      <div id="texto" data-layout-allow-occlusion>
-        <div class="chico"><span style="display:inline-block;white-space:nowrap"><span class="lt">T</span><span class="lt">ú</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">s</span><span class="lt">a</span><span class="lt">c</span><span class="lt">a</span><span class="lt">s</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">c</span><span class="lt">o</span><span class="lt">c</span><span class="lt">i</span><span class="lt">n</span><span class="lt">a</span></span></div>
-        <div id="clave-wrap"><div class="clave" style="font-size:130px;"><span style="display:inline-block;white-space:nowrap"><span class="lt">C</span><span class="lt">A</span><span class="lt">D</span><span class="lt">A</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">N</span><span class="lt">O</span><span class="lt">C</span><span class="lt">H</span><span class="lt">E</span></span></div></div>
-        
-      </div>
+      <div id="flash" data-layout-allow-overflow></div>
     </div>
-    <div id="flash" data-layout-allow-overflow></div>
   </div>
   <script>
     const DUR = 1.75;
     const EMPUJA = 0.84;
+    const T_IN = Math.min(0.52, DUR * 0.34);
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#stage", { scale: 2.15 }, { scale: 1.0, duration: Math.min(0.68, DUR * 0.42), ease: "expo.out" }, 0);
-    tl.to("#stage", { scale: 1.045, x: -10, y: -8, rotation: -0.18, duration: Math.max(0.35, DUR - 0.55), ease: "sine.inOut" }, Math.min(0.55, DUR * 0.35));
+    tl.fromTo("#stage", { scale: 2.15 }, { scale: 1.0, duration: T_IN, ease: "expo.out" }, 0);
+    tl.to("#stage", { scale: 1.045, x: -10, y: -8, rotation: -0.18, duration: Math.max(0.25, DUR - T_IN), ease: "sine.inOut" }, T_IN);
     tl.fromTo("#visual", { filter: "blur(18px)" }, { filter: "blur(0px)", duration: 0.34, ease: "power2.out" }, 0);
     tl.fromTo("#visual", { y: 12 }, { y: -12, duration: DUR, ease: "none" }, 0);
     tl.fromTo("#anillos", { rotation: 0, scale: 0.96 }, { rotation: -12, scale: 1.06, duration: DUR, ease: "none" }, 0);

@@ -1,34 +1,34 @@
 {
   "pieza": "org-p3-motor-en-directo",
   "titulo": "Agencia DKitchen · En tu zona faltan apps propias",
-  "duracion": 24,
+  "duracion": 19,
   "fps": 30,
   "voz": {
     "model": "edge-tts",
     "voice": "es-ES-AlvaroNeural",
-    "rate": "+14%"
+    "rate": "+6%"
   },
   "tramos_voz": [
     {
       "id": "t1",
       "inicio": 0.1,
-      "fin_max": 7.8,
+      "fin_max": 6.0,
       "texto": "En tu calle hay decenas de restaurantes pagando de más y nadie les ofrece su app."
     },
     {
       "id": "t2",
-      "inicio": 8.1,
-      "fin_max": 15.8,
+      "inicio": 6.3,
+      "fin_max": 12.2,
       "texto": "Llegas con demos funcionando, cierras desde Mi Agencia y cobras en tu Stripe sin programar."
     },
     {
       "id": "t3",
-      "inicio": 16.1,
-      "fin_max": 23.8,
+      "inicio": 12.5,
+      "fin_max": 18.8,
       "texto": "Licencia vitalicia doscientos treinta y nueve con noventa y nueve hasta enero, con quince días de garantía."
     }
   ],
-  "musica": "Vibing Over Venus — Kevin MacLeod (CC-BY 4.0)",
+  "musica": "Inspired — Kevin MacLeod (CC-BY 4.0)",
   "qc": {
     "lufs": -14,
     "tolerancia_lufs": 1,

@@ -124,7 +124,7 @@
     #p3-left { position: absolute; left: 74px; top: 294px; width: 416px; }
     #p3-tit { margin-top: 14px; font-size: 56px; }
     #p3-sub { margin-top: 20px; }
-    #p3-marq { position: absolute; left: 0; right: 0; top: 1054px; }
+    #p3-marq { position: absolute; left: 74px; width: 836px; top: 1054px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.16); padding: 14px 0; }
     #p3-movil { position: absolute; left: 526px; top: 292px; width: 344px; height: 730px; }
   </style>
   <div id="root" data-composition-id="p3_calle" data-width="1080" data-height="1920">
@@ -156,11 +156,11 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p3-foto", { scale: 1.0, x: -16 }, { scale: 1.09, x: 16, duration: 8.0, ease: "none" }, 0);
-    tl.fromTo("#p3-left", { y: 12, opacity: 0.9 }, { y: -8, opacity: 1, duration: 8.0, ease: "none" }, 0);
-    tl.fromTo("#p3-movil", { y: 16, opacity: 0.92 }, { y: -12, opacity: 1, duration: 8.0, ease: "none" }, 0);
-    tl.fromTo("#p3-movil .marco-img", { y: 0 }, { y: -640, duration: 8.0, ease: "none" }, 0);
-    tl.fromTo("#p3-marq-fila", { x: 0 }, { x: -640, duration: 8.0, ease: "none" }, 0);
+    tl.fromTo("#p3-foto", { scale: 1.0, x: -16 }, { scale: 1.09, x: 16, duration: 6.2, ease: "none" }, 0);
+    tl.fromTo("#p3-left", { y: 12, opacity: 0.9 }, { y: -8, opacity: 1, duration: 6.2, ease: "none" }, 0);
+    tl.fromTo("#p3-movil", { y: 16, opacity: 0.92 }, { y: -12, opacity: 1, duration: 6.2, ease: "none" }, 0);
+    tl.fromTo("#p3-movil .marco-img", { y: 0 }, { y: -640, duration: 6.2, ease: "none" }, 0);
+    tl.fromTo("#p3-marq-fila", { x: 0 }, { x: -640, duration: 6.2, ease: "none" }, 0);
     window.__timelines["p3_calle"] = tl;
   </script>
 </template></body></html>

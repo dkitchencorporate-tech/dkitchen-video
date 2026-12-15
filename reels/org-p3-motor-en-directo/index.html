@@ -37,8 +37,8 @@
     </style>
   </head>
   <body>
-    <div id="raiz" data-composition-id="org-p3-motor-en-directo" data-start="0" data-width="1080" data-height="1920" data-duration="24">
-      <div id="fondo" class="clip" data-start="0" data-duration="24" data-track-index="0" data-layout-allow-overflow>
+    <div id="raiz" data-composition-id="org-p3-motor-en-directo" data-start="0" data-width="1080" data-height="1920" data-duration="19">
+      <div id="fondo" class="clip" data-start="0" data-duration="19" data-track-index="0" data-layout-allow-overflow>
         <div id="halo-vino" class="halo"></div>
         <div id="halo-rosa" class="halo"></div>
         <div id="halo-oro" class="halo"></div>
@@ -47,12 +47,12 @@
       </div>
 
       <div id="camara">
-        <div id="p3_calle" data-composition-id="p3_calle" data-composition-src="compositions/p3_calle.html" data-start="0" data-duration="8.0" data-track-index="1" data-width="1080" data-height="1920"></div>
-        <div id="p3_agencia" data-composition-id="p3_agencia" data-composition-src="compositions/p3_agencia.html" data-start="8.0" data-duration="8.0" data-track-index="1" data-width="1080" data-height="1920"></div>
-        <div id="p3_cierre" data-composition-id="p3_cierre" data-composition-src="compositions/p3_cierre.html" data-start="16.0" data-duration="8.0" data-track-index="1" data-width="1080" data-height="1920"></div>
+        <div id="p3_calle" data-composition-id="p3_calle" data-composition-src="compositions/p3_calle.html" data-start="0" data-duration="6.2" data-track-index="1" data-width="1080" data-height="1920"></div>
+        <div id="p3_agencia" data-composition-id="p3_agencia" data-composition-src="compositions/p3_agencia.html" data-start="6.2" data-duration="6.2" data-track-index="1" data-width="1080" data-height="1920"></div>
+        <div id="p3_cierre" data-composition-id="p3_cierre" data-composition-src="compositions/p3_cierre.html" data-start="12.4" data-duration="6.6" data-track-index="1" data-width="1080" data-height="1920"></div>
       </div>
 
-      <div id="subs" class="clip" data-start="0" data-duration="24" data-track-index="2" data-layout-allow-occlusion>
+      <div id="subs" class="clip" data-start="0" data-duration="19" data-track-index="2" data-layout-allow-occlusion>
         <div class="sub" id="sub-t1" data-layout-allow-occlusion><span>Restaurantes pagando de más</span><span class="blk oro">sin nadie que les enseñe su app.</span></div>
         <div class="sub" id="sub-t2" data-layout-allow-occlusion><span>Demos reales, contratos listos</span><span class="blk verde">y cobro en tu Stripe.</span></div>
         <div class="sub" id="sub-t3" data-layout-allow-occlusion><span class="oro">239,99 € hasta 31/01</span><span>·</span><span class="verde">15 días de garantía</span></div>
@@ -60,18 +60,18 @@
 
       <hf-audio-group id="voz" data-label="Voz" data-volume="1"
         data-fx-chain='{"version":1,"nodes":[{"type":"highpass","id":"v1","label":"Remove Rumble","params":{"frequency":80,"q":0.707,"poles":"2"}},{"type":"peaking","id":"v2","label":"Reduce Mud","params":{"frequency":250,"gain":-3,"q":1.2}},{"type":"compressor","id":"v3","label":"Even Out Loudness","params":{"threshold":-20,"ratio":3,"attack":10,"release":180,"knee":2.83,"makeup":3,"mix":1}},{"type":"peaking","id":"v4","label":"Add Clarity","params":{"frequency":3000,"gain":2.5,"q":1}},{"type":"limiter","id":"v5","label":"Peak Ceiling","params":{"limit":-2.8,"attack":5,"release":50,"level_out":0}}]}'></hf-audio-group>
-      <audio id="voz-t1" data-audio-group="voz" src="audio/voz-t1.mp3" data-start="0.1" data-duration="7.7" data-track-index="10" data-volume="1"></audio>
-      <audio id="voz-t2" data-audio-group="voz" src="audio/voz-t2.mp3" data-start="8.1" data-duration="7.7" data-track-index="10" data-volume="1"></audio>
-      <audio id="voz-t3" data-audio-group="voz" src="audio/voz-t3.mp3" data-start="16.1" data-duration="7.7" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-t1" data-audio-group="voz" src="audio/voz-t1.mp3" data-start="0.1" data-duration="5.9" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-t2" data-audio-group="voz" src="audio/voz-t2.mp3" data-start="6.3" data-duration="5.9" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-t3" data-audio-group="voz" src="audio/voz-t3.mp3" data-start="12.5" data-duration="6.3" data-track-index="10" data-volume="1"></audio>
 
-      <audio id="musica" data-audio-group="musica" src="audio/musica.mp3" data-start="0" data-duration="23.92" data-track-index="11" data-volume="0.34"
-        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0},{"t":0.35,"v":0.34},{"t":23.0,"v":0.34},{"t":23.92,"v":0}]}]}'></audio>
+      <audio id="musica" data-audio-group="musica" src="audio/musica.mp3" data-start="0" data-duration="18.92" data-track-index="11" data-volume="0.34"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0,"v":0},{"t":0.35,"v":0.34},{"t":18.0,"v":0.34},{"t":18.92,"v":0}]}]}'></audio>
 
       <audio id="sfx-1" data-audio-group="sfx" src="marca/sonido/impacto-suave.mp3" data-start="0.05" data-duration="0.7" data-track-index="12" data-volume="0.4"></audio>
-      <audio id="sfx-2" data-audio-group="sfx" src="marca/sonido/whoosh.mp3" data-start="7.95" data-duration="0.5" data-track-index="12" data-volume="0.37"></audio>
-      <audio id="sfx-3" data-audio-group="sfx" src="marca/sonido/pop.mp3" data-start="10.2" data-duration="0.35" data-track-index="12" data-volume="0.42"></audio>
-      <audio id="sfx-4" data-audio-group="sfx" src="marca/sonido/whoosh.mp3" data-start="15.95" data-duration="0.5" data-track-index="12" data-volume="0.37"></audio>
-      <audio id="sfx-5" data-audio-group="sfx" src="marca/sonido/cierre.mp3" data-start="22.6" data-duration="1.1" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-2" data-audio-group="sfx" src="marca/sonido/whoosh.mp3" data-start="6.15" data-duration="0.5" data-track-index="12" data-volume="0.37"></audio>
+      <audio id="sfx-3" data-audio-group="sfx" src="marca/sonido/pop.mp3" data-start="8.0" data-duration="0.35" data-track-index="12" data-volume="0.42"></audio>
+      <audio id="sfx-4" data-audio-group="sfx" src="marca/sonido/whoosh.mp3" data-start="12.35" data-duration="0.5" data-track-index="12" data-volume="0.37"></audio>
+      <audio id="sfx-5" data-audio-group="sfx" src="marca/sonido/cierre.mp3" data-start="17.6" data-duration="1.1" data-track-index="12" data-volume="0.45"></audio>
     </div>
 
     <script>
@@ -89,7 +89,7 @@
         caja.appendChild(p);
         particulas.push({ el: p, dy: -(140 + rnd() * 220), dx: (rnd() - 0.5) * 90 });
       }
-      const D = 24;
+      const D = 19;
       const tl = gsap.timeline({ paused: true });
       tl.to("#halo-vino", { x: 140, y: 90, scale: 1.12, duration: D, ease: "none" }, 0);
       tl.to("#halo-rosa", { x: -120, y: -80, scale: 1.08, duration: D, ease: "none" }, 0);
@@ -102,9 +102,9 @@
         tl.fromTo("#" + id + " span", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power2.out", stagger: 0.06 }, inicio);
         tl.to("#" + id, { opacity: 0, duration: 0.16, ease: "power2.in" }, fin - 0.16);
       }
-      subtitulo("sub-t1", 0.1, 7.8);
-      subtitulo("sub-t2", 8.1, 15.8);
-      subtitulo("sub-t3", 16.1, 23.8);
+      subtitulo("sub-t1", 0.1, 6.0);
+      subtitulo("sub-t2", 6.3, 12.2);
+      subtitulo("sub-t3", 12.5, 18.8);
       window.__timelines["org-p3-motor-en-directo"] = tl;
     </script>
   </body>

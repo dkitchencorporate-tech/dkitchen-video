@@ -148,15 +148,15 @@
       </div></div>
     </div>
     <div id="p3f-btn" class="btn-vino" data-layout-allow-occlusion>
-      <div class="btn-destello" id="p3f-sheen"></div>
+      <div class="btn-destello" id="p3f-sheen" data-layout-allow-overflow></div>
       dkitchencorporate.es/emprende
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#p3f-pill, #p3f-izq", { y: 12, opacity: 0.9 }, { y: -8, opacity: 1, duration: 8.0, ease: "none" }, 0);
-    tl.fromTo("#p3f-movil", { y: 16, opacity: 0.92 }, { y: -12, opacity: 1, duration: 8.0, ease: "none" }, 0);
-    tl.fromTo("#p3f-movil .marco-img", { y: 0 }, { y: -560, duration: 8.0, ease: "none" }, 0);
+    tl.fromTo("#p3f-pill, #p3f-izq", { y: 12, opacity: 0.9 }, { y: -8, opacity: 1, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#p3f-movil", { y: 16, opacity: 0.92 }, { y: -12, opacity: 1, duration: 6.6, ease: "none" }, 0);
+    tl.fromTo("#p3f-movil .marco-img", { y: 0 }, { y: -560, duration: 6.6, ease: "none" }, 0);
     tl.fromTo("#p3f-sheen", { xPercent: -120 }, { xPercent: 120, duration: 2.2, ease: "sine.inOut", repeat: 3 }, 0.4);
     window.__timelines["p3_cierre"] = tl;
   </script>

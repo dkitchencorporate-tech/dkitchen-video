@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>s19</title></head><body>
+<template id="s19">
+  <style>
+
+    :root {
+      --noche: #0A080C;
+      --carbon: #1B1D22;
+      --tinta: #19211B;
+      --crema: #F7F5F2;
+      --linea: #D6D6D1;
+      --vino: #6E0C2B;
+      --vino-reflejo: #A3184A;
+      --oro: #D9B25C;
+      --oro-brillo: #E9C877;
+      --exito: #2F8F6B;
+      --exito-claro: #7FD1AE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .bg-crema { position: absolute; inset: 0; background: #F7F5F2; }
+    .bg-noche { position: absolute; inset: 0; background: #0A080C; }
+    .malla-crema { position: absolute; inset: -60px; opacity: 0.085; background-image: radial-gradient(#19211B 1.4px, transparent 1.4px); background-size: 28px 28px; }
+    .malla-noche { position: absolute; inset: -60px; opacity: 0.08; background-image: radial-gradient(#FFFFFF 1.4px, transparent 1.4px); background-size: 28px 28px; }
+    .halo-vino { position: absolute; left: -240px; top: -180px; width: 980px; height: 980px; border-radius: 50%; filter: blur(90px); background: radial-gradient(closest-side, rgba(110,12,43,0.62), transparent); }
+    .halo-oro { position: absolute; right: -220px; bottom: 120px; width: 880px; height: 880px; border-radius: 50%; filter: blur(90px); background: radial-gradient(closest-side, rgba(217,178,92,0.28), transparent); }
+    .halo-crema { position: absolute; right: -200px; top: -160px; width: 840px; height: 840px; border-radius: 50%; filter: blur(80px); background: radial-gradient(closest-side, rgba(110,12,43,0.12), transparent); }
+    .anillo-wrap { position: absolute; inset: 0; pointer-events: none; }
+    .anillo { position: absolute; left: 50%; top: 1120px; border-radius: 50%; transform: translate(-50%, -50%); border: 1.5px solid rgba(110,12,43,0.14); }
+    .bg-noche-wrap .anillo { border-color: rgba(217,178,92,0.16); }
+    #stage { position: absolute; inset: 0; transform-origin: 50% 42%; }
+    #texto {
+      position: absolute; left: 72px; top: 274px; width: 836px; z-index: 6;
+      text-align: center;
+    }
+    .chico {
+      font-family: var(--font-body); font-weight: 600; font-size: 46px; line-height: 1.12;
+      letter-spacing: -0.02em; color: #19211B;
+    }
+    .claro-txt .chico { color: #FFFFFF; }
+    #clave-wrap { margin-top: 10px; transform-origin: 50% 50%; }
+    .clave {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 600;
+      line-height: 0.94; letter-spacing: -0.02em; color: #6E0C2B;
+    }
+    .claro-txt .clave { color: #E9C877; }
+    .sub-dato {
+      margin: 18px auto 0; display: inline-block; padding: 10px 26px; border-radius: 999px;
+      font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.15;
+      background: #19211B; color: #FFFFFF;
+    }
+    .claro-txt .sub-dato { background: #E9C877; color: #0A080C; }
+    .lt { display: inline-block; }
+
+    /* Objetos recortados: nacen +100 px bajo borde inferior */
+    #visual { position: absolute; inset: 0; z-index: 3; }
+    .obj-box {
+      position: absolute; left: 72px; width: 836px; top: 585px; height: 1435px;
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    .obj-box.cerca { top: 540px; height: 1480px; }
+    .obj-img {
+      width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block;
+    }
+    .bg-noche-wrap .obj-img {
+      filter: drop-shadow(0 0 28px rgba(217,178,92,0.32)) brightness(1.06);
+    }
+    .obj-close .obj-img { transform: scale(1.16); transform-origin: center bottom; }
+    .foco-oscuro {
+      position: absolute; left: 50%; top: 1080px; width: 780px; height: 780px; transform: translate(-50%, -50%);
+      border-radius: 50%; background: radial-gradient(closest-side, rgba(217,178,92,0.22), rgba(110,12,43,0.45), transparent);
+      filter: blur(28px);
+    }
+
+    /* Marco titanio recto (0 deg) exacto web */
+    .marco-titanio {
+      border-radius: 44px; padding: 3px;
+      background: linear-gradient(145deg, #6b707b, #1b1d22 35%, #0b0c0f 70%, #4a4e57);
+      box-shadow: 0 44px 86px -18px rgba(0,0,0,0.48);
+    }
+    .marco-bisel { width: 100%; height: 100%; border-radius: 41px; background: #0B0C0F; padding: 8px; }
+    .marco-pantalla { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #0B0C0F; }
+    .marco-isla { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 86px; height: 20px; border-radius: 999px; background: #000000; z-index: 8; }
+    .marco-reflejo { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.16) 48%, transparent 60%); z-index: 7; pointer-events: none; }
+    .marco-img { width: 100%; display: block; margin-top: 0; }
+
+    .pildora-viva {
+      display: flex; align-items: center; gap: 14px; border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.16); background: rgba(27,29,34,0.94); padding: 18px 24px;
+      box-shadow: 0 24px 50px rgba(0,0,0,0.45);
+    }
+    .dot-verde { width: 16px; height: 16px; border-radius: 50%; background: #2F8F6B; flex-shrink: 0; box-shadow: 0 0 0 6px rgba(47,143,107,0.28); }
+    .dot-vino { width: 16px; height: 16px; border-radius: 50%; background: #A3184A; flex-shrink: 0; box-shadow: 0 0 0 6px rgba(163,24,74,0.28); }
+    .pv-t { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.1; color: #FFFFFF; }
+    .pv-d { font-family: var(--font-body); font-weight: 500; font-size: 32px; line-height: 1.2; color: rgba(255,255,255,0.78); margin-top: 6px; }
+
+    .btn-vino {
+      position: relative; overflow: hidden;
+      background-image: linear-gradient(160deg, #A3184A 0%, #6E0C2B 40%, #3E0515 74%, #6E0C2B 100%);
+      color: #FFFFFF; border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.28), 0 16px 38px rgba(163,24,74,0.58), 0 0 0 1px rgba(255,140,175,0.20);
+      font-family: var(--font-display); font-weight: 700; font-size: 40px; text-align: center;
+      padding: 24px 28px;
+    }
+    .btn-destello {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.32) 50%, transparent 65%);
+    }
+    #flash {
+      position: absolute; inset: 0; z-index: 9; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at 50% 45%, rgba(255,255,255,0.85), rgba(233,200,119,0.25));
+    }
+
+  </style>
+  <div id="root" class="bg-crema-wrap" data-composition-id="s19" data-width="1080" data-height="1920">
+    <div class="bg-crema" data-layout-allow-overflow>
+          <div class="halo-crema" data-layout-allow-overflow></div>
+          <div class="malla-crema" id="malla" data-layout-allow-overflow></div>
+        </div>
+    <div class="anillo-wrap" id="anillos" data-layout-allow-overflow>
+      <div class="anillo" style="width:740px;height:740px;"></div>
+      <div class="anillo" style="width:1120px;height:1120px;"></div>
+    </div>
+    <div id="stage" data-layout-allow-overflow>
+      <div id="visual" data-layout-allow-overflow data-layout-allow-occlusion>
+        
+        <div class="obj-box" data-layout-allow-overflow>
+          <img class="obj-img" src="assets/media/obj_mano_senala.png" alt="" data-layout-ignore />
+        </div>
+      </div>
+      <div id="texto" data-layout-allow-occlusion>
+        <div class="chico"><span style="display:inline-block;white-space:nowrap"><span class="lt">T</span><span class="lt">u</span><span class="lt">s</span></span> <span style="display:inline-block;white-space:nowrap"><span class="lt">c</span><span class="lt">l</span><span class="lt">i</span><span class="lt">e</span><span class="lt">n</span><span class="lt">t</span><span class="lt">e</span><span class="lt">s</span></span></div>
+        <div id="clave-wrap"><div class="clave" style="font-size:152px;"><span style="display:inline-block;white-space:nowrap"><span class="lt">T</span><span class="lt">A</span><span class="lt">M</span><span class="lt">B</span><span class="lt">I</span><span class="lt">É</span><span class="lt">N</span></span></div></div>
+        
+      </div>
+    </div>
+    <div id="flash" data-layout-allow-overflow></div>
+  </div>
+  <script>
+    const DUR = 1.85;
+    const EMPUJA = 0.888;
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#stage", { scale: 2.15 }, { scale: 1.0, duration: Math.min(0.68, DUR * 0.42), ease: "expo.out" }, 0);
+    tl.to("#stage", { scale: 1.045, x: -10, y: -8, rotation: -0.18, duration: Math.max(0.35, DUR - 0.55), ease: "sine.inOut" }, Math.min(0.55, DUR * 0.35));
+    tl.fromTo("#visual", { filter: "blur(18px)" }, { filter: "blur(0px)", duration: 0.34, ease: "power2.out" }, 0);
+    tl.fromTo("#visual", { y: 12 }, { y: -12, duration: DUR, ease: "none" }, 0);
+    tl.fromTo("#anillos", { rotation: 0, scale: 0.96 }, { rotation: -12, scale: 1.06, duration: DUR, ease: "none" }, 0);
+    tl.fromTo("#malla", { x: 14 }, { x: -14, duration: DUR, ease: "none" }, 0);
+    const lts = document.querySelectorAll(".lt");
+    const stg = Math.min(0.025, 0.28 / Math.max(1, lts.length));
+    tl.fromTo(lts, { y: 12, scale: 0.9, opacity: 0.08 }, { y: 0, scale: 1, opacity: 1, duration: 0.12, stagger: stg, ease: "power2.out" }, 0);
+    tl.fromTo("#clave-wrap", { scale: 1 }, { scale: 1.075, duration: 0.21, yoyo: true, repeat: 1, ease: "power2.out" }, EMPUJA);
+    
+    
+    tl.fromTo("#flash", { opacity: 0 }, { opacity: 0.24, duration: 0.09, yoyo: true, repeat: 1, ease: "sine.inOut" }, Math.max(0, DUR - 0.19));
+    window.__timelines["s19"] = tl;
+  </script>
+</template></body></html>

@@ -15,11 +15,47 @@
       "speed": 1.06
     }
   },
-  "tramos_voz": [],
+  "tramos_voz": [
+    {
+      "id": "v1",
+      "inicio": 0.1,
+      "fin_max": 5.1,
+      "texto": "[serious] Tú sacas la cocina cada noche... pero el cliente que te compra desde casa... se va a otro bolsillo."
+    },
+    {
+      "id": "v2",
+      "inicio": 5.25,
+      "fin_max": 10.75,
+      "texto": "[focused] Si tienes hamburguesería, pizzería o local con reparto... necesitas tu propia app, con tu nombre."
+    },
+    {
+      "id": "v3",
+      "inicio": 10.9,
+      "fin_max": 15.75,
+      "texto": "[excited] El pedido entra en cocina al instante. Cobras sin peaje, sumas puntos y pausas en hora punta."
+    },
+    {
+      "id": "v4",
+      "inicio": 15.9,
+      "fin_max": 21.1,
+      "texto": "[whispering] Piensas que esto cuesta meses y miles de euros... [curious] ¿Y si te la entregamos ya montada?"
+    },
+    {
+      "id": "v5",
+      "inicio": 21.5,
+      "fin_max": 28.6,
+      "texto": "[confident] En De-Kitchen la montamos con tu carta. Servidores, mejoras y soporte diario. Desde setecientos euros, con dos meses incluidos."
+    },
+    {
+      "id": "v6",
+      "inicio": 28.75,
+      "fin_max": 35.8,
+      "texto": "[warm] La cocina ya es tuya. Tus clientes también. [excited] Entra en dekitchencorporate punto es barra signature."
+    }
+  ],
   "musica": {
     "api": true,
-    "origen": "ElevenLabs Music (API)",
-    "prompt": "Cinematic editorial brand reel instrumental, 37 seconds, dark luxury tension to confident reveal, no vocals. 0 to 11 seconds: crisp deep pulses, atmospheric tension, minimal percussive clicks leaving clear room for narration. 11 to 16 seconds: tight energetic rhythmic pulse building momentum. 16 to 21 seconds: drops down to a deep low tense heartbeat and ambient breath, fading to near silence at 21 seconds. 21.5 to 36 seconds: dramatic short riser into a powerful, sleek, confident modern bass and strings reveal groove, clean decisive final hit at 36 seconds."
+    "origen": "ElevenLabs Music (API)"
   },
   "sfx_api": [],
   "qc": {

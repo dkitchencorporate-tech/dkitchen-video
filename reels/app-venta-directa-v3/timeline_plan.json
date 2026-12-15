@@ -1,0 +1,235 @@
+{
+  "screens": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "dur": 1.75,
+      "tramo": "v1",
+      "cue": "sacas",
+      "kw": "noche"
+    },
+    {
+      "id": "s02",
+      "start": 1.75,
+      "dur": 1.65,
+      "tramo": "v1",
+      "cue": "cliente",
+      "kw": "casa"
+    },
+    {
+      "id": "s03",
+      "start": 3.4,
+      "dur": 1.8,
+      "tramo": "v1",
+      "cue": [
+        "otro",
+        "margen"
+      ],
+      "kw": [
+        "bolsillo"
+      ]
+    },
+    {
+      "id": "s04",
+      "start": 5.2,
+      "dur": 1.85,
+      "tramo": "v2",
+      "cue": "tienes",
+      "kw": "reparto"
+    },
+    {
+      "id": "s05",
+      "start": 7.05,
+      "dur": 1.85,
+      "tramo": "v2",
+      "cue": "necesitas",
+      "kw": "app"
+    },
+    {
+      "id": "s06",
+      "start": 8.9,
+      "dur": 1.95,
+      "tramo": "v2",
+      "cue": "con",
+      "kw": "nombre"
+    },
+    {
+      "id": "s07",
+      "start": 10.85,
+      "dur": 1.25,
+      "tramo": "v3",
+      "cue": "pedido",
+      "kw": "cocina"
+    },
+    {
+      "id": "s08",
+      "start": 12.1,
+      "dur": 1.25,
+      "tramo": "v3",
+      "cue": "instante",
+      "kw": "vivo"
+    },
+    {
+      "id": "s09",
+      "start": 13.35,
+      "dur": 1.25,
+      "tramo": "v3",
+      "cue": "cobras",
+      "kw": "peaje"
+    },
+    {
+      "id": "s10",
+      "start": 14.6,
+      "dur": 1.25,
+      "tramo": "v3",
+      "cue": "puntos",
+      "kw": "pausa"
+    },
+    {
+      "id": "s11",
+      "start": 15.85,
+      "dur": 1.7,
+      "tramo": "v4",
+      "cue": "cuesta",
+      "kw": "meses"
+    },
+    {
+      "id": "s12",
+      "start": 17.55,
+      "dur": 1.7,
+      "tramo": "v4",
+      "cue": "miles",
+      "kw": "euros"
+    },
+    {
+      "id": "s13",
+      "start": 19.25,
+      "dur": 2.2,
+      "tramo": "v4",
+      "cue": [
+        "entregamos",
+        "si"
+      ],
+      "kw": [
+        "montada"
+      ]
+    },
+    {
+      "id": "s14",
+      "start": 21.45,
+      "dur": 1.85,
+      "tramo": "v5",
+      "cue": [
+        "kitchen",
+        "montamos"
+      ],
+      "kw": [
+        "carta",
+        "montamos"
+      ]
+    },
+    {
+      "id": "s15",
+      "start": 23.3,
+      "dur": 1.85,
+      "tramo": "v5",
+      "cue": [
+        "servidores"
+      ],
+      "kw": [
+        "soporte"
+      ]
+    },
+    {
+      "id": "s16",
+      "start": 25.15,
+      "dur": 1.8,
+      "tramo": "v5",
+      "cue": [
+        "setecientos",
+        "700",
+        "desde"
+      ],
+      "kw": [
+        "euros",
+        "700"
+      ]
+    },
+    {
+      "id": "s17",
+      "start": 26.95,
+      "dur": 1.75,
+      "tramo": "v5",
+      "cue": [
+        "meses",
+        "dos",
+        "2"
+      ],
+      "kw": [
+        "incluidos"
+      ]
+    },
+    {
+      "id": "s18",
+      "start": 28.7,
+      "dur": 1.85,
+      "tramo": "v6",
+      "cue": "cocina",
+      "kw": "tuya"
+    },
+    {
+      "id": "s19",
+      "start": 30.55,
+      "dur": 1.85,
+      "tramo": "v6",
+      "cue": "clientes",
+      "kw": "tambien"
+    },
+    {
+      "id": "s20",
+      "start": 32.4,
+      "dur": 3.6,
+      "tramo": "v6",
+      "cue": "signature",
+      "kw": "signature"
+    }
+  ],
+  "tramos": [
+    {
+      "id": "v1",
+      "inicio": 0.1,
+      "fin_max": 5.1,
+      "texto": "[serious] Tú sacas la cocina cada noche... pero el cliente que te compra desde casa... se va a otro bolsillo."
+    },
+    {
+      "id": "v2",
+      "inicio": 5.25,
+      "fin_max": 10.75,
+      "texto": "[focused] Si tienes hamburguesería, pizzería o local con reparto... necesitas tu propia app, con tu nombre."
+    },
+    {
+      "id": "v3",
+      "inicio": 10.9,
+      "fin_max": 15.75,
+      "texto": "[excited] El pedido entra en cocina al instante. Cobras sin peaje, sumas puntos y pausas en hora punta."
+    },
+    {
+      "id": "v4",
+      "inicio": 15.9,
+      "fin_max": 21.1,
+      "texto": "[whispering] Piensas que esto cuesta meses y miles de euros... [curious] ¿Y si te la entregamos ya montada?"
+    },
+    {
+      "id": "v5",
+      "inicio": 21.5,
+      "fin_max": 28.6,
+      "texto": "[confident] En De-Kitchen la montamos con tu carta. Servidores, mejoras y soporte diario. Desde setecientos euros, con dos meses incluidos."
+    },
+    {
+      "id": "v6",
+      "inicio": 28.75,
+      "fin_max": 35.8,
+      "texto": "[warm] La cocina ya es tuya. Tus clientes también. [excited] Entra en dekitchencorporate punto es barra signature."
+    }
+  ]
+}

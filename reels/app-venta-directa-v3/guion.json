@@ -58,68 +58,7 @@
     "origen": "ElevenLabs Music (API)",
     "prompt": "Cinematic editorial brand reel instrumental, 37 seconds, dark luxury tension to confident reveal, no vocals. 0 to 12 seconds: crisp deep pulses, atmospheric tension, minimal percussive clicks leaving clear room for narration. 12 to 19 seconds: tight energetic rhythmic pulse building momentum. 19 to 24 seconds: drops down to a deep low tense heartbeat and ambient breath, fading to near silence at 23.5 seconds. 24.5 to 36 seconds: dramatic short riser into a powerful, sleek, confident modern bass and strings reveal groove, clean decisive final hit at 36 seconds."
   },
-  "sfx_api": [
-    {
-      "id": "golpe_inicio",
-      "segundos": 1.2,
-      "prompt": "Deep cinematic bass hit with subtle metallic shimmer"
-    },
-    {
-      "id": "papel_bolsa",
-      "segundos": 0.8,
-      "prompt": "Crisp kraft paper bag rustle and banknotes snap"
-    },
-    {
-      "id": "golpe_fuerte",
-      "segundos": 1.0,
-      "prompt": "Sharp modern sub impact punch"
-    },
-    {
-      "id": "pasada_aire",
-      "segundos": 0.7,
-      "prompt": "Fast sleek editorial camera whoosh"
-    },
-    {
-      "id": "clic_ui",
-      "segundos": 0.5,
-      "prompt": "Crisp premium smartphone UI tap click"
-    },
-    {
-      "id": "campana_cocina",
-      "segundos": 1.0,
-      "prompt": "Crisp stainless steel restaurant service bell ding"
-    },
-    {
-      "id": "notificacion_pedido",
-      "segundos": 0.8,
-      "prompt": "Clean modern order received chime"
-    },
-    {
-      "id": "pago_ok",
-      "segundos": 0.8,
-      "prompt": "Subtle refined payment confirmation shimmer"
-    },
-    {
-      "id": "latido_tension",
-      "segundos": 2.2,
-      "prompt": "Deep slow dramatic heartbeat pulse twice"
-    },
-    {
-      "id": "subida_revelacion",
-      "segundos": 1.4,
-      "prompt": "Fast dramatic cinematic tension riser ending in a clean boom"
-    },
-    {
-      "id": "metal_engranaje",
-      "segundos": 0.9,
-      "prompt": "Crisp precision metallic lock click"
-    },
-    {
-      "id": "cierre_final",
-      "segundos": 1.3,
-      "prompt": "Sleek low cinematic resolution chord hit"
-    }
-  ],
+  "sfx_api": [],
   "qc": {
     "lufs": -14,
     "tolerancia_lufs": 1,

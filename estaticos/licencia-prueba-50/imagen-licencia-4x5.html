@@ -3,395 +3,440 @@
 <head>
   <meta charset="utf-8" />
   <meta name="exportar" content="png 1080x1350" />
-  <title>Agencia DKitchen · Licencia 4:5</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet" />
+  <title>Agencia DKitchen · Licencia 4:5 Web-Native</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Inter:wght@400;500;600;700&display=block" rel="stylesheet" />
   <style>
     :root {
-      --negro: #0A080C;
+      --noche: #0A080C;
+      --obsidiana: #0B0C0F;
+      --carbon: #1B1D22;
       --vino: #6E0C2B;
-      --vino-osc: #3E0515;
       --oro: #D9B25C;
-      --oro-claro: #F0C96F;
       --crema: #F7F5F2;
-      --verde: #10B981;
+      --exito: #2F8F6B;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       width: 1080px;
       height: 1350px;
       overflow: hidden;
-      background: var(--negro);
-      color: var(--crema);
+      background: var(--noche);
+      color: #FFFFFF;
       font-family: 'Inter', system-ui, sans-serif;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
-    .fondo {
+
+    /* FondoVivo exacto de src/components/dk/Movimiento.tsx */
+    .halo-rosa {
+      position: absolute;
+      right: -140px;
+      bottom: -240px;
+      width: 780px;
+      height: 780px;
+      border-radius: 50%;
+      opacity: 0.45;
+      filter: blur(95px);
+      background: radial-gradient(closest-side, rgba(163, 24, 74, 0.52), transparent);
+    }
+    .halo-vino {
+      position: absolute;
+      left: -240px;
+      top: -260px;
+      width: 860px;
+      height: 860px;
+      border-radius: 50%;
+      opacity: 0.55;
+      filter: blur(95px);
+      background: radial-gradient(closest-side, rgba(110, 12, 43, 0.62), transparent);
+    }
+    .halo-oro {
+      position: absolute;
+      left: 310px;
+      bottom: -280px;
+      width: 640px;
+      height: 640px;
+      border-radius: 50%;
+      opacity: 0.30;
+      filter: blur(95px);
+      background: radial-gradient(closest-side, rgba(217, 178, 92, 0.32), transparent);
+    }
+    .malla {
       position: absolute;
       inset: 0;
-      background: url('img/bg-barra.jpg') center 52% / cover no-repeat;
-      filter: brightness(0.32) saturate(0.95) contrast(1.08);
-    }
-    .velo {
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(10,8,12,0.92) 0%, rgba(10,8,12,0.58) 38%, rgba(10,8,12,0.75) 68%, #0A080C 82%),
-        radial-gradient(640px 540px at 72% 48%, rgba(110,12,43,0.52) 0%, rgba(10,8,12,0) 74%);
+      opacity: 0.085;
+      background-image: radial-gradient(#ffffff 1px, transparent 1px);
+      background-size: 24px 24px;
+      -webkit-mask-image: radial-gradient(ellipse at center, #000000 30%, transparent 78%);
+      mask-image: radial-gradient(ellipse at center, #000000 30%, transparent 78%);
     }
     .grano {
       position: absolute;
-      inset: -40%;
-      opacity: 0.06;
+      inset: 0;
+      opacity: 0.055;
       mix-blend-mode: overlay;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
-    .marco {
+
+    .lienzo {
       position: relative;
       z-index: 2;
       width: 100%;
       height: 100%;
-      padding: 68px;
+      padding: 64px 68px 56px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .cabecera {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .etiqueta {
+
+    /* Cabecera editorial de Portada.tsx / emprende/page.tsx */
+    .etiqueta-dk {
       display: inline-flex;
       align-items: center;
       gap: 14px;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-weight: 700;
+      font-weight: 500;
       font-size: 30px;
-      letter-spacing: 0.02em;
-      color: var(--oro-claro);
+      line-height: 1.2;
+      color: var(--oro);
     }
-    .etiqueta::before {
+    .etiqueta-dk::before {
       content: "";
-      display: block;
-      width: 46px;
-      height: 2px;
-      background: linear-gradient(90deg, var(--oro), var(--oro-claro));
+      width: 42px;
+      height: 1px;
+      background: currentColor;
+      opacity: 0.58;
     }
     h1 {
+      margin-top: 18px;
       font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-      font-weight: 800;
-      font-size: 62px;
+      font-weight: 600;
+      font-size: 68px;
       line-height: 0.98;
       letter-spacing: -0.035em;
-      color: var(--crema);
-      max-width: 910px;
+      color: #FFFFFF;
+      max-width: 930px;
     }
-    h1 em {
-      font-style: normal;
-      color: var(--oro-claro);
+    .acento-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--oro);
+      font-size: 74px;
+      display: inline-block;
     }
-    .sub {
-      font-size: 25px;
-      line-height: 1.35;
-      color: rgba(247,245,242,0.82);
-      max-width: 840px;
+    .bajada {
+      margin-top: 18px;
+      font-size: 23px;
+      line-height: 1.42;
+      color: rgba(255, 255, 255, 0.72);
+      max-width: 890px;
     }
 
+    /* Centro: Dolores abiertos sin cajas + AppsReales con Marco titanio */
     .centro {
+      position: relative;
       display: grid;
-      grid-template-columns: 520px 390px;
+      grid-template-columns: 440px 470px;
       gap: 34px;
       align-items: center;
-      position: relative;
-      margin: 8px 0;
+      margin: 6px 0;
     }
-
-    /* Panel fiel Mi Agencia */
-    .panel {
-      background: rgba(16, 12, 18, 0.94);
-      border: 1.5px solid rgba(217, 178, 92, 0.36);
-      border-radius: 26px;
-      padding: 26px;
-      box-shadow: 0 32px 70px rgba(0,0,0,0.75);
+    .lista-editorial {
       display: flex;
       flex-direction: column;
-      gap: 18px;
     }
-    .panel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(247,245,242,0.12);
+    .punto-dolor {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 22px 0;
     }
-    .panel-brand {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 24px;
+    .punto-dolor:last-child {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .punto-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 500;
+      font-size: 40px;
+      line-height: 0.95;
+      color: var(--oro);
+    }
+    .punto-t {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-size: 25px;
+      font-weight: 600;
       letter-spacing: -0.02em;
-      color: var(--crema);
+      line-height: 1.18;
+      color: #FFFFFF;
     }
-    .panel-brand span { color: var(--oro); }
-    .estado-dot {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #6EE7B7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      padding: 6px 12px;
-      border-radius: 999px;
+    .punto-d {
+      margin-top: 6px;
+      font-size: 18.5px;
+      line-height: 1.4;
+      color: rgba(255, 255, 255, 0.64);
     }
-    .bloque-lista {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .fila {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 13px 16px;
-      background: rgba(255,255,255,0.035);
-      border: 1px solid rgba(247,245,242,0.09);
-      border-radius: 14px;
-      font-size: 20px;
-    }
-    .fila .k { color: rgba(247,245,242,0.78); font-weight: 500; }
-    .fila .v {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 23px;
-      color: var(--oro-claro);
-    }
-    .fila.dest .v { color: #6EE7B7; }
-    .panel-nota {
-      padding-top: 12px;
-      border-top: 1px solid rgba(247,245,242,0.12);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 18px;
-      color: rgba(247,245,242,0.74);
-    }
-    .panel-nota strong { color: var(--crema); }
 
-    /* Movil RECTO estilo /dark-kitchen */
-    .movil-wrap {
+    /* Escenario derecho: dos moviles rectos Marco + pildoras DispositivoVivo */
+    .moviles-escena {
       position: relative;
-      display: flex;
-      justify-content: center;
+      height: 600px;
     }
-    .movil {
-      width: 368px;
-      height: 700px;
-      border-radius: 48px;
-      padding: 11px;
-      background: linear-gradient(145deg, #31292E, #0E0B0E 50%, #231D21);
-      box-shadow: 0 42px 84px rgba(0,0,0,0.88), 0 0 0 2px rgba(217,178,92,0.52);
-      position: relative;
-    }
-    .pantalla {
-      width: 100%;
-      height: 100%;
-      border-radius: 38px;
-      overflow: hidden;
-      background: #FFFFFF;
-      position: relative;
-    }
-    .isla {
+    .marco-wrap {
       position: absolute;
-      left: 50%;
-      top: 10px;
-      transform: translateX(-50%);
-      width: 106px;
-      height: 24px;
-      border-radius: 14px;
-      background: #080709;
-      z-index: 6;
+      width: 244px;
     }
-    .safe-barra {
-      height: 36px;
-      background: #FFFFFF;
+    .marco-wrap.uno { left: 10px; top: 8px; z-index: 2; }
+    .marco-wrap.dos { right: 4px; top: 72px; z-index: 3; }
+
+    .marco-titanio {
+      border-radius: 42px;
+      padding: 3px;
+      box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.72);
+      background: linear-gradient(145deg, #6b707b, #1b1d22 35%, #0b0c0f 70%, #4a4e57);
     }
-    .pantalla img {
+    .marco-bisel {
+      border-radius: 39px;
+      background: var(--obsidiana);
+      padding: 8px;
+    }
+    .marco-pantalla {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 19.5;
+      overflow: hidden;
+      border-radius: 32px;
+      background: #0B0C0F;
+    }
+    .marco-pantalla img {
       width: 100%;
       display: block;
-      margin-top: -4px;
+      margin-top: 24px;
     }
-
-    /* Sello lacre garantia */
-    .lacre {
+    .isla-dinamica {
       position: absolute;
-      left: -82px;
-      bottom: -14px;
-      width: 158px;
-      height: 158px;
-      background: radial-gradient(circle at 35% 30%, #9E1C42 0%, var(--vino) 52%, var(--vino-osc) 100%);
-      box-shadow: 0 18px 40px rgba(0,0,0,0.75);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      transform: rotate(-7deg);
-      z-index: 10;
-      clip-path: polygon(50% 0,58% 3%,66% 1%,73% 6%,81% 6%,86% 13%,93% 17%,95% 25%,100% 33%,98% 42%,100% 50%,98% 58%,100% 67%,95% 75%,93% 83%,86% 87%,81% 94%,73% 94%,66% 99%,58% 97%,50% 100%,42% 97%,34% 99%,27% 94%,19% 94%,14% 87%,7% 83%,5% 75%,0 67%,2% 58%,0 50%,2% 42%,0 33%,5% 25%,7% 17%,14% 13%,19% 6%,27% 6%,34% 1%,42% 3%);
+      left: 50%;
+      top: 9px;
+      transform: translateX(-50%);
+      width: 76px;
+      height: 18px;
+      border-radius: 999px;
+      background: #000000;
+      z-index: 6;
     }
-    .lacre-int {
-      width: 124px;
-      height: 124px;
-      border-radius: 50%;
-      border: 2px solid rgba(240,201,111,0.68);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 6px;
-    }
-    .lacre-int b {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 32px;
-      line-height: 0.95;
-      color: var(--oro-claro);
-    }
-    .lacre-int span {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--crema);
-      margin-top: 4px;
-      line-height: 1.15;
+    .reflejo-cristal {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(118deg, transparent 34%, rgba(255, 255, 255, 0.16) 48%, transparent 62%);
+      z-index: 7;
     }
 
-    /* Zocalo inferior limpio sin botones falsos */
-    .zocalo {
-      border-top: 1.5px solid rgba(217,178,92,0.45);
+    /* Pildoras de DispositivoVivo */
+    .pildora-viva {
+      position: absolute;
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(27, 29, 34, 0.88);
+      padding: 11px 16px;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65);
+    }
+    .pildora-viva.arriba {
+      right: -12px;
+      top: -6px;
+      transform: rotate(2.5deg);
+    }
+    .pildora-viva.abajo {
+      left: -24px;
+      bottom: 18px;
+      transform: rotate(-2.5deg);
+    }
+    .dot-vivo {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(47, 143, 107, 0.25);
+    }
+    .dot-vivo.verde { background: var(--exito); }
+    .dot-vivo.vino { background: var(--vino); box-shadow: 0 0 0 4px rgba(163, 24, 74, 0.28); }
+    .pv-t { font-size: 16px; font-weight: 600; color: #FFFFFF; white-space: nowrap; }
+    .pv-d { font-size: 13.5px; color: rgba(255, 255, 255, 0.64); white-space: nowrap; margin-top: 2px; }
+
+    /* Cierre editorial con .oro-metal */
+    .pie-cierre {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
       padding-top: 22px;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 24px;
     }
-    .precio-bloque {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    .fecha-nota {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--oro);
+      margin-bottom: 6px;
     }
-    .precio-linea {
+    .precio-fila {
       display: flex;
       align-items: baseline;
-      gap: 14px;
+      gap: 16px;
     }
-    .precio-num {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 800;
-      font-size: 56px;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-      color: var(--oro-claro);
+    .oro-metal {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 0.94;
+      letter-spacing: -0.035em;
+      background: linear-gradient(100deg, #8A6420 0%, #E9C877 22%, #FFF1C4 34%, #C99A3E 52%, #8A6420 70%, #E2BC6A 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
       white-space: nowrap;
     }
-    .precio-meta {
-      font-size: 20px;
-      font-weight: 600;
-      color: var(--crema);
+    .precio-detalle {
+      font-size: 19px;
+      color: rgba(255, 255, 255, 0.82);
       white-space: nowrap;
     }
-    .precio-tachado {
+    .tachado {
       text-decoration: line-through;
-      color: rgba(247,245,242,0.5);
+      color: rgba(255, 255, 255, 0.45);
       margin-left: 6px;
     }
-    .plazo {
-      font-size: 19px;
-      color: rgba(247,245,242,0.84);
-      font-weight: 500;
-      white-space: nowrap;
+    .garantia-linea {
+      margin-top: 6px;
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.66);
     }
-    .plazo strong { color: var(--oro-claro); }
-    .url-firma {
+    .garantia-linea strong { color: #7FD1AE; font-weight: 600; }
+
+    .firma-url {
       text-align: right;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
     }
-    .url-txt {
-      font-family: 'Bricolage Grotesque', sans-serif;
-      font-weight: 700;
-      font-size: 24px;
-      color: var(--crema);
+    .url-texto {
+      font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+      font-weight: 600;
+      font-size: 25px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
       border-bottom: 2px solid var(--oro);
       padding-bottom: 4px;
+      display: inline-block;
     }
-    .marca-pie {
+    .url-sub {
+      margin-top: 8px;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-style: italic;
-      font-weight: 700;
-      font-size: 24px;
-      color: rgba(247,245,242,0.72);
+      font-size: 23px;
+      color: rgba(255, 255, 255, 0.72);
     }
   </style>
 </head>
 <body>
-  <div class="fondo"></div>
-  <div class="velo"></div>
+  <div class="halo-rosa"></div>
+  <div class="halo-vino"></div>
+  <div class="halo-oro"></div>
+  <div class="malla"></div>
   <div class="grano"></div>
-  <main class="marco">
-    <header class="cabecera">
-      <div class="etiqueta">Agencia DKitchen · Plataforma para vender apps</div>
-      <h1>Vende apps a restaurantes con un <em>motor que ya funciona.</em></h1>
-      <p class="sub">Fábrica de apps propia, contratos automáticos a tu nombre y cobro directo en tu Stripe. Sin programar ni empezar de cero.</p>
+
+  <main class="lienzo">
+    <header>
+      <p class="etiqueta-dk">Agencia DKitchen · Sin programar desde cero</p>
+      <h1>Otro curso vacío no vende.<br /><span class="acento-serif">Un producto real delante del dueño, sí.</span></h1>
+      <p class="bajada">Enseñas apps de pedidos funcionando en el móvil del restaurante y cobras directo en tu pasarela. La fábrica de apps, la técnica y el soporte ya vienen montados.</p>
     </header>
 
     <section class="centro">
-      <div class="panel">
-        <div class="panel-top">
-          <div class="panel-brand">Mi Agencia · <span>DKitchen</span></div>
-          <div class="estado-dot">Motor en línea</div>
+      <div class="lista-editorial">
+        <div class="punto-dolor">
+          <span class="punto-num">1</span>
+          <div>
+            <p class="punto-t">Apps reales listas para enseñar</p>
+            <p class="punto-d">Proyectos propios funcionando en móvil con carta, fotos, cocina y club de puntos.</p>
+          </div>
         </div>
-        <div class="bloque-lista">
-          <div class="fila"><span class="k">App propia Signature</span><span class="v">60 % / 70 %</span></div>
-          <div class="fila"><span class="k">Carta digital QR</span><span class="v">60 % / 70 %</span></div>
-          <div class="fila"><span class="k">Experience y Auditoría</span><span class="v">70 % / 80 %</span></div>
-          <div class="fila dest"><span class="k">Cobro de tus clientes</span><span class="v">Tu propio Stripe</span></div>
+        <div class="punto-dolor">
+          <span class="punto-num">2</span>
+          <div>
+            <p class="punto-t">El cobro entra en tu Stripe</p>
+            <p class="punto-d">Contratos a tu nombre, tu enlace comercial y la mayor parte de cada venta para ti.</p>
+          </div>
         </div>
-        <div class="panel-nota">
-          <span>Muestra lista: <strong>Seven Food Fries</strong></span>
-          <span>Reparto oficial por cada venta</span>
+        <div class="punto-dolor">
+          <span class="punto-num">3</span>
+          <div>
+            <p class="punto-t">Lo técnico y el soporte, nuestros</p>
+            <p class="punto-d">Despliegue, alojamiento, formación paso a paso y garantía de quince días sin preguntas.</p>
+          </div>
         </div>
       </div>
 
-      <div class="movil-wrap">
-        <div class="lacre">
-          <div class="lacre-int">
-            <b>15 DÍAS</b>
-            <span>Garantía<br />sin preguntas</span>
+      <div class="moviles-escena">
+        <div class="pildora-viva arriba">
+          <span class="dot-vivo verde"></span>
+          <div>
+            <p class="pv-t">Cobro directo en tu cuenta</p>
+            <p class="pv-d">Sin esperar permisos para vender</p>
           </div>
         </div>
-        <div class="movil">
-          <div class="pantalla">
-            <div class="isla"></div>
-            <div class="safe-barra"></div>
-            <img src="img/sevenfood_prev.jpg" alt="App de muestra Seven Food Fries" />
+
+        <div class="marco-wrap uno">
+          <div class="marco-titanio">
+            <div class="marco-bisel">
+              <div class="marco-pantalla">
+                <div class="isla-dinamica"></div>
+                <img src="img/sevenfood-movil.jpg" alt="App modelo Seven Food Fries" />
+                <div class="reflejo-cristal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="marco-wrap dos">
+          <div class="marco-titanio">
+            <div class="marco-bisel">
+              <div class="marco-pantalla">
+                <div class="isla-dinamica"></div>
+                <img src="img/wingboss-movil.jpg" alt="App modelo Wing Boss" />
+                <div class="reflejo-cristal"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pildora-viva abajo">
+          <span class="dot-vivo vino"></span>
+          <div>
+            <p class="pv-t">Misma web, mismo motor</p>
+            <p class="pv-d">Seven Food Fries · Wing Boss · Bokadipan</p>
           </div>
         </div>
       </div>
     </section>
 
-    <footer class="zocalo">
-      <div class="precio-bloque">
-        <div class="precio-linea">
-          <span class="precio-num">239,99 €</span>
-          <span class="precio-meta">IVA incl. · pago único <span class="precio-tachado">359,99 €</span></span>
+    <footer class="pie-cierre">
+      <div>
+        <p class="fecha-nota">Licencia vitalicia hasta el 31/01/2027 · Quedan 47 días</p>
+        <div class="precio-fila">
+          <span class="oro-metal">239,99 €</span>
+          <span class="precio-detalle">Pago único · IVA incl. <span class="tachado">359,99 €</span></span>
         </div>
-        <div class="plazo">Licencia vitalicia válida hasta el <strong>31/01/2027</strong> · 0 €/mes fijo</div>
+        <p class="garantia-linea"><strong>15 días de garantía sin preguntas</strong> · Sin cuota fija mensual</p>
       </div>
-      <div class="url-firma">
-        <div class="url-txt">dkitchencorporate.es/emprende</div>
-        <div class="marca-pie">Sin humo · Míralo funcionando</div>
+      <div class="firma-url">
+        <span class="url-texto">dkitchencorporate.es/emprende</span>
+        <p class="url-sub">Lo ves por dentro antes de pagar nada</p>
       </div>
     </footer>
   </main>

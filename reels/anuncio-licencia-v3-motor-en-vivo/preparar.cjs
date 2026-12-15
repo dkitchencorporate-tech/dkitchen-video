@@ -19,7 +19,7 @@ for (const t of g.tramos_voz) {
   const out = path.join(dirOrig, `voz-${t.id}.mp3`);
   const ventana = Number(t.fin_max) - Number(t.inicio);
   let generado = false;
-  for (const rate of ['+15%', '+22%', '+28%']) {
+  for (const rate of ['+14%', '+20%', '+26%']) {
     spawnSync('python3', ['-m', 'edge_tts', '--voice', 'es-ES-AlvaroNeural', `--rate=${rate}`, '--text', t.texto, '--write-media', out], { stdio: 'inherit' });
     if (fs.existsSync(out) && fs.statSync(out).size > 1000) {
       const d = dur(out);

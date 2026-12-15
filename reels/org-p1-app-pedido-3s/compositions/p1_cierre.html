@@ -1,41 +1,170 @@
 <!doctype html>
-<html lang="es"><head><meta charset="UTF-8" /><title>Cierre App</title></head><body>
+<html lang="es"><head><meta charset="UTF-8" /><title>Cierre Signature Crema</title></head><body>
 <template id="p1_cierre">
   <style>
-    #root { position: absolute; inset: 0; }
-    #f1-bg { position: absolute; inset: -40px; background-image: url('assets/media/bg-cocina.jpg'); background-size: cover; background-position: center; filter: brightness(0.28) blur(5px); }
-    #f1-veil { position: absolute; inset: 0; background: radial-gradient(circle at 46% 45%, rgba(110,12,43,0.5) 0%, rgba(10,8,12,0.94) 76%); }
-    #f1-left { position: absolute; left: 74px; top: 300px; width: 416px; display: flex; flex-direction: column; gap: 18px; }
-    #f1-ey { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 700; font-size: 44px; color: #F0C96F; }
-    #f1-tit { font-family: var(--font-display); font-weight: 800; font-size: 58px; line-height: 0.98; color: #F7F5F2; }
-    #f1-tit span { color: #F0C96F; }
-    #f1-precio { padding: 20px 24px; border-radius: 20px; background: rgba(16,12,18,0.95); border: 2px solid #D9B25C; display: flex; flex-direction: column; gap: 6px; }
-    #f1-precio b { font-family: var(--font-display); font-weight: 800; font-size: 50px; color: #F0C96F; }
-    #f1-precio span { font-size: 28px; font-weight: 600; color: #F7F5F2; }
-    #f1-cta { position: absolute; left: 74px; right: 198px; top: 1055px; font-family: var(--font-display); font-weight: 800; font-size: 40px; color: #6EE7B7; text-align: left; }
-    #f1-movil { position: absolute; left: 522px; top: 300px; width: 356px; height: 720px; border-radius: 46px; padding: 10px; background: linear-gradient(145deg, #322A2F, #0C0A0D); box-shadow: 0 36px 80px rgba(0,0,0,0.9), 0 0 0 2px rgba(217,178,92,0.52); }
-    #f1-scr { position: relative; width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: #111; }
-    #f1-isla { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 96px; height: 22px; border-radius: 12px; background: #000; z-index: 4; }
-    #f1-scr img { width: 100%; display: block; margin-top: 28px; }
+
+    :root {
+      --noche: #0A080C;
+      --obsidiana: #0B0C0F;
+      --carbon: #1B1D22;
+      --tinta: #17191E;
+      --grafito: #3F434B;
+      --pizarra: #5C616A;
+      --niebla: #6B7079;
+      --linea: #E6E6E2;
+      --linea-fuerte: #D6D6D1;
+      --papel: #EDEDEA;
+      --crema: #F7F5F2;
+      --vino: #6E0C2B;
+      --vino-reflejo: #A3184A;
+      --vino-fondo: #3E0515;
+      --oro: #D9B25C;
+      --oro-brillo: #E9C877;
+      --exito: #2F8F6B;
+      --exito-claro: #7FD1AE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    .blk { display: block; }
+    .etiqueta-dk {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+      font-size: 38px; line-height: 1.15; color: var(--oro);
+    }
+    .etiqueta-dk::before {
+      content: ""; display: inline-block; width: 42px; height: 2px; background: currentColor; opacity: 0.6;
+    }
+    .etiqueta-dk.vino { color: var(--vino); }
+    .h-editorial {
+      font-family: var(--font-display); font-weight: 600;
+      letter-spacing: -0.035em; line-height: 0.98; color: #FFFFFF;
+    }
+    .h-editorial.tinta { color: var(--tinta); }
+    .acento-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+      letter-spacing: 0; color: var(--oro);
+    }
+    .acento-serif.vino { color: var(--vino); }
+    .sub-editorial {
+      font-family: var(--font-body); font-weight: 500; font-size: 30px; line-height: 1.35;
+      color: rgba(255, 255, 255, 0.76);
+    }
+    .sub-editorial.tinta { color: var(--pizarra); }
+
+    /* FondoVivo capas (src/components/dk/Movimiento.tsx) */
+    .bg-noche-esc { position: absolute; inset: 0; background: #0A080C; color: #FFFFFF; }
+    .bg-crema-esc { position: absolute; inset: 0; background: #F7F5F2; color: #17191E; }
+    .halo-rosa { position: absolute; right: -160px; bottom: -260px; width: 920px; height: 920px; border-radius: 50%; opacity: 0.45; filter: blur(95px); background: radial-gradient(closest-side, rgba(163,24,74,0.52), transparent); }
+    .halo-vino { position: absolute; left: -260px; top: -220px; width: 980px; height: 980px; border-radius: 50%; opacity: 0.55; filter: blur(95px); background: radial-gradient(closest-side, rgba(110,12,43,0.62), transparent); }
+    .halo-oro { position: absolute; left: 260px; bottom: -220px; width: 760px; height: 760px; border-radius: 50%; opacity: 0.30; filter: blur(95px); background: radial-gradient(closest-side, rgba(217,178,92,0.32), transparent); }
+    .halo-crema-suave { position: absolute; right: -180px; top: -180px; width: 900px; height: 900px; border-radius: 50%; opacity: 0.22; filter: blur(80px); background: radial-gradient(closest-side, rgba(110,12,43,0.18), transparent); }
+    .halo-crema-oro { position: absolute; left: -200px; bottom: -160px; width: 820px; height: 820px; border-radius: 50%; opacity: 0.26; filter: blur(80px); background: radial-gradient(closest-side, rgba(217,178,92,0.28), transparent); }
+    .malla-noche { position: absolute; inset: -60px; opacity: 0.085; background-image: radial-gradient(#FFFFFF 1.5px, transparent 1.5px); background-size: 28px 28px; }
+    .malla-crema { position: absolute; inset: -60px; opacity: 0.09; background-image: radial-gradient(#17191E 1.5px, transparent 1.5px); background-size: 28px 28px; }
+
+    /* Marco Titanio + PantallaDesplazable (src/components/dk/Modelos.tsx) */
+    .marco-titanio {
+      border-radius: 46px; padding: 3px;
+      background: linear-gradient(145deg, #6b707b, #1b1d22 35%, #0b0c0f 70%, #4a4e57);
+      box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.65);
+    }
+    .marco-titanio.en-crema {
+      box-shadow: 0 46px 90px -20px rgba(23, 25, 30, 0.42);
+    }
+    .marco-bisel { width: 100%; height: 100%; border-radius: 43px; background: #0B0C0F; padding: 9px; }
+    .marco-pantalla { position: relative; width: 100%; height: 100%; border-radius: 35px; overflow: hidden; background: #0B0C0F; }
+    .marco-isla { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 88px; height: 21px; border-radius: 999px; background: #000000; z-index: 8; }
+    .marco-reflejo { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.16) 48%, transparent 60%); z-index: 7; pointer-events: none; }
+    .marco-img { width: 100%; display: block; margin-top: 0; }
+
+    /* Pildora DispositivoVivo (font >= 28px para HyperFrames craft) */
+    .pildora-viva {
+      display: flex; align-items: center; gap: 14px;
+      border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(27, 29, 34, 0.92); padding: 14px 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+    .dot-verde { width: 14px; height: 14px; border-radius: 50%; background: #2F8F6B; flex-shrink: 0; box-shadow: 0 0 0 5px rgba(47,143,107,0.28); }
+    .dot-vino { width: 14px; height: 14px; border-radius: 50%; background: #A3184A; flex-shrink: 0; box-shadow: 0 0 0 5px rgba(163,24,74,0.28); }
+    .pv-t { font-family: var(--font-display); font-weight: 700; font-size: 29px; line-height: 1.1; color: #FFFFFF; }
+    .pv-d { font-family: var(--font-body); font-weight: 500; font-size: 28px; line-height: 1.15; color: rgba(255, 255, 255, 0.72); margin-top: 4px; }
+
+    /* Boton/CTA metalico .bg-vino (globals.css) */
+    .btn-vino {
+      position: relative; overflow: hidden;
+      background-image: linear-gradient(160deg, #A3184A 0%, #6E0C2B 40%, #3E0515 74%, #6E0C2B 100%);
+      color: #FFFFFF; border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), inset 0 -2px 6px rgba(0,0,0,0.32), 0 14px 36px rgba(163,24,74,0.55), 0 0 0 1px rgba(255,120,160,0.16);
+      font-family: var(--font-display); font-weight: 700;
+    }
+    .btn-destello {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%);
+    }
+
+    /* Cinta marquesina (src/components/dk/Movimiento.tsx) */
+    .marquesina-banda {
+      overflow: hidden; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14);
+      background: rgba(10, 8, 12, 0.92); padding: 16px 0;
+    }
+    .marquesina-banda.clara {
+      border-top: 1px solid #E6E6E2; border-bottom: 1px solid #E6E6E2; background: #FFFFFF;
+    }
+    .marquesina-fila { display: flex; align-items: center; gap: 36px; white-space: nowrap; }
+    .marquesina-item {
+      display: inline-flex; align-items: center; gap: 36px;
+      font-family: var(--font-display); font-weight: 600; font-size: 32px; color: #FFFFFF;
+    }
+    .marquesina-banda.clara .marquesina-item { color: #17191E; }
+    .marquesina-dot { width: 10px; height: 10px; border-radius: 50%; background: #D9B25C; flex-shrink: 0; }
+    .marquesina-banda.clara .marquesina-dot { background: #6E0C2B; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #c1-izq { position: absolute; left: 74px; top: 294px; width: 422px; display: flex; flex-direction: column; gap: 16px; }
+    #c1-tit { font-size: 56px; }
+    #c1-precio-bloque { border-top: 1.5px solid var(--linea-fuerte); border-bottom: 1.5px solid var(--linea-fuerte); padding: 18px 0; }
+    #c1-precio { font-family: var(--font-display); font-weight: 700; font-size: 62px; line-height: 0.96; color: var(--tinta); }
+    #c1-sub { margin-top: 8px; font-size: 29px; font-weight: 600; color: var(--pizarra); line-height: 1.25; }
+    #c1-inc { font-size: 29px; font-weight: 700; color: var(--exito); }
+    #c1-movil { position: absolute; left: 526px; top: 294px; width: 348px; height: 720px; }
+    #c1-btn { position: absolute; left: 74px; right: 198px; top: 1052px; padding: 20px 28px; font-size: 38px; text-align: center; }
   </style>
   <div id="root" data-composition-id="p1_cierre" data-width="1080" data-height="1920">
-    <div id="f1-bg" data-layout-allow-overflow></div>
-    <div id="f1-veil"></div>
-    <div id="f1-left" data-layout-allow-occlusion>
-      <div id="f1-ey">Club de puntos propio</div>
-      <div id="f1-tit">Tu marca. <span>Tus clientes.</span></div>
-      <div id="f1-precio"><b>700 € + IVA</b><span>2 meses incluidos · Desde 99 €/mes</span></div>
+    <div class="bg-crema-esc" data-layout-allow-overflow>
+      <div class="halo-crema-suave"></div>
+      <div class="halo-crema-oro"></div>
+      <div class="malla-crema" id="c1-malla"></div>
     </div>
-    <div id="f1-movil" data-layout-allow-occlusion><div id="f1-scr" data-layout-allow-overflow><div id="f1-isla"></div><img src="assets/media/wingboss_prev.jpg" alt="" /></div></div>
-    <div id="f1-cta" data-layout-allow-occlusion>dkitchencorporate.es/signature</div>
+    <div id="c1-izq" data-layout-allow-occlusion>
+      <div class="etiqueta-dk vino">Club de puntos propio</div>
+      <div id="c1-tit" class="h-editorial tinta">
+        <span class="blk">Tu marca.</span>
+        <span class="blk acento-serif vino">Tus clientes.</span>
+      </div>
+      <div id="c1-precio-bloque">
+        <div id="c1-precio">700 € + IVA</div>
+        <div id="c1-sub">O 2 cuotas de 375 € · Desde 99 €/mes</div>
+      </div>
+      <div id="c1-inc">2 meses de cuota incluidos</div>
+    </div>
+    <div id="c1-movil" class="marco-titanio en-crema" data-layout-allow-occlusion>
+      <div class="marco-bisel"><div class="marco-pantalla" data-layout-allow-overflow>
+        <div class="marco-isla"></div>
+        <img class="marco-img" src="assets/media/wingboss-movil.jpg" alt="" data-layout-ignore />
+        <div class="marco-reflejo"></div>
+      </div></div>
+    </div>
+    <div id="c1-btn" class="btn-vino" data-layout-allow-occlusion>
+      <div class="btn-destello" id="c1-sheen"></div>
+      dkitchencorporate.es/signature
+    </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#f1-bg", { scale: 1.0 }, { scale: 1.07, duration: 7.0, ease: "sine.inOut" }, 0);
-    tl.fromTo("#f1-left", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.45, ease: "power2.out" }, 0);
-    tl.fromTo("#f1-movil", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 0.1);
-    tl.fromTo("#f1-cta", { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "power2.out" }, 0.35);
-    tl.fromTo("#f1-scr img", { y: 0 }, { y: -220, duration: 6.2, ease: "sine.inOut" }, 0.3);
+    tl.fromTo("#c1-malla", { x: -16 }, { x: 16, duration: 6.8, ease: "none" }, 0);
+    tl.fromTo("#c1-izq", { y: 12, opacity: 0.9 }, { y: -8, opacity: 1, duration: 6.8, ease: "none" }, 0);
+    tl.fromTo("#c1-movil", { y: 14 }, { y: -12, duration: 6.8, ease: "none" }, 0);
+    tl.fromTo("#c1-movil .marco-img", { y: 0 }, { y: -520, duration: 6.8, ease: "none" }, 0);
+    tl.fromTo("#c1-sheen", { xPercent: -120 }, { xPercent: 120, duration: 2.2, ease: "sine.inOut", repeat: 2 }, 0.4);
     window.__timelines["p1_cierre"] = tl;
   </script>
 </template></body></html>

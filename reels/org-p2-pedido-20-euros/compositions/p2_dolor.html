@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8" /><title>Dolor Margen Web</title></head><body>
+<template id="p2_dolor">
+  <style>
+
+    :root {
+      --noche: #0A080C;
+      --obsidiana: #0B0C0F;
+      --carbon: #1B1D22;
+      --tinta: #17191E;
+      --grafito: #3F434B;
+      --pizarra: #5C616A;
+      --niebla: #6B7079;
+      --linea: #E6E6E2;
+      --linea-fuerte: #D6D6D1;
+      --papel: #EDEDEA;
+      --crema: #F7F5F2;
+      --vino: #6E0C2B;
+      --vino-reflejo: #A3184A;
+      --vino-fondo: #3E0515;
+      --oro: #D9B25C;
+      --oro-brillo: #E9C877;
+      --exito: #2F8F6B;
+      --exito-claro: #7FD1AE;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    .blk { display: block; }
+    .etiqueta-dk {
+      display: inline-flex; align-items: center; gap: 14px;
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+      font-size: 38px; line-height: 1.15; color: var(--oro);
+    }
+    .etiqueta-dk::before {
+      content: ""; display: inline-block; width: 42px; height: 2px; background: currentColor; opacity: 0.6;
+    }
+    .etiqueta-dk.vino { color: var(--vino); }
+    .h-editorial {
+      font-family: var(--font-display); font-weight: 600;
+      letter-spacing: -0.035em; line-height: 0.98; color: #FFFFFF;
+    }
+    .h-editorial.tinta { color: var(--tinta); }
+    .acento-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+      letter-spacing: 0; color: var(--oro);
+    }
+    .acento-serif.vino { color: var(--vino); }
+    .sub-editorial {
+      font-family: var(--font-body); font-weight: 500; font-size: 30px; line-height: 1.35;
+      color: rgba(255, 255, 255, 0.76);
+    }
+    .sub-editorial.tinta { color: var(--pizarra); }
+
+    /* FondoVivo capas (src/components/dk/Movimiento.tsx) */
+    .bg-noche-esc { position: absolute; inset: 0; background: #0A080C; color: #FFFFFF; }
+    .bg-crema-esc { position: absolute; inset: 0; background: #F7F5F2; color: #17191E; }
+    .halo-rosa { position: absolute; right: -160px; bottom: -260px; width: 920px; height: 920px; border-radius: 50%; opacity: 0.45; filter: blur(95px); background: radial-gradient(closest-side, rgba(163,24,74,0.52), transparent); }
+    .halo-vino { position: absolute; left: -260px; top: -220px; width: 980px; height: 980px; border-radius: 50%; opacity: 0.55; filter: blur(95px); background: radial-gradient(closest-side, rgba(110,12,43,0.62), transparent); }
+    .halo-oro { position: absolute; left: 260px; bottom: -220px; width: 760px; height: 760px; border-radius: 50%; opacity: 0.30; filter: blur(95px); background: radial-gradient(closest-side, rgba(217,178,92,0.32), transparent); }
+    .halo-crema-suave { position: absolute; right: -180px; top: -180px; width: 900px; height: 900px; border-radius: 50%; opacity: 0.22; filter: blur(80px); background: radial-gradient(closest-side, rgba(110,12,43,0.18), transparent); }
+    .halo-crema-oro { position: absolute; left: -200px; bottom: -160px; width: 820px; height: 820px; border-radius: 50%; opacity: 0.26; filter: blur(80px); background: radial-gradient(closest-side, rgba(217,178,92,0.28), transparent); }
+    .malla-noche { position: absolute; inset: -60px; opacity: 0.085; background-image: radial-gradient(#FFFFFF 1.5px, transparent 1.5px); background-size: 28px 28px; }
+    .malla-crema { position: absolute; inset: -60px; opacity: 0.09; background-image: radial-gradient(#17191E 1.5px, transparent 1.5px); background-size: 28px 28px; }
+
+    /* Marco Titanio + PantallaDesplazable (src/components/dk/Modelos.tsx) */
+    .marco-titanio {
+      border-radius: 46px; padding: 3px;
+      background: linear-gradient(145deg, #6b707b, #1b1d22 35%, #0b0c0f 70%, #4a4e57);
+      box-shadow: 0 50px 100px -20px rgba(0, 0, 0, 0.65);
+    }
+    .marco-titanio.en-crema {
+      box-shadow: 0 46px 90px -20px rgba(23, 25, 30, 0.42);
+    }
+    .marco-bisel { width: 100%; height: 100%; border-radius: 43px; background: #0B0C0F; padding: 9px; }
+    .marco-pantalla { position: relative; width: 100%; height: 100%; border-radius: 35px; overflow: hidden; background: #0B0C0F; }
+    .marco-isla { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: 88px; height: 21px; border-radius: 999px; background: #000000; z-index: 8; }
+    .marco-reflejo { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,0.16) 48%, transparent 60%); z-index: 7; pointer-events: none; }
+    .marco-img { width: 100%; display: block; margin-top: 0; }
+
+    /* Pildora DispositivoVivo (font >= 28px para HyperFrames craft) */
+    .pildora-viva {
+      display: flex; align-items: center; gap: 14px;
+      border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(27, 29, 34, 0.92); padding: 14px 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    }
+    .dot-verde { width: 14px; height: 14px; border-radius: 50%; background: #2F8F6B; flex-shrink: 0; box-shadow: 0 0 0 5px rgba(47,143,107,0.28); }
+    .dot-vino { width: 14px; height: 14px; border-radius: 50%; background: #A3184A; flex-shrink: 0; box-shadow: 0 0 0 5px rgba(163,24,74,0.28); }
+    .pv-t { font-family: var(--font-display); font-weight: 700; font-size: 29px; line-height: 1.1; color: #FFFFFF; }
+    .pv-d { font-family: var(--font-body); font-weight: 500; font-size: 28px; line-height: 1.15; color: rgba(255, 255, 255, 0.72); margin-top: 4px; }
+
+    /* Boton/CTA metalico .bg-vino (globals.css) */
+    .btn-vino {
+      position: relative; overflow: hidden;
+      background-image: linear-gradient(160deg, #A3184A 0%, #6E0C2B 40%, #3E0515 74%, #6E0C2B 100%);
+      color: #FFFFFF; border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.26), inset 0 -2px 6px rgba(0,0,0,0.32), 0 14px 36px rgba(163,24,74,0.55), 0 0 0 1px rgba(255,120,160,0.16);
+      font-family: var(--font-display); font-weight: 700;
+    }
+    .btn-destello {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.28) 50%, transparent 65%);
+    }
+
+    /* Cinta marquesina (src/components/dk/Movimiento.tsx) */
+    .marquesina-banda {
+      overflow: hidden; border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14);
+      background: rgba(10, 8, 12, 0.92); padding: 16px 0;
+    }
+    .marquesina-banda.clara {
+      border-top: 1px solid #E6E6E2; border-bottom: 1px solid #E6E6E2; background: #FFFFFF;
+    }
+    .marquesina-fila { display: flex; align-items: center; gap: 36px; white-space: nowrap; }
+    .marquesina-item {
+      display: inline-flex; align-items: center; gap: 36px;
+      font-family: var(--font-display); font-weight: 600; font-size: 32px; color: #FFFFFF;
+    }
+    .marquesina-banda.clara .marquesina-item { color: #17191E; }
+    .marquesina-dot { width: 10px; height: 10px; border-radius: 50%; background: #D9B25C; flex-shrink: 0; }
+    .marquesina-banda.clara .marquesina-dot { background: #6E0C2B; }
+
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #d2-cab { position: absolute; left: 74px; right: 198px; top: 286px; }
+    #d2-tit { margin-top: 12px; font-size: 60px; }
+    #d2-lista { position: absolute; left: 74px; right: 198px; top: 534px; }
+    .d2-fila {
+      display: grid; grid-template-columns: 58px 1fr; gap: 18px; align-items: start;
+      border-top: 1.5px solid var(--linea-fuerte); padding: 28px 0;
+    }
+    .d2-fila.ultima { border-bottom: 1.5px solid var(--linea-fuerte); }
+    .d2-n { font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500; font-size: 56px; line-height: 0.9; color: var(--vino); }
+    .d2-a { font-family: var(--font-display); font-weight: 600; font-size: 34px; line-height: 1.15; color: var(--tinta); }
+    .d2-b { margin-top: 10px; font-family: var(--font-body); font-size: 28px; line-height: 1.32; color: var(--pizarra); }
+  </style>
+  <div id="root" data-composition-id="p2_dolor" data-width="1080" data-height="1920">
+    <div class="bg-crema-esc" data-layout-allow-overflow>
+      <div class="halo-crema-suave"></div>
+      <div class="halo-crema-oro"></div>
+      <div class="malla-crema" id="d2-malla"></div>
+    </div>
+    <div id="d2-cab" data-layout-allow-occlusion>
+      <div class="etiqueta-dk vino">¿Te suena este cierre?</div>
+      <div id="d2-tit" class="h-editorial tinta">
+        <span class="blk">Tú haces la comida.</span>
+        <span class="blk acento-serif vino">Otro se queda al cliente.</span>
+      </div>
+    </div>
+    <div id="d2-lista" data-layout-allow-occlusion>
+      <div class="d2-fila" id="d2f1">
+        <span class="d2-n">1</span>
+        <div>
+          <div class="d2-a">Pagas peaje en cada pedido</div>
+          <div class="d2-b">Cada venta repetida recorta tu margen aunque el cliente ya te conozca.</div>
+        </div>
+      </div>
+      <div class="d2-fila ultima" id="d2f2">
+        <span class="d2-n">2</span>
+        <div>
+          <div class="d2-a">Sin datos propios no fidelizas</div>
+          <div class="d2-b">No tienes club de puntos ni avisos directos a su móvil.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#d2-malla", { x: -18 }, { x: 18, duration: 7.6, ease: "none" }, 0);
+    tl.fromTo("#d2-cab", { y: 12, opacity: 0.9 }, { y: 0, opacity: 1, duration: 0.45 }, 0);
+    tl.fromTo("#d2-lista", { y: 14 }, { y: -12, duration: 7.6, ease: "none" }, 0);
+    tl.fromTo("#d2f1", { y: 16, opacity: 0.88 }, { y: 0, opacity: 1, duration: 0.5 }, 0.1);
+    tl.fromTo("#d2f2", { y: 18, opacity: 0.82 }, { y: 0, opacity: 1, duration: 0.55 }, 0.45);
+    window.__timelines["p2_dolor"] = tl;
+  </script>
+</template></body></html>

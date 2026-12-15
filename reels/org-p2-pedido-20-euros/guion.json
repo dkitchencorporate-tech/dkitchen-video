@@ -1,31 +1,31 @@
 {
   "pieza": "org-p2-pedido-20-euros",
-  "titulo": "DKitchen · Un pedido de 20 euros con plataformas vs tu app",
-  "duracion": 23,
+  "titulo": "DKitchen · Tú haces la comida, otro se queda al cliente",
+  "duracion": 22,
   "fps": 30,
   "voz": {
     "model": "edge-tts",
     "voice": "es-ES-AlvaroNeural",
-    "rate": "+12%"
+    "rate": "+14%"
   },
   "tramos_voz": [
     {
       "id": "t1",
       "inicio": 0.1,
-      "fin_max": 8.3,
-      "texto": "Ejemplo orientativo en un pedido de veinte euros: con hasta treinta por ciento de comisión, salen seis euros por pedido."
+      "fin_max": 7.4,
+      "texto": "Te cuesta mucho llenar tu cocina, y cuando el cliente repite desde casa lo regalas."
     },
     {
       "id": "t2",
-      "inicio": 8.6,
-      "fin_max": 16.8,
-      "texto": "Con tu propia app Signature no hay comisión por pedido: cobras en tu cuenta y pagas cuota fija desde noventa y nueve al mes."
+      "inicio": 7.7,
+      "fin_max": 15.0,
+      "texto": "Con tu propia app cobran en tu cuenta, entra a cocina y suman puntos contigo."
     },
     {
       "id": "t3",
-      "inicio": 17.1,
-      "fin_max": 22.8,
-      "texto": "Haz tu cálculo real con tus números en dkitchencorporate punto es barra signature."
+      "inicio": 15.3,
+      "fin_max": 21.8,
+      "texto": "Haz cuentas con los números reales de tu local en dkitchencorporate punto es barra signature."
     }
   ],
   "musica": "Night Vigil — Kevin MacLeod (CC-BY 4.0)",

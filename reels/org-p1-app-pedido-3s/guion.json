@@ -1,31 +1,31 @@
 {
   "pieza": "org-p1-app-pedido-3s",
-  "titulo": "DKitchen · El pedido entra en cocina en 3 segundos",
-  "duracion": 20,
+  "titulo": "DKitchen · Tu cocina suda cada noche, el cliente es tuyo",
+  "duracion": 21,
   "fps": 30,
   "voz": {
     "model": "edge-tts",
     "voice": "es-ES-AlvaroNeural",
-    "rate": "+12%"
+    "rate": "+14%"
   },
   "tramos_voz": [
     {
       "id": "t1",
       "inicio": 0.1,
-      "fin_max": 5.4,
-      "texto": "Así se pide en la app propia de una hamburguesería sin intermediarios."
+      "fin_max": 6.6,
+      "texto": "Tu cocina saca cada servicio a pulso, pero sigues pagando peaje por cada pedido."
     },
     {
       "id": "t2",
-      "inicio": 5.6,
-      "fin_max": 12.8,
-      "texto": "El cliente paga directo en tu cuenta, cero comisión y la comanda entra en cocina en tres segundos."
+      "inicio": 6.9,
+      "fin_max": 14.0,
+      "texto": "Con tu app propia el cliente pide en tu marca y la comanda entra en cocina al instante."
     },
     {
       "id": "t3",
-      "inicio": 13.1,
-      "fin_max": 19.8,
-      "texto": "Tu marca, tu club de puntos y tus clientes en tu casa. Míralo en dkitchencorporate punto es barra signature."
+      "inicio": 14.3,
+      "fin_max": 20.8,
+      "texto": "Tus fotos, tu club de puntos y tus clientes en casa. Míralo en barra signature."
     }
   ],
   "musica": "Bossa Antigua — Kevin MacLeod (CC-BY 4.0)",

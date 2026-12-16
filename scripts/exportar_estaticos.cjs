@@ -1,10 +1,12 @@
 // scripts/exportar_estaticos.cjs — exporta piezas estáticas en la VM de Actions (nunca en local).
 // Cada HTML de estaticos/<lote>/ declara su salida con una meta:
 //   <meta name="exportar" content="png 1080x1350">                       → <nombre>.png
+//   <meta name="exportar" content="png 1080x1350 transparente">          → <nombre>.png con fondo transparente
 //   <meta name="exportar" content="png 1080x1350 paginas=1,2,3">          → <nombre>-01.png … (usa location.hash)
 //   <meta name="exportar" content="pdf">                                  → <nombre>.pdf (tamaño desde @page del CSS)
 // También genera vistas PNG de cada página del PDF (escala 2) para revisar.
 const { chromium } = require('playwright');
+const { execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -14,6 +16,11 @@ fs.mkdirSync(salida, { recursive: true });
 const url = (f, h) => 'file://' + path.join(carpeta, f) + (h ? '#' + h : '');
 
 (async () => {
+  const prep = path.join(carpeta, 'preparar.cjs');
+  if (fs.existsSync(prep)) {
+    console.log(`[Estáticos] preparando ${carpeta}`);
+    execFileSync(process.execPath, [prep], { cwd: carpeta, stdio: 'inherit' });
+  }
   const b = await chromium.launch();
   for (const f of fs.readdirSync(carpeta).filter((x) => x.endsWith('.html'))) {
     const base = f.replace(/\.html$/, '');
@@ -42,6 +49,7 @@ const url = (f, h) => 'file://' + path.join(carpeta, f) + (h ? '#' + h : '');
     const [tipo, dim] = meta.split(/\s+/);
     if (tipo === 'png') {
       const [w, h] = dim.split('x').map(Number);
+      const transparente = /\btransparente\b/i.test(meta);
       const pags = ((meta.match(/paginas=([\d,]+)/) || [])[1] || '').split(',').filter(Boolean);
       for (const pg of pags.length ? pags : [null]) {
         const p = await b.newPage({ viewport: { width: w, height: h } });
@@ -49,8 +57,8 @@ const url = (f, h) => 'file://' + path.join(carpeta, f) + (h ? '#' + h : '');
         await p.evaluate(() => document.fonts.ready);
         await p.waitForTimeout(800);
         const nombre = pg ? `${base}-${String(pg).padStart(2, '0')}.png` : `${base}.png`;
-        await p.screenshot({ path: path.join(salida, nombre) });
-        console.log(`[Estáticos] ${nombre}`);
+        await p.screenshot({ path: path.join(salida, nombre), omitBackground: transparente });
+        console.log(`[Estáticos] ${nombre}${transparente ? ' (transparente)' : ''}`);
         await p.close();
       }
     } else if (tipo === 'pdf') {
@@ -76,6 +84,10 @@ const url = (f, h) => 'file://' + path.join(carpeta, f) + (h ? '#' + h : '');
       }
       await hd.close();
     }
+  }
+  for (const s of fs.readdirSync(carpeta).filter((x) => x.endsWith('.svg'))) {
+    fs.copyFileSync(path.join(carpeta, s), path.join(salida, s));
+    console.log(`[Estáticos] SVG ${s}`);
   }
   await b.close();
 })().catch((e) => { console.error('[Estáticos] ERROR', e); process.exit(1); });

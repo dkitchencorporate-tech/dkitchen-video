@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="exportar" content="png 1600x1200">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1200px; background: #EAEAEA; font-family: system-ui, sans-serif; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 24px; padding: 24px; width: 1600px; height: 1200px; }
+  .card { border-radius: 28px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; position: relative; box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+  .tag { position: absolute; top: 18px; left: 22px; font-size: 15px; font-weight: 700; opacity: 0.7; }
+  .c-white { background: #FFFFFF; color: #13201F; }
+  .c-mint { background: #F3FBF8; color: #08807B; border: 2px solid #CFEAE3; }
+  .c-peach { background: #F0B18A; color: #13201F; }
+  .h-logo { width: 690px; height: auto; }
+  .v-logo { height: 470px; width: auto; }
+</style>
+</head>
+<body>
+  <div class="grid">
+    <div class="card c-white"><span class="tag">BLANCO #FFFFFF · Horizontal SVG</span><img class="h-logo" src="my-latin-bowl-logo.svg"></div>
+    <div class="card c-mint"><span class="tag">MENTA APP #F3FBF8 · Horizontal SVG</span><img class="h-logo" src="my-latin-bowl-logo.svg"></div>
+    <div class="card c-mint"><span class="tag">MENTA APP #F3FBF8 · Vertical SVG</span><img class="v-logo" src="my-latin-bowl-logo-vertical.svg"></div>
+    <div class="card c-peach"><span class="tag">TERRACOTA PLATOS #F0B18A · Vertical SVG</span><img class="v-logo" src="my-latin-bowl-logo-vertical.svg"></div>
+  </div>
+</body>
+</html>

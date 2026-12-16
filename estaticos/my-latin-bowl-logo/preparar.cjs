@@ -60,11 +60,11 @@ function pathFromTextTracked(font, text, size, trackingEm) {
   return merged;
 }
 
-function renderCenteredPath(opentypePath, targetLeftX, targetCenterY, fill, centerX = false) {
+function renderCenteredPath(opentypePath, targetX, targetCenterY, fill) {
   const bb = opentypePath.getBoundingBox();
   const w = bb.x2 - bb.x1;
   const h = bb.y2 - bb.y1;
-  const tx = centerX ? (targetLeftX - w / 2 - bb.x1) : (targetLeftX - bb.x1);
+  const tx = targetX - w / 2 - bb.x1;
   const ty = targetCenterY - h / 2 - bb.y1;
   const d = opentypePath.toPathData(2);
   return {
@@ -78,69 +78,58 @@ function renderCenteredPath(opentypePath, targetLeftX, targetCenterY, fill, cent
   };
 }
 
-// 1. Horizontal lockup (1600 x 520)
+// 1. Horizontal lockup (1360 x 520, symmetrical horizontal margins ~72 px left / ~76 px right)
 {
-  const scriptPath = pacifico.getPath('my latin', 0, 0, 182, { kerning: true, features: { liga: true, calt: true } });
-  const bowlPath = pathFromTextTracked(fredoka, 'BOWL', 152, 0.28);
+  const scriptPath = pacifico.getPath('my latin', 0, 0, 196, { kerning: true, features: { liga: true, calt: true } });
+  const bowlPath = pathFromTextTracked(fredoka, 'BOWL', 158, 0.30);
 
-  const sbb = scriptPath.getBoundingBox();
-  const bbb = bowlPath.getBoundingBox();
-  const sw = sbb.x2 - sbb.x1;
-  const bw = bbb.x2 - bbb.x1;
-  const maxW = Math.max(sw, bw);
-  const wordmarkCenterX = 560 + maxW / 2;
-
-  const rScript = renderCenteredPath(scriptPath, wordmarkCenterX, 178, '#CF4326', true);
-  const rBowl = renderCenteredPath(bowlPath, wordmarkCenterX, 370, '#08807B', true);
+  const rScript = renderCenteredPath(scriptPath, 902, 174, '#CF4326');
+  const rBowl = renderCenteredPath(bowlPath, 902, 386, '#08807B');
 
   const accentW = 148;
-  const accentX = wordmarkCenterX - accentW / 2;
-  const accentY = 272;
+  const accentX = 902 - accentW / 2;
+  const accentY = 290;
 
-  const svgHoriz = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-label="My Latin Bowl — Logotipo completo">
+  const svgHoriz = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 520" role="img" aria-label="My Latin Bowl — Logotipo completo">
   ${defsMatch ? defsMatch[0] : ''}
-  <g transform="translate(36, 16) scale(0.95)">
+  <g transform="translate(22, 14) scale(0.96)">
     ${innerBody}
   </g>
   <g id="wordmark-horizontal">
     ${rScript.el}
-    <rect x="${accentX.toFixed(1)}" y="${accentY}" width="${accentW}" height="10" rx="5" fill="#FFC233"/>
-    <circle cx="${(accentX - 24).toFixed(1)}" cy="${accentY + 5}" r="6" fill="#9BD149"/>
-    <circle cx="${(accentX + accentW + 24).toFixed(1)}" cy="${accentY + 5}" r="6" fill="#9BD149"/>
+    <rect x="${accentX.toFixed(1)}" y="${accentY}" width="${accentW}" height="9" rx="4.5" fill="#FFC233"/>
     ${rBowl.el}
   </g>
 </svg>
 `;
   fs.writeFileSync(path.join(DIR, 'my-latin-bowl-logo.svg'), svgHoriz, 'utf8');
-  console.log(`[Logo H] script=${sw.toFixed(1)}x${rScript.height.toFixed(1)}, bowl=${bw.toFixed(1)}x${rBowl.height.toFixed(1)}, maxX=${Math.max(rScript.x2, rBowl.x2).toFixed(1)}`);
+  console.log(`[Logo H] script=[${rScript.x1.toFixed(1)}..${rScript.x2.toFixed(1)}], bowl=[${rBowl.x1.toFixed(1)}..${rBowl.x2.toFixed(1)}]`);
 }
 
 // 2. Vertical / Stacked lockup (1080 x 1080)
 {
-  const scriptPath = pacifico.getPath('my latin', 0, 0, 178, { kerning: true, features: { liga: true, calt: true } });
-  const bowlPath = pathFromTextTracked(fredoka, 'BOWL', 150, 0.28);
+  const scriptPath = pacifico.getPath('my latin', 0, 0, 188, { kerning: true, features: { liga: true, calt: true } });
+  const bowlPath = pathFromTextTracked(fredoka, 'BOWL', 154, 0.30);
 
-  const rScript = renderCenteredPath(scriptPath, 540, 708, '#CF4326', true);
-  const rBowl = renderCenteredPath(bowlPath, 540, 910, '#08807B', true);
+  const rScript = renderCenteredPath(scriptPath, 540, 692, '#CF4326');
+  const rBowl = renderCenteredPath(bowlPath, 540, 932, '#08807B');
 
-  const accentW = 160;
+  const accentW = 152;
   const accentX = 540 - accentW / 2;
-  const accentY = 805;
+  const accentY = 824;
 
   const svgVert = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="My Latin Bowl — Logotipo completo vertical">
   ${defsMatch ? defsMatch[0] : ''}
-  <g transform="translate(243.04, 18) scale(1.16)">
+  <g transform="translate(243.04, 14) scale(1.16)">
     ${innerBody}
   </g>
   <g id="wordmark-vertical">
     ${rScript.el}
-    <rect x="${accentX.toFixed(1)}" y="${accentY}" width="${accentW}" height="11" rx="5.5" fill="#FFC233"/>
-    <circle cx="${(accentX - 26).toFixed(1)}" cy="${accentY + 5.5}" r="6.5" fill="#9BD149"/>
-    <circle cx="${(accentX + accentW + 26).toFixed(1)}" cy="${accentY + 5.5}" r="6.5" fill="#9BD149"/>
+    <rect x="${accentX.toFixed(1)}" y="${accentY}" width="${accentW}" height="10" rx="5" fill="#FFC233"/>
     ${rBowl.el}
   </g>
 </svg>
 `;
   fs.writeFileSync(path.join(DIR, 'my-latin-bowl-logo-vertical.svg'), svgVert, 'utf8');
-  console.log(`[Logo V] scriptBox=[${rScript.x1.toFixed(1)}..${rScript.x2.toFixed(1)}], bowlBox=[${rBowl.x1.toFixed(1)}..${rBowl.x2.toFixed(1)}]`);
+  console.log(`[Logo V] script=[${rScript.x1.toFixed(1)}..${rScript.x2.toFixed(1)}] y2=${rScript.y2.toFixed(1)}, bowl=[${rBowl.x1.toFixed(1)}..${rBowl.x2.toFixed(1)}]`);
 }

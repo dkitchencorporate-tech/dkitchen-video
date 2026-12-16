@@ -5,10 +5,6 @@ const path = require('path');
 const DIR = __dirname;
 const OT_DIR = '/tmp/ot-mlb';
 
-function fetchFile(url, dest) {
-  execFileSync('curl.exe', ['-fsSL', url, '-o', dest], { stdio: 'inherit' });
-}
-
 if (!fs.existsSync(path.join(OT_DIR, 'node_modules', 'opentype.js'))) {
   fs.mkdirSync(OT_DIR, { recursive: true });
   execFileSync('npm', ['install', '--no-save', '--prefix', OT_DIR, 'opentype.js'], { stdio: 'inherit' });
@@ -20,12 +16,21 @@ const FREDOKA_URL = 'https://fonts.gstatic.com/s/fredoka/v17/X7nP4b87HvSqjb_WIi2
 const pacPath = '/tmp/Pacifico-Regular.ttf';
 const frePath = '/tmp/Fredoka-Bold.ttf';
 
-// Use curl on Linux VM (curl, not curl.exe)
 execFileSync('curl', ['-fsSL', PACIFICO_URL, '-o', pacPath], { stdio: 'inherit' });
 execFileSync('curl', ['-fsSL', FREDOKA_URL, '-o', frePath], { stdio: 'inherit' });
 
-const pacifico = opentype.loadSync(pacPath);
-const fredoka = opentype.loadSync(frePath);
+function parseFont(filePath) {
+  const buf = fs.readFileSync(filePath);
+  const ab = buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
+  const f = opentype.parse(ab);
+  if (!f || typeof f.getPath !== 'function') {
+    throw new Error(`No se pudo parsear fuente: ${filePath}`);
+  }
+  return f;
+}
+
+const pacifico = parseFont(pacPath);
+const fredoka = parseFont(frePath);
 
 const emblemaRaw = fs.readFileSync(path.join(DIR, 'emblema.raw'), 'utf8');
 const defsMatch = emblemaRaw.match(/<defs>[\s\S]*?<\/defs>/);
@@ -44,7 +49,9 @@ function pathFromTextTracked(font, text, size, trackingEm) {
   for (let i = 0; i < glyphs.length; i++) {
     const g = glyphs[i];
     const gp = g.getPath(x, 0, size);
-    merged.extend(gp);
+    for (const cmd of gp.commands) {
+      merged.commands.push(cmd);
+    }
     x += g.advanceWidth * scale;
     if (i < glyphs.length - 1) {
       x += font.getKerningValue(g, glyphs[i + 1]) * scale + trackingPx;
@@ -86,13 +93,10 @@ function renderCenteredPath(opentypePath, targetLeftX, targetCenterY, fill, cent
   const rScript = renderCenteredPath(scriptPath, wordmarkCenterX, 178, '#CF4326', true);
   const rBowl = renderCenteredPath(bowlPath, wordmarkCenterX, 370, '#08807B', true);
 
-  // Subtle mango pill accent flanking the script & BOWL transition
   const accentW = 148;
   const accentX = wordmarkCenterX - accentW / 2;
   const accentY = 272;
 
-  // Emblem on left: 512x512 inner art spans roughly x 50..465, y 76..438 (center 257.5, 257)
-  // Scale 0.96 -> 491.5 wide, center at (270, 260) => tx = 270 - 257.5*0.96 = 22.8, ty = 260 - 257*0.96 = 13.3
   const svgHoriz = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" role="img" aria-label="My Latin Bowl — Logotipo completo">
   ${defsMatch ? defsMatch[0] : ''}
   <g transform="translate(36, 16) scale(0.95)">
@@ -123,7 +127,6 @@ function renderCenteredPath(opentypePath, targetLeftX, targetCenterY, fill, cent
   const accentX = 540 - accentW / 2;
   const accentY = 805;
 
-  // Emblem scale 1.16: 512*1.16 = 593.92 -> center X = 540 => tx = 540 - 256*1.16 = 243.04, ty = 22
   const svgVert = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-label="My Latin Bowl — Logotipo completo vertical">
   ${defsMatch ? defsMatch[0] : ''}
   <g transform="translate(243.04, 18) scale(1.16)">

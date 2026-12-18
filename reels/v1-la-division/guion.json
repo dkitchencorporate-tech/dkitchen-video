@@ -3,7 +3,7 @@
   "titulo": "DKitchen · No es un sueño, es una división (Programa 10)",
   "duracion": 30,
   "fps": 30,
-  "carve_fuerza": 0.4,
+  "carve_fuerza": 0.35,
   "voz": {
     "voice_id": "dlGxemPxFMTY7iXagmOj",
     "nombre": "Fernando Martínez",

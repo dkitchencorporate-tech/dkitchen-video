@@ -1,0 +1,35 @@
+{
+  "pieza": "v4-por-capas",
+  "titulo": "DKitchen · Si tuviera una hamburguesería: el sistema por capas (3D)",
+  "duracion": 44,
+  "fps": 30,
+  "carve_fuerza": 0.2,
+  "voz": {
+    "voice_id": "dlGxemPxFMTY7iXagmOj",
+    "nombre": "Fernando Martínez",
+    "modelo": "eleven_v3",
+    "ajustes": { "stability": 0.5, "similarity_boost": 0.85, "use_speaker_boost": true, "speed": 1.0 }
+  },
+  "tramos_voz": [
+    { "id": "v1", "inicio": 0.4, "fin_max": 5.4, "texto": "[serious] Las hamburgueserías que más facturan... no venden hamburguesas." },
+    { "id": "v2", "inicio": 5.6, "fin_max": 10.0, "texto": "[whispering] Venden un sistema. [serious] Y se monta por capas." },
+    { "id": "v3", "inicio": 10.2, "fin_max": 16.0, "texto": "[confident] Capa uno, la carne: tu propia app. Cada pedido entra entero en tu caja." },
+    { "id": "v4", "inicio": 16.2, "fin_max": 22.8, "texto": "[confident] Capa dos, el queso: tus clientes. Su nombre, su último pedido... y un aviso en su móvil el jueves por la noche." },
+    { "id": "v5", "inicio": 23.0, "fin_max": 27.6, "texto": "[confident] Capa tres: tus promos. Cuando tú quieras, a tu propia lista." },
+    { "id": "v6", "inicio": 27.8, "fin_max": 32.6, "texto": "[serious] Y arriba, tu marca. En su pantalla... no en una lista con cuarenta más." },
+    { "id": "v7", "inicio": 32.8, "fin_max": 38.0, "texto": "[serious] Si yo tuviera una hamburguesería, montaría esto antes que comprar otra plancha." },
+    { "id": "v8", "inicio": 38.2, "fin_max": 43.6, "texto": "[confident] Este mes elegimos diez cocinas. Comenta APP." }
+  ],
+  "musica": {
+    "api": true,
+    "origen": "ElevenLabs Music (API)",
+    "prompt": "Dark premium cinematic score for a high-end burger commercial and business ad, 84 bpm, continuous and present from the first second to the last with no silences. Opens with a deep sub-bass drone, crackling texture and a slow heavy heartbeat kick, mysterious and serious. Around 10 seconds big cinematic drums and a pulsing low synth enter, and each few seconds a new layer is added, building power step by step. Around 32 seconds everything rises into an epic, confident, triumphant finale with wide strings and huge drums. Instrumental only, no vocals, mixed to sit under a male voiceover."
+  },
+  "sfx_api": [
+    { "id": "plancha_chisporroteo", "prompt": "close-up burger patty sizzling hard on a hot grill, crisp and appetizing", "segundos": 2.5 },
+    { "id": "capa_cae", "prompt": "heavy soft food layer landing on a burger with a deep cinematic thump", "segundos": 0.8 },
+    { "id": "luz_barrido", "prompt": "cinematic shimmering light sweep, glossy premium reveal", "segundos": 1.4 },
+    { "id": "brasas", "prompt": "glowing embers crackling softly in the dark, low fire ambience", "segundos": 3.0 }
+  ],
+  "qc": { "lufs": -14, "tolerancia_lufs": 1, "true_peak_max": -1, "lra_max": 11, "congelado_max_s": 0.6, "negro_max_s": 0.1 }
+}

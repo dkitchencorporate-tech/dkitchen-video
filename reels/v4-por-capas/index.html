@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>DKitchen · V4 Por capas</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.181.2/build/three.module.js" } }</script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;800&display=block" />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #0B0807; }
+      #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0B0807; font-family: 'Inter', sans-serif; color: #F6EFE6; }
+      #fondo { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 38% at 50% 40%, #3A1A0C 0%, #160C08 55%, #0B0807 100%); }
+      #halo { position: absolute; left: 140px; top: 360px; width: 800px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(255,122,26,0.30), rgba(255,61,0,0.08) 45%, transparent 70%); }
+      #suelo { position: absolute; left: 190px; top: 1010px; width: 700px; height: 90px; border-radius: 50%; background: radial-gradient(ellipse, rgba(255,140,40,0.35), transparent 70%); filter: blur(6px); }
+      .bra { position: absolute; top: 0; border-radius: 50%; background: #FFB347; box-shadow: 0 0 12px 3px rgba(255,122,26,0.8); }
+      #lienzo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #grano { position: absolute; inset: 0; opacity: 0.08; background-image: repeating-radial-gradient(circle at 17% 32%, #fff 0 1px, transparent 1px 3px); mix-blend-mode: overlay; pointer-events: none; }
+      #vin { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 70% at 50% 45%, transparent 55%, rgba(0,0,0,0.75)); pointer-events: none; }
+      .rot { position: absolute; left: 80px; top: 290px; visibility: hidden; opacity: 0; }
+      .rot .n { font-family: 'Anton', sans-serif; font-size: 150px; line-height: 0.9; color: #FF7A1A; text-shadow: 0 0 40px rgba(255,122,26,0.55); }
+      .rot .k { font-family: 'Anton', sans-serif; font-size: 48px; letter-spacing: 0.08em; color: #F6EFE6; margin-top: 6px; }
+      #gancho { position: absolute; left: 80px; width: 920px; top: 300px; text-align: center; font-family: 'Anton', sans-serif; font-size: 120px; line-height: 0.95; color: #F6EFE6; visibility: hidden; opacity: 0; }
+      #gancho span { color: #FF7A1A; display: block; }
+      #sistema { position: absolute; left: 80px; width: 920px; top: 320px; text-align: center; font-family: 'Anton', sans-serif; font-size: 96px; color: #FF7A1A; text-shadow: 0 0 40px rgba(255,122,26,0.5); visibility: hidden; opacity: 0; }
+      .tar { position: absolute; left: 150px; width: 780px; top: 1060px; padding: 26px 30px; border-radius: 28px; background: rgba(24,15,11,0.82); border: 1.5px solid rgba(255,122,26,0.45); box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 40px rgba(255,122,26,0.12); backdrop-filter: blur(8px); visibility: hidden; opacity: 0; }
+      .tar h4 { font-size: 26px; font-weight: 800; letter-spacing: 0.12em; color: #FF9A4D; margin-bottom: 14px; }
+      #t1 { display: flex; gap: 26px; align-items: center; }
+      #t1 .mini { width: 120px; height: 150px; border-radius: 16px; overflow: hidden; border: 4px solid #2A2420; flex: none; }
+      #t1 .mini img { width: 100%; display: block; }
+      #importe { font-size: 64px; font-weight: 800; color: #F6EFE6; }
+      #entero { display: inline-block; margin-top: 8px; padding: 8px 18px; border-radius: 30px; background: #FF7A1A; color: #0B0807; font-weight: 800; font-size: 26px; }
+      #t2 .cli { display: flex; gap: 18px; align-items: center; font-size: 34px; font-weight: 700; }
+      #t2 .cli i { width: 64px; height: 64px; border-radius: 50%; background: #D9A07A; display: block; }
+      #t2 .cli small { display: block; font-size: 26px; font-weight: 500; color: rgba(246,239,230,0.7); }
+      #aviso { margin-top: 20px; padding: 18px 22px; border-radius: 20px; background: #F6EFE6; color: #0B0807; font-size: 28px; font-weight: 700; line-height: 1.25; }
+      #aviso small { display: block; font-size: 22px; font-weight: 600; color: #8A3A10; margin-bottom: 4px; }
+      #t3 .avs { display: flex; gap: 10px; align-items: center; }
+      .av { display: block; width: 70px; height: 70px; border-radius: 50%; border: 4px solid #180F0B; }
+      #mas38 { padding: 10px 18px; border-radius: 30px; background: #FF7A1A; color: #0B0807; font-weight: 800; font-size: 28px; }
+      #enviado { margin-top: 18px; font-size: 30px; font-weight: 700; color: #7BE08A; }
+      #t4 { background: transparent; border: none; box-shadow: none; padding: 0; top: 1020px; height: 220px; }
+      #t4 .fila { position: absolute; left: 0; width: 780px; height: 22px; display: flex; gap: 10px; align-items: center; font-size: 18px; color: rgba(246,239,230,0.55); }
+      #t4 .fila i { width: 18px; height: 18px; border-radius: 4px; background: rgba(246,239,230,0.3); }
+      #li0 { top: 0px; } #li1 { top: 24px; } #li2 { top: 48px; } #li3 { top: 72px; } #li4 { top: 96px; } #li5 { top: 120px; } #li6 { top: 144px; } #li7 { top: 168px; } #li8 { top: 192px; }
+      #tuya { position: absolute; left: 60px; width: 660px; top: 60px; padding: 22px 0; text-align: center; border-radius: 22px; background: #FF7A1A; color: #0B0807; font-family: 'Anton', sans-serif; font-size: 58px; letter-spacing: 0.04em; box-shadow: 0 0 60px rgba(255,122,26,0.6); visibility: hidden; opacity: 0; }
+      #plancha { position: absolute; left: 80px; width: 920px; top: 300px; text-align: center; font-family: 'Anton', sans-serif; font-size: 86px; line-height: 1; color: #F6EFE6; visibility: hidden; opacity: 0; }
+      #plancha span { color: #FF7A1A; }
+      #diez { position: absolute; left: 80px; width: 920px; top: 290px; text-align: center; font-family: 'Anton', sans-serif; font-size: 80px; color: #F6EFE6; visibility: hidden; opacity: 0; }
+      #slots { position: absolute; left: 190px; width: 700px; top: 1050px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; }
+      .slot { display: block; height: 56px; border-radius: 10px; background: rgba(246,239,230,0.08); border: 2px solid rgba(255,122,26,0.6); }
+      #app { position: absolute; left: 80px; width: 920px; top: 1110px; text-align: center; font-family: 'Anton', sans-serif; font-size: 150px; color: #FF7A1A; text-shadow: 0 0 60px rgba(255,122,26,0.6); visibility: hidden; opacity: 0; }
+      .sb { position: absolute; left: 110px; width: 860px; top: 1290px; text-align: center; font-weight: 800; font-size: 56px; line-height: 1.15; visibility: hidden; opacity: 0; text-shadow: 0 4px 22px rgba(0,0,0,0.95); }
+      .sb b { display: inline-block; margin: 0 0.2em; color: #FF7A1A; font-weight: 800; }
+    </style>
+  </head>
+  <body>
+    <div id="raiz" data-composition-id="v4-por-capas" data-start="0" data-width="1080" data-height="1920" data-duration="37">
+      <div id="fondo"></div>
+      <div id="halo"></div>
+      <div id="suelo"></div>
+      <i class="bra" id="br0" style="left:40px;width:9px;height:9px"></i><i class="bra" id="br1" style="left:569px;width:9px;height:9px"></i><i class="bra" id="br2" style="left:623px;width:4px;height:4px"></i><i class="bra" id="br3" style="left:1017px;width:5px;height:5px"></i><i class="bra" id="br4" style="left:610px;width:8px;height:8px"></i><i class="bra" id="br5" style="left:899px;width:8px;height:8px"></i><i class="bra" id="br6" style="left:877px;width:10px;height:10px"></i><i class="bra" id="br7" style="left:54px;width:6px;height:6px"></i><i class="bra" id="br8" style="left:225px;width:9px;height:9px"></i><i class="bra" id="br9" style="left:692px;width:7px;height:7px"></i><i class="bra" id="br10" style="left:780px;width:9px;height:9px"></i><i class="bra" id="br11" style="left:1018px;width:5px;height:5px"></i><i class="bra" id="br12" style="left:325px;width:9px;height:9px"></i><i class="bra" id="br13" style="left:950px;width:9px;height:9px"></i><i class="bra" id="br14" style="left:540px;width:5px;height:5px"></i><i class="bra" id="br15" style="left:928px;width:5px;height:5px"></i><i class="bra" id="br16" style="left:130px;width:10px;height:10px"></i><i class="bra" id="br17" style="left:851px;width:7px;height:7px"></i><i class="bra" id="br18" style="left:823px;width:9px;height:9px"></i><i class="bra" id="br19" style="left:154px;width:9px;height:9px"></i><i class="bra" id="br20" style="left:216px;width:8px;height:8px"></i><i class="bra" id="br21" style="left:1032px;width:9px;height:9px"></i><i class="bra" id="br22" style="left:471px;width:4px;height:4px"></i><i class="bra" id="br23" style="left:840px;width:10px;height:10px"></i><i class="bra" id="br24" style="left:826px;width:10px;height:10px"></i><i class="bra" id="br25" style="left:659px;width:9px;height:9px"></i><i class="bra" id="br26" style="left:940px;width:4px;height:4px"></i><i class="bra" id="br27" style="left:54px;width:7px;height:7px"></i><i class="bra" id="br28" style="left:1040px;width:8px;height:8px"></i><i class="bra" id="br29" style="left:1017px;width:10px;height:10px"></i><i class="bra" id="br30" style="left:884px;width:8px;height:8px"></i><i class="bra" id="br31" style="left:92px;width:7px;height:7px"></i><i class="bra" id="br32" style="left:542px;width:8px;height:8px"></i><i class="bra" id="br33" style="left:699px;width:9px;height:9px"></i><i class="bra" id="br34" style="left:984px;width:7px;height:7px"></i><i class="bra" id="br35" style="left:624px;width:9px;height:9px"></i>
+      <canvas id="lienzo" width="1080" height="1920"></canvas>
+      <div id="grano"></div>
+      <div id="vin"></div>
+      <div id="gancho">NO VENDEN<span>HAMBURGUESAS</span></div>
+      <div id="sistema">UN SISTEMA</div>
+      <div class="rot" id="c1"><div class="n">01</div><div class="k">LA CARNE · TU APP</div></div>
+      <div class="rot" id="c2"><div class="n">02</div><div class="k">EL QUESO · TUS CLIENTES</div></div>
+      <div class="rot" id="c3"><div class="n">03</div><div class="k">LA SALSA · TUS PROMOS</div></div>
+      <div class="rot" id="c4"><div class="n">04</div><div class="k">EL PAN · TU MARCA</div></div>
+      <div class="tar" id="t1"><div class="mini"><img src="assets/capturas/mlb_home.jpg" alt="" /></div><div><h4>PEDIDO #148 · TU APP</h4><div id="importe">0,00 €</div><div id="entero">ENTERO EN TU CAJA</div></div></div>
+      <div class="tar" id="t2"><h4>TUS CLIENTES</h4><div class="cli"><i></i><div>Laura M.<small>Último pedido: hace 12 días</small></div></div><div id="aviso"><small>JUEVES · 20:30</small>¿Doble con queso esta noche?</div></div>
+      <div class="tar" id="t3"><h4>AVISOS DE PROMOS</h4><div class="avs"><i class="av" id="av0" style="background:#E8B48A"></i><i class="av" id="av1" style="background:#C98A5B"></i><i class="av" id="av2" style="background:#8D5A3B"></i><i class="av" id="av3" style="background:#F0C9A0"></i><i class="av" id="av4" style="background:#6B4430"></i><i class="av" id="av5" style="background:#D9A07A"></i><span id="mas38">+38</span></div><div id="enviado">Enviado a tu propia lista</div></div>
+      <div class="tar" id="t4"><div class="fila" id="li0"><i></i><span>Hamburguesería 1</span></div><div class="fila" id="li1"><i></i><span>Hamburguesería 2</span></div><div class="fila" id="li2"><i></i><span>Hamburguesería 3</span></div><div class="fila" id="li3"><i></i><span>Hamburguesería 4</span></div><div class="fila" id="li4"><i></i><span>Hamburguesería 5</span></div><div class="fila" id="li5"><i></i><span>Hamburguesería 6</span></div><div class="fila" id="li6"><i></i><span>Hamburguesería 7</span></div><div class="fila" id="li7"><i></i><span>Hamburguesería 8</span></div><div class="fila" id="li8"><i></i><span>Hamburguesería 9</span></div><div id="tuya">TU HAMBURGUESERÍA</div></div>
+      <div id="plancha">ANTES QUE<br/><span>OTRA PLANCHA</span></div>
+      <div id="diez">ESTE MES: 10 COCINAS</div>
+      <div id="slots"><i class="slot" id="sl0"></i><i class="slot" id="sl1"></i><i class="slot" id="sl2"></i><i class="slot" id="sl3"></i><i class="slot" id="sl4"></i><i class="slot" id="sl5"></i><i class="slot" id="sl6"></i><i class="slot" id="sl7"></i><i class="slot" id="sl8"></i><i class="slot" id="sl9"></i></div>
+      <div id="app">COMENTA APP</div>
+      <div class="sb" id="sb0">Las hamburgueserías que <b>más facturan...</b></div>
+      <div class="sb" id="sb1">no venden <b>hamburguesas.</b></div>
+      <div class="sb" id="sb2">Venden <b>un sistema.</b></div>
+      <div class="sb" id="sb3">Y se monta <b>por capas.</b></div>
+      <div class="sb" id="sb4"><b>Capa uno,</b> la carne:</div>
+      <div class="sb" id="sb5">tu <b>propia app.</b></div>
+      <div class="sb" id="sb6">Cada pedido entra <b>entero en tu caja.</b></div>
+      <div class="sb" id="sb7"><b>Capa dos,</b> el queso:</div>
+      <div class="sb" id="sb8">tus clientes. Su nombre, <b>su último pedido...</b></div>
+      <div class="sb" id="sb9">y un aviso en su móvil <b>el jueves por la noche.</b></div>
+      <div class="sb" id="sb10"><b>Capa tres:</b> tus promos.</div>
+      <div class="sb" id="sb11">Cuando tú quieras, <b>a tu propia lista.</b></div>
+      <div class="sb" id="sb12">Y arriba, <b>tu marca.</b></div>
+      <div class="sb" id="sb13">En su pantalla...</div>
+      <div class="sb" id="sb14">no en una lista <b>con cuarenta más.</b></div>
+      <div class="sb" id="sb15">Si yo tuviera <b>una hamburguesería,</b></div>
+      <div class="sb" id="sb16">montaría esto antes que <b>comprar otra plancha.</b></div>
+      <div class="sb" id="sb17">Este mes elegimos <b>10 cocinas.</b></div>
+      <div class="sb" id="sb18">Comenta <b>APP.</b></div>
+      <audio id="voz-v1" data-audio-group="voz" src="audio/voz-v1.mp3" data-start="0.4" data-duration="3.34" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-v2" data-audio-group="voz" src="audio/voz-v2.mp3" data-start="4.1" data-duration="2.40" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-v3" data-audio-group="voz" src="audio/voz-v3.mp3" data-start="7" data-duration="4.08" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-v4" data-audio-group="voz" src="audio/voz-v4.mp3" data-start="11.5" data-duration="6.40" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-v5" data-audio-group="voz" src="audio/voz-v5.mp3" data-start="18.3" data-duration="3.42" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-v6" data-audio-group="voz" src="audio/voz-v6.mp3" data-start="22.2" data-duration="4.51" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-v7" data-audio-group="voz" src="audio/voz-v7.mp3" data-start="27.4" data-duration="3.76" data-track-index="10" data-volume="1"></audio>
+      <audio id="voz-v8" data-audio-group="voz" src="audio/voz-v8.mp3" data-start="31.8" data-duration="3.41" data-track-index="10" data-volume="1"></audio>
+      <audio id="musica" data-audio-group="musica" src="audio/musica.mp3" data-start="0" data-duration="37" data-track-index="11" data-volume="1"></audio>
+      <audio id="sfx-01" data-audio-group="sfx" src="assets/sfx/plancha_chisporroteo.mp3" data-start="0.00" data-duration="2.5" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sfx-02" data-audio-group="sfx" src="assets/sfx/impacto_inicio.mp3" data-start="0.00" data-duration="1.2" data-track-index="13" data-volume="0.6"></audio>
+      <audio id="sfx-03" data-audio-group="sfx" src="assets/sfx/brasas.mp3" data-start="1.50" data-duration="3" data-track-index="14" data-volume="0.25"></audio>
+      <audio id="sfx-04" data-audio-group="sfx" src="assets/sfx/golpe_palabra.mp3" data-start="2.59" data-duration="0.6" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-05" data-audio-group="sfx" src="assets/sfx/whoosh_corte.mp3" data-start="4.30" data-duration="0.7" data-track-index="13" data-volume="0.45"></audio>
+      <audio id="sfx-06" data-audio-group="sfx" src="assets/sfx/latido.mp3" data-start="5.13" data-duration="0.8" data-track-index="14" data-volume="0.4"></audio>
+      <audio id="sfx-07" data-audio-group="sfx" src="assets/sfx/whoosh_corte.mp3" data-start="5.33" data-duration="0.7" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-08" data-audio-group="sfx" src="assets/sfx/capa_cae.mp3" data-start="7.70" data-duration="0.8" data-track-index="13" data-volume="0.55"></audio>
+      <audio id="sfx-09" data-audio-group="sfx" src="assets/sfx/plancha_chisporroteo.mp3" data-start="7.85" data-duration="2.5" data-track-index="14" data-volume="0.2"></audio>
+      <audio id="sfx-10" data-audio-group="sfx" src="assets/sfx/caja_registradora.mp3" data-start="10.40" data-duration="1" data-track-index="12" data-volume="0.35"></audio>
+      <audio id="sfx-11" data-audio-group="sfx" src="assets/sfx/capa_cae.mp3" data-start="12.20" data-duration="0.8" data-track-index="13" data-volume="0.5"></audio>
+      <audio id="sfx-12" data-audio-group="sfx" src="assets/sfx/ping_pedido.mp3" data-start="15.15" data-duration="0.5" data-track-index="14" data-volume="0.35"></audio>
+      <audio id="sfx-13" data-audio-group="sfx" src="assets/sfx/capa_cae.mp3" data-start="19.00" data-duration="0.8" data-track-index="12" data-volume="0.45"></audio>
+      <audio id="sfx-14" data-audio-group="sfx" src="assets/sfx/capa_cae.mp3" data-start="19.30" data-duration="0.8" data-track-index="13" data-volume="0.4"></audio>
+      <audio id="sfx-15" data-audio-group="sfx" src="assets/sfx/tap_movil.mp3" data-start="20.34" data-duration="0.6" data-track-index="14" data-volume="0.3"></audio>
+      <audio id="sfx-16" data-audio-group="sfx" src="assets/sfx/capa_cae.mp3" data-start="22.90" data-duration="0.8" data-track-index="12" data-volume="0.55"></audio>
+      <audio id="sfx-17" data-audio-group="sfx" src="assets/sfx/whoosh_corte.mp3" data-start="24.83" data-duration="0.7" data-track-index="13" data-volume="0.3"></audio>
+      <audio id="sfx-18" data-audio-group="sfx" src="assets/sfx/luz_barrido.mp3" data-start="27.80" data-duration="1.4" data-track-index="14" data-volume="0.45"></audio>
+      <audio id="sfx-19" data-audio-group="sfx" src="assets/sfx/subida_final.mp3" data-start="29.80" data-duration="2" data-track-index="12" data-volume="0.3"></audio>
+      <audio id="sfx-20" data-audio-group="sfx" src="assets/sfx/golpe_palabra.mp3" data-start="32.00" data-duration="0.6" data-track-index="13" data-volume="0.35"></audio>
+      <audio id="sfx-21" data-audio-group="sfx" src="assets/sfx/acorde_final.mp3" data-start="35.26" data-duration="2" data-track-index="14" data-volume="0.7"></audio>
+    </div>
+    <script>
+const tl = gsap.timeline({ paused: true });
+const E = 'expo.out';
+tl.eventCallback('onUpdate', () => { if (window.__pintar) window.__pintar(tl.time()); });
+tl.fromTo('#fondo', { scale: 1.08 }, { scale: 1, duration: 37, ease: 'none' }, 0);
+tl.fromTo('#halo', { opacity: 0.55 }, { opacity: 1, duration: 1.3, ease: 'sine.inOut', yoyo: true, repeat: 28 }, 0);
+tl.fromTo('#br0', { y: 1950, opacity: 0 }, { y: 984, opacity: 0.79, duration: 5.33, ease: 'none', repeat: 13 }, 0.04);
+tl.fromTo('#br1', { y: 1950, opacity: 0 }, { y: 699, opacity: 0.84, duration: 6.91, ease: 'none', repeat: 13 }, 0.56);
+tl.fromTo('#br2', { y: 1950, opacity: 0 }, { y: 901, opacity: 0.99, duration: 5.28, ease: 'none', repeat: 13 }, 1.96);
+tl.fromTo('#br3', { y: 1950, opacity: 0 }, { y: 886, opacity: 0.57, duration: 6.43, ease: 'none', repeat: 13 }, 2.22);
+tl.fromTo('#br4', { y: 1950, opacity: 0 }, { y: 310, opacity: 0.95, duration: 6.35, ease: 'none', repeat: 13 }, 2.94);
+tl.fromTo('#br5', { y: 1950, opacity: 0 }, { y: 430, opacity: 0.70, duration: 3.06, ease: 'none', repeat: 13 }, 0.85);
+tl.fromTo('#br6', { y: 1950, opacity: 0 }, { y: 756, opacity: 0.93, duration: 3.74, ease: 'none', repeat: 13 }, 2.73);
+tl.fromTo('#br7', { y: 1950, opacity: 0 }, { y: 818, opacity: 0.45, duration: 5.61, ease: 'none', repeat: 13 }, 1.50);
+tl.fromTo('#br8', { y: 1950, opacity: 0 }, { y: 985, opacity: 0.89, duration: 5.96, ease: 'none', repeat: 13 }, 2.66);
+tl.fromTo('#br9', { y: 1950, opacity: 0 }, { y: 499, opacity: 0.87, duration: 6.91, ease: 'none', repeat: 13 }, 0.27);
+tl.fromTo('#br10', { y: 1950, opacity: 0 }, { y: 937, opacity: 0.47, duration: 4.14, ease: 'none', repeat: 13 }, 2.43);
+tl.fromTo('#br11', { y: 1950, opacity: 0 }, { y: 650, opacity: 0.51, duration: 6.64, ease: 'none', repeat: 13 }, 2.35);
+tl.fromTo('#br12', { y: 1950, opacity: 0 }, { y: 921, opacity: 1.00, duration: 5.00, ease: 'none', repeat: 13 }, 0.34);
+tl.fromTo('#br13', { y: 1950, opacity: 0 }, { y: 363, opacity: 0.66, duration: 6.55, ease: 'none', repeat: 13 }, 0.53);
+tl.fromTo('#br14', { y: 1950, opacity: 0 }, { y: 868, opacity: 0.88, duration: 3.36, ease: 'none', repeat: 13 }, 2.98);
+tl.fromTo('#br15', { y: 1950, opacity: 0 }, { y: 848, opacity: 0.87, duration: 6.24, ease: 'none', repeat: 13 }, 1.29);
+tl.fromTo('#br16', { y: 1950, opacity: 0 }, { y: 380, opacity: 0.77, duration: 6.13, ease: 'none', repeat: 13 }, 2.40);
+tl.fromTo('#br17', { y: 1950, opacity: 0 }, { y: 423, opacity: 0.94, duration: 3.45, ease: 'none', repeat: 13 }, 2.36);
+tl.fromTo('#br18', { y: 1950, opacity: 0 }, { y: 995, opacity: 0.41, duration: 3.70, ease: 'none', repeat: 13 }, 1.86);
+tl.fromTo('#br19', { y: 1950, opacity: 0 }, { y: 601, opacity: 1.00, duration: 6.97, ease: 'none', repeat: 13 }, 2.70);
+tl.fromTo('#br20', { y: 1950, opacity: 0 }, { y: 860, opacity: 0.99, duration: 4.72, ease: 'none', repeat: 13 }, 0.04);
+tl.fromTo('#br21', { y: 1950, opacity: 0 }, { y: 850, opacity: 0.91, duration: 6.20, ease: 'none', repeat: 13 }, 3.00);
+tl.fromTo('#br22', { y: 1950, opacity: 0 }, { y: 733, opacity: 0.43, duration: 6.14, ease: 'none', repeat: 13 }, 2.93);
+tl.fromTo('#br23', { y: 1950, opacity: 0 }, { y: 930, opacity: 0.70, duration: 5.48, ease: 'none', repeat: 13 }, 2.53);
+tl.fromTo('#br24', { y: 1950, opacity: 0 }, { y: 310, opacity: 0.80, duration: 6.60, ease: 'none', repeat: 13 }, 0.16);
+tl.fromTo('#br25', { y: 1950, opacity: 0 }, { y: 1000, opacity: 0.97, duration: 3.06, ease: 'none', repeat: 13 }, 1.51);
+tl.fromTo('#br26', { y: 1950, opacity: 0 }, { y: 984, opacity: 0.75, duration: 7.00, ease: 'none', repeat: 13 }, 1.98);
+tl.fromTo('#br27', { y: 1950, opacity: 0 }, { y: 891, opacity: 0.67, duration: 6.91, ease: 'none', repeat: 13 }, 2.83);
+tl.fromTo('#br28', { y: 1950, opacity: 0 }, { y: 337, opacity: 0.79, duration: 6.38, ease: 'none', repeat: 13 }, 1.75);
+tl.fromTo('#br29', { y: 1950, opacity: 0 }, { y: 651, opacity: 0.94, duration: 3.21, ease: 'none', repeat: 13 }, 1.37);
+tl.fromTo('#br30', { y: 1950, opacity: 0 }, { y: 761, opacity: 0.74, duration: 5.01, ease: 'none', repeat: 13 }, 1.97);
+tl.fromTo('#br31', { y: 1950, opacity: 0 }, { y: 961, opacity: 0.85, duration: 5.64, ease: 'none', repeat: 13 }, 2.68);
+tl.fromTo('#br32', { y: 1950, opacity: 0 }, { y: 709, opacity: 0.93, duration: 6.78, ease: 'none', repeat: 13 }, 1.72);
+tl.fromTo('#br33', { y: 1950, opacity: 0 }, { y: 620, opacity: 0.49, duration: 5.34, ease: 'none', repeat: 13 }, 2.26);
+tl.fromTo('#br34', { y: 1950, opacity: 0 }, { y: 759, opacity: 0.47, duration: 4.83, ease: 'none', repeat: 13 }, 2.66);
+tl.fromTo('#br35', { y: 1950, opacity: 0 }, { y: 924, opacity: 0.78, duration: 5.62, ease: 'none', repeat: 13 }, 0.45);
+tl.fromTo('#sb0', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 0.40);
+tl.fromTo('#sb0 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 0.58);
+tl.to('#sb0', { autoAlpha: 0, duration: 0.14 }, 2.35);
+tl.fromTo('#sb1', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 2.49);
+tl.fromTo('#sb1 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 2.67);
+tl.to('#sb1', { autoAlpha: 0, duration: 0.14 }, 3.96);
+tl.fromTo('#sb2', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 4.10);
+tl.fromTo('#sb2 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 4.28);
+tl.to('#sb2', { autoAlpha: 0, duration: 0.14 }, 4.99);
+tl.fromTo('#sb3', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 5.13);
+tl.fromTo('#sb3 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 5.31);
+tl.to('#sb3', { autoAlpha: 0, duration: 0.14 }, 6.86);
+tl.fromTo('#sb4', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 7.00);
+tl.fromTo('#sb4 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 7.18);
+tl.to('#sb4', { autoAlpha: 0, duration: 0.14 }, 8.12);
+tl.fromTo('#sb5', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 8.26);
+tl.fromTo('#sb5 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 8.44);
+tl.to('#sb5', { autoAlpha: 0, duration: 0.14 }, 9.06);
+tl.fromTo('#sb6', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 9.20);
+tl.fromTo('#sb6 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 9.38);
+tl.to('#sb6', { autoAlpha: 0, duration: 0.14 }, 11.36);
+tl.fromTo('#sb7', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 11.50);
+tl.fromTo('#sb7 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 11.68);
+tl.to('#sb7', { autoAlpha: 0, duration: 0.14 }, 12.58);
+tl.fromTo('#sb8', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 12.72);
+tl.fromTo('#sb8 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 12.90);
+tl.to('#sb8', { autoAlpha: 0, duration: 0.14 }, 14.71);
+tl.fromTo('#sb9', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 14.85);
+tl.fromTo('#sb9 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 15.03);
+tl.to('#sb9', { autoAlpha: 0, duration: 0.14 }, 18.16);
+tl.fromTo('#sb10', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 18.30);
+tl.fromTo('#sb10 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 18.48);
+tl.to('#sb10', { autoAlpha: 0, duration: 0.14 }, 19.40);
+tl.fromTo('#sb11', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 19.54);
+tl.fromTo('#sb11 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 19.72);
+tl.to('#sb11', { autoAlpha: 0, duration: 0.14 }, 22.06);
+tl.fromTo('#sb12', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 22.20);
+tl.fromTo('#sb12 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 22.38);
+tl.to('#sb12', { autoAlpha: 0, duration: 0.14 }, 23.45);
+tl.fromTo('#sb13', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 23.59);
+tl.fromTo('#sb13 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 23.77);
+tl.to('#sb13', { autoAlpha: 0, duration: 0.14 }, 24.49);
+tl.fromTo('#sb14', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 24.63);
+tl.fromTo('#sb14 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 24.81);
+tl.to('#sb14', { autoAlpha: 0, duration: 0.14 }, 27.26);
+tl.fromTo('#sb15', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 27.40);
+tl.fromTo('#sb15 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 27.58);
+tl.to('#sb15', { autoAlpha: 0, duration: 0.14 }, 29.01);
+tl.fromTo('#sb16', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 29.15);
+tl.fromTo('#sb16 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 29.33);
+tl.to('#sb16', { autoAlpha: 0, duration: 0.14 }, 31.66);
+tl.fromTo('#sb17', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 31.80);
+tl.fromTo('#sb17 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 31.98);
+tl.to('#sb17', { autoAlpha: 0, duration: 0.14 }, 34.10);
+tl.fromTo('#sb18', { autoAlpha: 0, y: 24, filter: 'blur(12px)' }, { autoAlpha: 1, y: 0, filter: 'blur(0px)', duration: 0.28, ease: E }, 34.24);
+tl.fromTo('#sb18 b', { scale: 1 }, { scale: 1.08, duration: 0.4, ease: 'power2.out' }, 34.42);
+tl.to('#sb18', { autoAlpha: 0, duration: 0.14 }, 36.86);
+// Rótulo de capa (número grande a la izquierda)
+tl.fromTo('#c1', { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: E }, 7.15);
+tl.to('#c1', { autoAlpha: 0, x: -40, duration: 0.25 }, 11.25);
+tl.fromTo('#c2', { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: E }, 11.65);
+tl.to('#c2', { autoAlpha: 0, x: -40, duration: 0.25 }, 18.05);
+tl.fromTo('#c3', { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: E }, 18.45);
+tl.to('#c3', { autoAlpha: 0, x: -40, duration: 0.25 }, 21.95);
+tl.fromTo('#c4', { autoAlpha: 0, x: -60 }, { autoAlpha: 1, x: 0, duration: 0.5, ease: E }, 22.35);
+tl.to('#c4', { autoAlpha: 0, x: -40, duration: 0.25 }, 27.15);
+// Gancho
+tl.fromTo('#gancho', { autoAlpha: 0, scale: 1.3, filter: 'blur(16px)' }, { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 0.6, ease: E }, 2.49);
+tl.to('#gancho', { autoAlpha: 0, duration: 0.25 }, 4.00);
+tl.fromTo('#sistema', { autoAlpha: 0, scale: 1.5, filter: 'blur(14px)' }, { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 0.8, ease: E }, 4.20);
+tl.to('#sistema', { autoAlpha: 0, duration: 0.25 }, 6.85);
+// Tarjetas
+tl.fromTo('#t1', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 8.26);
+const caja = { v: 0 };
+tl.fromTo(caja, { v: 0 }, { v: 24.5, duration: 1.4, ease: 'power2.out', onUpdate: () => { document.querySelector('#importe').textContent = caja.v.toFixed(2).replace('.', ',') + ' €'; } }, 9.20);
+tl.fromTo('#entero', { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: 'back.out(2)' }, 10.40);
+tl.to('#t1', { autoAlpha: 0, y: 30, duration: 0.25 }, 11.30);
+tl.fromTo('#t2', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 12.72);
+tl.fromTo('#aviso', { autoAlpha: 0, y: -40, scale: 0.9 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.45, ease: 'back.out(1.8)' }, 15.15);
+tl.to('#t2', { autoAlpha: 0, y: 30, duration: 0.25 }, 18.10);
+tl.fromTo('#t3', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: E }, 18.60);
+tl.fromTo('.av', { autoAlpha: 0, scale: 0.3 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', stagger: 0.12 }, 19.54);
+tl.fromTo('#mas38', { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: 'back.out(2)' }, 20.34);
+tl.fromTo('#enviado', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: E }, 20.74);
+tl.to('#t3', { autoAlpha: 0, y: 30, duration: 0.25 }, 22.00);
+tl.fromTo('#t4', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3 }, 23.59);
+tl.fromTo('#t4 .fila', { autoAlpha: 0, x: 40 }, { autoAlpha: 1, x: 0, duration: 0.25, stagger: 0.06, ease: E }, 23.59);
+tl.to('#t4 .fila', { autoAlpha: 0, y: 120, rotation: (i) => (i % 2 ? 9 : -9), duration: 0.45, stagger: 0.04, ease: 'power2.in' }, 24.83);
+tl.fromTo('#tuya', { autoAlpha: 0, scale: 1.4 }, { autoAlpha: 1, scale: 1, duration: 0.5, ease: E }, 25.23);
+tl.to('#t4', { autoAlpha: 0, duration: 0.25 }, 27.25);
+// Plano héroe y cierre
+tl.fromTo('#plancha', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.6, ease: E }, 29.45);
+tl.to('#plancha', { autoAlpha: 0, duration: 0.25 }, 31.65);
+tl.fromTo('#diez', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: E }, 32.00);
+tl.fromTo('.slot', { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.25, stagger: 0.06, ease: 'back.out(2)' }, 32.30);
+tl.to('#sl0', { backgroundColor: '#FF7A1A', boxShadow: '0 0 30px rgba(255,122,26,0.9)', duration: 0.2 }, 33.20);
+tl.fromTo('#app', { autoAlpha: 0, scale: 2.2, filter: 'blur(20px)' }, { autoAlpha: 1, scale: 1, filter: 'blur(0px)', duration: 0.6, ease: E }, 34.24);
+tl.to('#app', { scale: 1.1, duration: 2.16, ease: 'none' }, 34.84);
+tl.to('#raiz', { opacity: 0, duration: 0.3 }, 36.70);
+window.__timelines["v4-por-capas"] = tl;
+    </script>
+    <script type="module">
+import * as THREE from 'three';
+const K = {"explota":4.3999999999999995,"vacia":5.328571428571428,"carne":7.15,"queso":11.65,"verde":18.45,"tomate":18.75,"pan":22.349999999999998,"heroe":27.4,"cierre":31.8};
+const FIN = 37;
+const cv = document.getElementById('lienzo');
+const ren = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+ren.setSize(1080, 1920, false); ren.setPixelRatio(1);
+ren.outputColorSpace = THREE.SRGBColorSpace; ren.toneMapping = THREE.ACESFilmicToneMapping; ren.toneMappingExposure = 1.15;
+const esc = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(30, 1080 / 1920, 0.1, 100);
+
+// Texturas de ruido deterministas (relieve de carne y pan)
+function ruido(semilla, escala, base) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  const im = x.createImageData(256, 256); let s = semilla;
+  const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+  for (let i = 0; i < 256 * 256; i++) { const v = base + (r() - 0.5) * escala; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+  x.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
+}
+const rCarne = ruido(7, 220, 128), rPan = ruido(13, 60, 128);
+const mat = (o) => new THREE.MeshPhysicalMaterial(o);
+const capas = {};
+function grupo(nombre, malla, y) { const gq = new THREE.Group(); gq.add(malla); gq.userData.y = y; esc.add(gq); capas[nombre] = gq; return gq; }
+
+// Pan de abajo
+const pBase = new THREE.LatheGeometry([new THREE.Vector2(0, 0), new THREE.Vector2(1.45, 0.02), new THREE.Vector2(1.58, 0.18), new THREE.Vector2(1.55, 0.42), new THREE.Vector2(0, 0.45)], 64);
+grupo('base', new THREE.Mesh(pBase, mat({ color: 0xC98443, roughness: 0.7, bumpMap: rPan, bumpScale: 0.6, sheen: 0.4, sheenColor: 0xffd9a0 })), 0);
+// Carne
+const carne = new THREE.Mesh(new THREE.CylinderGeometry(1.68, 1.64, 0.46, 72, 1), mat({ color: 0x3A1F14, roughness: 0.85, bumpMap: rCarne, bumpScale: 2.2 }));
+carne.position.y = 0.23; grupo('carne', carne, 0.45);
+// Queso (lámina en diagonal que cae)
+const queso = new THREE.Mesh(new THREE.BoxGeometry(3.15, 0.07, 3.15, 8, 1, 8), mat({ color: 0xF4B21E, roughness: 0.32, clearcoat: 0.5, clearcoatRoughness: 0.3, sheen: 0.3 }));
+queso.rotation.y = Math.PI / 4; queso.position.y = 0.035;
+{ const p = queso.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); const r = Math.sqrt(x * x + z * z); if (r > 1.55) p.setY(i, p.getY(i) - (r - 1.55) * 0.55); } queso.geometry.computeVertexNormals(); }
+grupo('queso', queso, 0.91);
+// Lechuga ondulada
+const lgeo = new THREE.CylinderGeometry(1.78, 1.78, 0.08, 96, 1);
+{ const p = lgeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i); const a = Math.atan2(z, x); const r = Math.sqrt(x * x + z * z); if (r > 1.2) p.setY(i, p.getY(i) + Math.sin(a * 14) * 0.07); } lgeo.computeVertexNormals(); }
+const lech = new THREE.Mesh(lgeo, mat({ color: 0x4E9A2E, roughness: 0.45, clearcoat: 0.4 })); lech.position.y = 0.04; grupo('verde', lech, 0.98);
+// Tomate
+const tom = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.14, 64), mat({ color: 0xC92A22, roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.15 }));
+tom.position.y = 0.07; grupo('tomate', tom, 1.08);
+// Pan de arriba con sésamo
+const domo = new THREE.Mesh(new THREE.SphereGeometry(1.62, 72, 36, 0, Math.PI * 2, 0, Math.PI / 2), mat({ color: 0xB9692C, roughness: 0.45, bumpMap: rPan, bumpScale: 0.5, clearcoat: 0.35, clearcoatRoughness: 0.4 }));
+domo.scale.set(1, 0.72, 1);
+const gPan = new THREE.Group(); gPan.add(domo);
+const sesG = new THREE.SphereGeometry(0.06, 10, 8), sesM = mat({ color: 0xF3E3B5, roughness: 0.5 });
+let s = 3; const r = () => { s = (s * 16807) % 2147483647; return s / 2147483647; };
+for (let i = 0; i < 46; i++) { const th = r() * Math.PI * 2, ph = 0.18 + r() * 1.05; const m = new THREE.Mesh(sesG, sesM); m.position.set(Math.sin(ph) * Math.cos(th) * 1.62, Math.cos(ph) * 1.62 * 0.72, Math.sin(ph) * Math.sin(th) * 1.62); m.scale.set(1, 0.45, 0.62); m.lookAt(0, -2, 0); gPan.add(m); }
+gPan.userData.y = 1.22; esc.add(gPan); capas.pan = gPan;
+
+// Luces de estudio
+esc.add(new THREE.HemisphereLight(0xffe2c0, 0x1a0e08, 0.55));
+const clave = new THREE.SpotLight(0xfff0dc, 420, 40, 0.55, 0.6); clave.position.set(-6, 9, 8); esc.add(clave);
+const borde = new THREE.PointLight(0xff7a1a, 160, 30); borde.position.set(5, 2, -5); esc.add(borde);
+const borde2 = new THREE.PointLight(0xff3d00, 90, 30); borde2.position.set(-5, 0.5, -4); esc.add(borde2);
+const relleno = new THREE.PointLight(0x8fb3ff, 25, 30); relleno.position.set(6, 3, 8); esc.add(relleno);
+const barrido = new THREE.PointLight(0xffffff, 0, 12); esc.add(barrido);
+
+const cl = (x) => Math.min(1, Math.max(0, x));
+const pr = (t, a, d) => cl((t - a) / d);
+const eOut = (x) => 1 - Math.pow(1 - x, 3), eIO = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eBack = (x) => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const orden = ['base', 'carne', 'queso', 'verde', 'tomate', 'pan'];
+const llega = { carne: K.carne, queso: K.queso, verde: K.verde, tomate: K.tomate, pan: K.pan };
+
+function pintar(t) {
+  // Explosión (todas las capas se separan) y vaciado (salen todas menos la base)
+  const ex = eIO(pr(t, K.explota, 0.9));
+  const va = eIO(pr(t, K.vacia, 0.6));
+  orden.forEach((n, i) => {
+    const gq = capas[n]; let y = gq.userData.y + i * 0.85 * ex; let vis = 1;
+    if (n !== 'base') {
+      if (t >= K.vacia && t < llega[n]) { y = gq.userData.y + i * 0.85 + va * 14; if (va >= 1) vis = 0; }
+      if (t >= llega[n]) { const k = eBack(pr(t, llega[n], 0.75)); y = gq.userData.y + (1 - k) * 9; }
+    }
+    gq.visible = vis > 0; gq.position.y = y;
+    const ul = llega[n] ? pr(t, llega[n] + 0.6, 0.9) : 1;
+    gq.traverse((o) => { if (o.material && o.material.emissive) { const brillo = llega[n] && t > llega[n] + 0.5 ? Math.sin(Math.PI * ul) * 0.35 : 0; o.material.emissive.setRGB(brillo, brillo * 0.55, 0); } });
+  });
+  // Giro continuo y plano de cámara
+  const giro = t * 0.42 + (1 - eOut(pr(t, 0, 1.6))) * -2.4 + eIO(pr(t, K.heroe, 37.00 - K.heroe)) * 1.2;
+  orden.forEach((n) => { capas[n].rotation.y = giro; capas[n].rotation.x = Math.sin(t * 0.6) * 0.05; });
+  const intro = eOut(pr(t, 0, 1.6));
+  const heroe = eIO(pr(t, K.heroe, 1.2)), cierre = eIO(pr(t, K.cierre, 1.0));
+  const dist = 9 + intro * 11 - heroe * 3.2 + cierre * 4.5 + ex * (1 - va) * 4 ;
+  const alto = 3.4 + intro * 0.6 - heroe * 1.6 + cierre * 0.8;
+  const mira = 1.3 - 2.0 * (1 - cierre * 0.6) + (1 - intro) * 1.4 + ex * (1 - va) * 2.0 - heroe * 0.4;
+  cam.position.set(Math.sin(t * 0.21) * 0.6, alto, dist); cam.lookAt(0, mira, 0);
+  // Barrido de luz en el plano héroe
+  const b = pr(t, K.heroe + 0.4, 1.6); barrido.intensity = Math.sin(Math.PI * b) * 120; barrido.position.set(-4 + b * 8, 2.6, 3.2);
+  ren.render(esc, cam);
+}
+window.__pintar = pintar;
+window.addEventListener('hf-seek', (e) => pintar(e.detail.time));
+pintar(window.__hfThreeTime || 0);
+
+    </script>
+  </body>
+</html>

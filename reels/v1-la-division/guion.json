@@ -3,7 +3,7 @@
   "titulo": "DKitchen · No es un sueño, es una división (Programa 10)",
   "duracion": 30,
   "fps": 30,
-  "carve_fuerza": 0.7,
+  "carve_fuerza": 0.4,
   "voz": {
     "voice_id": "dlGxemPxFMTY7iXagmOj",
     "nombre": "Fernando Martínez",
@@ -13,7 +13,8 @@
       "similarity_boost": 0.85,
       "use_speaker_boost": true,
       "speed": 1.04
-    }
+    },
+    "reutilizar": true
   },
   "tramos_voz": [
     {
@@ -56,7 +57,7 @@
   "musica": {
     "api": true,
     "origen": "ElevenLabs Music (API)",
-    "prompt": "Dark cinematic minimal electronic score, 88 bpm, deep sub-bass pulse and soft ticking clock in the opening, tension builds with rising synth arpeggio and warm analog pads, a short full stop at 18 seconds, then confident uplifting drums and bright strings swell to a triumphant but restrained ending. Instrumental only, no vocals, modern motivational documentary style."
+    "prompt": "Emotional and intriguing cinematic hybrid trap score for a high-impact social media ad, 90 bpm, continuous and present from the very first second to the last with no silences or breaks. Opens with a ticking clock, deep sub-bass pulse and a dark minimal piano motif that builds suspense. Around 7 seconds hard-hitting drums enter. At 15 seconds a short heartbeat breakdown, then rising strings and big cinematic drums build to an inspiring, triumphant, ambitious finale. Instrumental only, no vocals."
   },
   "sfx_api": [
     {
@@ -87,6 +88,41 @@
     {
       "id": "subida_final",
       "prompt": "cinematic riser swell building to a bright hit",
+      "segundos": 2
+    },
+    {
+      "id": "whoosh_corte",
+      "prompt": "fast cinematic whoosh transition, airy, punchy",
+      "segundos": 0.7
+    },
+    {
+      "id": "monedas_caen",
+      "prompt": "cascade of gold coins falling and clinking on a table, rich, satisfying",
+      "segundos": 1.6
+    },
+    {
+      "id": "caja_registradora",
+      "prompt": "cash register cha-ching with coin drawer, crisp",
+      "segundos": 1
+    },
+    {
+      "id": "golpe_palabra",
+      "prompt": "short punchy cinematic hit with sub thump for text emphasis",
+      "segundos": 0.6
+    },
+    {
+      "id": "pasos_multitud",
+      "prompt": "many footsteps arriving together on concrete, crowd gathering, short",
+      "segundos": 1.5
+    },
+    {
+      "id": "tap_movil",
+      "prompt": "phone screen tap and smooth UI swipe sound",
+      "segundos": 0.6
+    },
+    {
+      "id": "acorde_final",
+      "prompt": "epic cinematic final hit with orchestral swell and sub boom, triumphant",
       "segundos": 2
     }
   ],

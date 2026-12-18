@@ -3,7 +3,7 @@
   "titulo": "DKitchen · Tengo una pizzería (pixel art: la partida)",
   "duracion": 32.5,
   "fps": 30,
-  "carve_fuerza": 0.5,
+  "carve_fuerza": 0.2,
   "voz": {
     "voice_id": "dlGxemPxFMTY7iXagmOj",
     "nombre": "Fernando Martínez",
@@ -63,7 +63,8 @@
   "musica": {
     "api": true,
     "origen": "ElevenLabs Music (API)",
-    "prompt": "Dark cinematic chiptune trap hybrid for a high-impact social media ad, 88 bpm, continuous and present from the first second to the last with no silences or breaks. Opens with a moody 8-bit arpeggio over deep sub-bass and a slow heavy kick, serious and tense like the start of a boss level. Around 12 seconds hard trap drums and a driving retro synth bass enter, building level by level with rising 8-bit melodies. Around 27 seconds a short dramatic pause-like drop with a single low hit, then a powerful triumphant finale mixing epic synths and chiptune leads. Instrumental only, no vocals, mixed to sit under a male voiceover."
+    "prompt": "Dark cinematic chiptune trap hybrid for a high-impact social media ad, 88 bpm, continuous and present from the first second to the last with no silences or breaks. Opens with a moody 8-bit arpeggio over deep sub-bass and a slow heavy kick, serious and tense like the start of a boss level. Around 12 seconds hard trap drums and a driving retro synth bass enter, building level by level with rising 8-bit melodies. Around 27 seconds a short dramatic pause-like drop with a single low hit, then a powerful triumphant finale mixing epic synths and chiptune leads. Instrumental only, no vocals, mixed to sit under a male voiceover.",
+    "nota": "Música comprimida bajo la voz (sidechain ratio 6) antes del render"
   },
   "sfx_api": [
     {

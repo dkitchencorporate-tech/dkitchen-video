@@ -8,16 +8,56 @@
     "voice_id": "dlGxemPxFMTY7iXagmOj",
     "nombre": "Fernando Martínez",
     "modelo": "eleven_v3",
-    "ajustes": { "stability": 0.45, "similarity_boost": 0.85, "use_speaker_boost": true, "speed": 1.06 }
+    "ajustes": {
+      "stability": 0.45,
+      "similarity_boost": 0.85,
+      "use_speaker_boost": true,
+      "speed": 1.06
+    }
   },
   "tramos_voz": [
-    { "id": "v1", "inicio": 0.05, "fin_max": 5.0, "texto": "[whispering] Si mañana me tiraran de un avión sin paracaídas... [serious] y el avión fuera un restaurante..." },
-    { "id": "v2", "inicio": 5.1, "fin_max": 8.4, "texto": "[serious] esto es exactamente lo que haría en los primeros diez segundos." },
-    { "id": "v3", "inicio": 8.6, "fin_max": 13.4, "texto": "[focused] Uno. Mi propia app. Cada pedido entra por mi puerta... no por la de otro." },
-    { "id": "v4", "inicio": 13.6, "fin_max": 18.4, "texto": "[confident] Dos. El cliente es mío. Su nombre, su teléfono, sus puntos. Y vuelve." },
-    { "id": "v5", "inicio": 18.6, "fin_max": 23.6, "texto": "[confident] Tres. La caja es mía. Sin comisión de plataforma por pedido... y mi marketing con mis propios datos." },
-    { "id": "v6", "inicio": 23.8, "fin_max": 30.6, "texto": "[excited] Un cliente que repite cuatro veces al mes vale por cuatro. Cien así... y ya no caes. Planeas." },
-    { "id": "v7", "inicio": 30.8, "fin_max": 35.8, "texto": "[confident] Ese paracaídas existe. Este mes elegimos diez cocinas. Comenta APP." }
+    {
+      "id": "v1",
+      "inicio": 0.05,
+      "fin_max": 5,
+      "texto": "[whispering] Si mañana me tiraran de un avión sin paracaídas... [serious] y el avión fuera un restaurante..."
+    },
+    {
+      "id": "v2",
+      "inicio": 5.1,
+      "fin_max": 8.4,
+      "texto": "[serious] esto es exactamente lo que haría en los primeros diez segundos."
+    },
+    {
+      "id": "v3",
+      "inicio": 8.6,
+      "fin_max": 13.4,
+      "texto": "[focused] Uno. Mi propia app. Cada pedido entra por mi puerta... no por la de otro."
+    },
+    {
+      "id": "v4",
+      "inicio": 13.6,
+      "fin_max": 18.4,
+      "texto": "[confident] Dos. El cliente es mío. Su nombre, su teléfono, sus puntos. Y vuelve."
+    },
+    {
+      "id": "v5",
+      "inicio": 18.6,
+      "fin_max": 24,
+      "texto": "[confident] Tres. La caja es mía. Sin comisión de plataforma por pedido... y mi marketing con mis propios datos."
+    },
+    {
+      "id": "v6",
+      "inicio": 24.2,
+      "fin_max": 30.6,
+      "texto": "[excited] Un cliente que repite cuatro veces al mes vale por cuatro. Cien así... y ya no caes. Planeas."
+    },
+    {
+      "id": "v7",
+      "inicio": 30.8,
+      "fin_max": 35.8,
+      "texto": "[confident] Ese paracaídas existe. Este mes elegimos diez cocinas. Comenta APP."
+    }
   ],
   "musica": {
     "api": true,
@@ -25,20 +65,83 @@
     "prompt": "Tense adrenaline cinematic hybrid score for a high-impact social media ad, 95 bpm, continuous and present from the very first second to the last with no silences or breaks. Opens with rushing wind texture, deep sub-bass and a fast heartbeat pulse, suspenseful and urgent. Around 8 seconds driving percussion and pulsing synth bass enter, building step by step. Around 23 seconds the tension releases into soaring uplifting strings and big cinematic drums, a feeling of flying, building to a triumphant ambitious finale. Instrumental only, no vocals."
   },
   "sfx_api": [
-    { "id": "impacto_inicio", "prompt": "deep cinematic sub boom impact, short, dark", "segundos": 1.2 },
-    { "id": "avion_paso", "prompt": "jet airplane flyby passing overhead at high altitude, cinematic", "segundos": 2.5 },
-    { "id": "viento_caida", "prompt": "intense rushing wind of freefall skydiving, roaring air", "segundos": 3.0 },
-    { "id": "reloj_tic", "prompt": "loud clock ticking fast, tense countdown, five ticks", "segundos": 2.0 },
-    { "id": "whoosh_corte", "prompt": "fast cinematic whoosh transition, airy, punchy", "segundos": 0.7 },
-    { "id": "golpe_palabra", "prompt": "short punchy cinematic hit with sub thump for text emphasis", "segundos": 0.6 },
-    { "id": "ping_pedido", "prompt": "soft modern mobile notification ping, clean, single", "segundos": 0.5 },
-    { "id": "tap_movil", "prompt": "phone screen tap and smooth UI swipe sound", "segundos": 0.6 },
-    { "id": "caja_registradora", "prompt": "cash register cha-ching with coin drawer, crisp", "segundos": 1.0 },
-    { "id": "monedas_caen", "prompt": "cascade of gold coins falling and clinking on a table, rich, satisfying", "segundos": 1.6 },
-    { "id": "paracaidas_abre", "prompt": "parachute canopy snapping open with a loud fabric whoosh and the wind suddenly calming", "segundos": 1.8 },
-    { "id": "latido", "prompt": "single deep heartbeat thump, cinematic", "segundos": 0.8 },
-    { "id": "subida_final", "prompt": "cinematic riser swell building to a bright hit", "segundos": 2.0 },
-    { "id": "acorde_final", "prompt": "epic cinematic final hit with orchestral swell and sub boom, triumphant", "segundos": 2.0 }
+    {
+      "id": "impacto_inicio",
+      "prompt": "deep cinematic sub boom impact, short, dark",
+      "segundos": 1.2
+    },
+    {
+      "id": "avion_paso",
+      "prompt": "jet airplane flyby passing overhead at high altitude, cinematic",
+      "segundos": 2.5
+    },
+    {
+      "id": "viento_caida",
+      "prompt": "intense rushing wind of freefall skydiving, roaring air",
+      "segundos": 3
+    },
+    {
+      "id": "reloj_tic",
+      "prompt": "loud clock ticking fast, tense countdown, five ticks",
+      "segundos": 2
+    },
+    {
+      "id": "whoosh_corte",
+      "prompt": "fast cinematic whoosh transition, airy, punchy",
+      "segundos": 0.7
+    },
+    {
+      "id": "golpe_palabra",
+      "prompt": "short punchy cinematic hit with sub thump for text emphasis",
+      "segundos": 0.6
+    },
+    {
+      "id": "ping_pedido",
+      "prompt": "soft modern mobile notification ping, clean, single",
+      "segundos": 0.5
+    },
+    {
+      "id": "tap_movil",
+      "prompt": "phone screen tap and smooth UI swipe sound",
+      "segundos": 0.6
+    },
+    {
+      "id": "caja_registradora",
+      "prompt": "cash register cha-ching with coin drawer, crisp",
+      "segundos": 1
+    },
+    {
+      "id": "monedas_caen",
+      "prompt": "cascade of gold coins falling and clinking on a table, rich, satisfying",
+      "segundos": 1.6
+    },
+    {
+      "id": "paracaidas_abre",
+      "prompt": "parachute canopy snapping open with a loud fabric whoosh and the wind suddenly calming",
+      "segundos": 1.8
+    },
+    {
+      "id": "latido",
+      "prompt": "single deep heartbeat thump, cinematic",
+      "segundos": 0.8
+    },
+    {
+      "id": "subida_final",
+      "prompt": "cinematic riser swell building to a bright hit",
+      "segundos": 2
+    },
+    {
+      "id": "acorde_final",
+      "prompt": "epic cinematic final hit with orchestral swell and sub boom, triumphant",
+      "segundos": 2
+    }
   ],
-  "qc": { "lufs": -14, "tolerancia_lufs": 1, "true_peak_max": -1, "lra_max": 11, "congelado_max_s": 0.6, "negro_max_s": 0.1 }
+  "qc": {
+    "lufs": -14,
+    "tolerancia_lufs": 1,
+    "true_peak_max": -1,
+    "lra_max": 11,
+    "congelado_max_s": 0.6,
+    "negro_max_s": 0.1
+  }
 }

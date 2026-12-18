@@ -1,13 +1,20 @@
-voz v1: 3.36 s (hueco 3.90 s, speed 1.04) CABE
-voz v2: 2.59 s (hueco 5.20 s, speed 1.04) CABE
-voz v3: 7.28 s (hueco 8.80 s, speed 1.04) CABE
-voz v4: 4.08 s (hueco 6.00 s, speed 1.04) CABE
-voz v5: 4.35 s (hueco 5.80 s, speed 1.04) CABE
-voz v6: 3.04 s (hueco 3.80 s, speed 1.04) CABE
-sfx impacto_inicio: 1.20 s
-sfx grieta_rayo: 1.00 s
-sfx bloques_caen: 1.36 s
-sfx ping_pedido: 0.48 s
-sfx latido: 0.80 s
-sfx subida_final: 2.00 s
-musica: 54.05 s (pedido 36 s)
+voz v1: reutilizada 3.36 s
+voz v2: reutilizada 2.59 s
+voz v3: reutilizada 7.28 s
+voz v4: reutilizada 4.08 s
+voz v5: reutilizada 4.35 s
+voz v6: reutilizada 3.04 s
+sfx impacto_inicio: reutilizado
+sfx grieta_rayo: reutilizado
+sfx bloques_caen: reutilizado
+sfx ping_pedido: reutilizado
+sfx latido: reutilizado
+sfx subida_final: reutilizado
+sfx whoosh_corte: 0.68 s
+sfx monedas_caen: 1.60 s
+sfx caja_registradora: 1.00 s
+sfx golpe_palabra: 0.60 s
+sfx pasos_multitud: 1.48 s
+sfx tap_movil: 0.60 s
+sfx acorde_final: 2.00 s
+musica: 31.01 s (pedido 31 s)

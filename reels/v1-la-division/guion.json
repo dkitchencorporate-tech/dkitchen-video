@@ -1,0 +1,35 @@
+{
+  "pieza": "v1-la-division",
+  "titulo": "DKitchen · No es un sueño, es una división (Programa 10)",
+  "duracion": 35,
+  "fps": 30,
+  "carve_fuerza": 0.7,
+  "voz": {
+    "voice_id": "dlGxemPxFMTY7iXagmOj",
+    "nombre": "Fernando Martínez",
+    "modelo": "eleven_v3",
+    "ajustes": { "stability": 0.5, "similarity_boost": 0.85, "use_speaker_boost": true, "speed": 1.04 }
+  },
+  "tramos_voz": [
+    { "id": "v1", "inicio": 0.1, "fin_max": 4.0, "texto": "[serious] Recuperar mil euros al mes no es un sueño. Es una división." },
+    { "id": "v2", "inicio": 4.2, "fin_max": 9.4, "texto": "[focused] Lo ves imposible porque lo miras entero. Pártelo." },
+    { "id": "v3", "inicio": 9.6, "fin_max": 18.4, "texto": "[confident] Cada pedido que entra por tu propia app, y no por una plataforma, te deja unos seis euros más. Ciento setenta pedidos al mes. Eso es todo." },
+    { "id": "v4", "inicio": 18.6, "fin_max": 24.6, "texto": "[warm] Los primeros cuestan. Son los que te enseñan. Después ya no inventas... repites." },
+    { "id": "v5", "inicio": 24.8, "fin_max": 30.6, "texto": "[excited] Tu app, con tu carta, montada en días. Este mes elegimos diez cocinas." },
+    { "id": "v6", "inicio": 30.8, "fin_max": 34.6, "texto": "[confident] Comenta APP... y te decimos si la tuya encaja." }
+  ],
+  "musica": {
+    "api": true,
+    "origen": "ElevenLabs Music (API)",
+    "prompt": "Dark cinematic minimal electronic score, 88 bpm, deep sub-bass pulse and soft ticking clock in the opening, tension builds with rising synth arpeggio and warm analog pads, a short full stop at 18 seconds, then confident uplifting drums and bright strings swell to a triumphant but restrained ending. Instrumental only, no vocals, modern motivational documentary style."
+  },
+  "sfx_api": [
+    { "id": "impacto_inicio", "prompt": "deep cinematic sub boom impact, short, dark", "segundos": 1.2 },
+    { "id": "grieta_rayo", "prompt": "rock cracking with electric zap, sharp crack splitting stone", "segundos": 1.0 },
+    { "id": "bloques_caen", "prompt": "heavy stone blocks tumbling and falling apart, short rumble", "segundos": 1.4 },
+    { "id": "ping_pedido", "prompt": "soft modern mobile notification ping, clean, single", "segundos": 0.5 },
+    { "id": "latido", "prompt": "single deep heartbeat thump, cinematic", "segundos": 0.8 },
+    { "id": "subida_final", "prompt": "cinematic riser swell building to a bright hit", "segundos": 2.0 }
+  ],
+  "qc": { "lufs": -14, "tolerancia_lufs": 1, "true_peak_max": -1, "lra_max": 11, "congelado_max_s": 0.6, "negro_max_s": 0.1 }
+}

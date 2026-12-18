@@ -1,0 +1,13 @@
+voz v1: 3.34 s (hueco 5.00 s, speed 1) CABE
+voz v2: 2.40 s (hueco 4.40 s, speed 1) CABE
+voz v3: 4.08 s (hueco 5.80 s, speed 1) CABE
+voz v4: 6.40 s (hueco 6.60 s, speed 1) CABE
+voz v5: 3.42 s (hueco 4.60 s, speed 1) CABE
+voz v6: 4.51 s (hueco 4.80 s, speed 1) CABE
+voz v7: 3.76 s (hueco 5.20 s, speed 1) CABE
+voz v8: 3.41 s (hueco 5.40 s, speed 1) CABE
+sfx plancha_chisporroteo: 2.48 s
+sfx capa_cae: 0.80 s
+sfx luz_barrido: 1.36 s
+sfx brasas: 3.00 s
+musica: 45.04 s (pedido 45 s)

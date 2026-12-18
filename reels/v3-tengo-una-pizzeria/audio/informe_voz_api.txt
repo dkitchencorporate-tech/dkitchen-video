@@ -1,0 +1,12 @@
+voz v1: 4.04 s (hueco 5.35 s, speed 1) CABE
+voz v2: 5.27 s (hueco 6.00 s, speed 1) CABE
+voz v3: 4.80 s (hueco 5.60 s, speed 1) CABE
+voz v4: 3.68 s (hueco 5.00 s, speed 1) CABE
+voz v5: 3.44 s (hueco 4.60 s, speed 1) CABE
+voz v6: 3.37 s (hueco 5.20 s, speed 1) CABE
+voz v7: 3.32 s (hueco 4.80 s, speed 1) CABE
+sfx moneda_8bit: 0.48 s
+sfx nivel_8bit: 1.48 s
+sfx perder_8bit: 0.68 s
+sfx pixel_aparece: 1.00 s
+musica: 57.03 s (pedido 39 s)

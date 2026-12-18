@@ -1,7 +1,7 @@
 {
   "pieza": "v2-el-paracaidas",
   "titulo": "DKitchen · El paracaídas (si me tiraran de un avión)",
-  "duracion": 36,
+  "duracion": 33.2,
   "fps": 30,
   "carve_fuerza": 0.35,
   "voz": {
@@ -19,49 +19,49 @@
     {
       "id": "v1",
       "inicio": 0.05,
-      "fin_max": 5,
+      "fin_max": 4.53,
       "texto": "[whispering] Si mañana me tiraran de un avión sin paracaídas... [serious] y el avión fuera un restaurante..."
     },
     {
       "id": "v2",
-      "inicio": 5.1,
-      "fin_max": 8.4,
+      "inicio": 4.75,
+      "fin_max": 7.97,
       "texto": "[serious] esto es exactamente lo que haría en los primeros diez segundos."
     },
     {
       "id": "v3",
-      "inicio": 8.6,
-      "fin_max": 13.4,
+      "inicio": 8.1,
+      "fin_max": 12.47,
       "texto": "[focused] Uno. Mi propia app. Cada pedido entra por mi puerta... no por la de otro."
     },
     {
       "id": "v4",
-      "inicio": 13.6,
-      "fin_max": 18.4,
+      "inicio": 12.65,
+      "fin_max": 16.94,
       "texto": "[confident] Dos. El cliente es mío. Su nombre, su teléfono, sus puntos. Y vuelve."
     },
     {
       "id": "v5",
-      "inicio": 18.6,
-      "fin_max": 24,
+      "inicio": 17.1,
+      "fin_max": 21.99,
       "texto": "[confident] Tres. La caja es mía. Sin comisión de plataforma por pedido... y mi marketing con mis propios datos."
     },
     {
       "id": "v6",
-      "inicio": 24.2,
-      "fin_max": 30.6,
+      "inicio": 22.15,
+      "fin_max": 27.45,
       "texto": "[excited] Un cliente que repite cuatro veces al mes vale por cuatro. Cien así... y ya no caes. Planeas."
     },
     {
       "id": "v7",
-      "inicio": 30.8,
-      "fin_max": 35.8,
+      "inicio": 27.6,
+      "fin_max": 32.16,
       "texto": "[confident] Ese paracaídas existe. Este mes elegimos diez cocinas. Comenta APP."
     }
   ],
   "musica": {
     "api": true,
-    "origen": "ElevenLabs Music (API)",
+    "origen": "Música de V1 (ElevenLabs) con intro reeditada: sin créditos de ElevenLabs el 18/12",
     "prompt": "Tense adrenaline cinematic hybrid score for a high-impact social media ad, 95 bpm, continuous and present from the very first second to the last with no silences or breaks. Opens with rushing wind texture, deep sub-bass and a fast heartbeat pulse, suspenseful and urgent. Around 8 seconds driving percussion and pulsing synth bass enter, building step by step. Around 23 seconds the tension releases into soaring uplifting strings and big cinematic drums, a feeling of flying, building to a triumphant ambitious finale. Instrumental only, no vocals."
   },
   "sfx_api": [

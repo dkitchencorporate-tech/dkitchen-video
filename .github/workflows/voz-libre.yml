@@ -1,0 +1,29 @@
+name: Voz libre (prueba Chatterbox)
+on:
+  workflow_dispatch:
+    inputs:
+      textos:
+        description: "Frases separadas por |"
+        required: true
+      exageracion:
+        description: "Emoción 0.25-1.0"
+        default: "0.6"
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Instalar Chatterbox (CPU)
+        run: |
+          pip install --quiet torch torchaudio --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet chatterbox-tts
+      - name: Generar
+        env:
+          TEXTOS: ${{ inputs.textos }}
+          EXA: ${{ inputs.exageracion }}
+        run: python scripts/voz_libre.py
+      - uses: actions/upload-artifact@v4
+        with: { name: voz-libre, path: salida_voz_libre }

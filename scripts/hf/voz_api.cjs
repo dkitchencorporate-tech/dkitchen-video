@@ -15,6 +15,7 @@ const informe = []; let fallos = 0;
   const tr = g.tramos_voz || [];
   for (let i = 0; i < tr.length; i++) {
     const t = tr[i]; const hueco = t.fin_max - t.inicio; const f = path.join(dVoz, `voz-${t.id}.mp3`);
+    if (g.voz.reutilizar && fs.existsSync(f)) { informe.push(`voz ${t.id}: reutilizada ${dur(f).toFixed(2)} s`); continue; }
     let ok = false;
     for (const speed of [g.voz.ajustes.speed || 1.08, 1.12, 1.15]) {
       const body = {
@@ -36,6 +37,7 @@ const informe = []; let fallos = 0;
   }
   const dSfx = path.join(carpeta, 'assets', 'sfx'); fs.mkdirSync(dSfx, { recursive: true });
   for (const s of g.sfx_api || []) {
+    if (fs.existsSync(path.join(dSfx, `${s.id}.mp3`))) { informe.push(`sfx ${s.id}: reutilizado`); continue; }
     const r = await fetch('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128', { method: 'POST', headers: H, body: JSON.stringify({ text: s.prompt, duration_seconds: s.segundos, prompt_influence: 0.6 }) });
     if (!r.ok) { informe.push(`sfx ${s.id}: ERROR ${r.status} ${(await r.text()).slice(0, 160)}`); fallos++; continue; }
     const f = path.join(dSfx, `${s.id}.mp3`); fs.writeFileSync(f, Buffer.from(await r.arrayBuffer()));

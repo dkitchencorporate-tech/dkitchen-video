@@ -1,23 +1,64 @@
 {
   "pieza": "v3-tengo-una-pizzeria",
   "titulo": "DKitchen · Tengo una pizzería (pixel art: la partida)",
-  "duracion": 38,
+  "duracion": 32.5,
   "fps": 30,
   "carve_fuerza": 0.5,
   "voz": {
     "voice_id": "dlGxemPxFMTY7iXagmOj",
     "nombre": "Fernando Martínez",
     "modelo": "eleven_v3",
-    "ajustes": { "stability": 0.5, "similarity_boost": 0.85, "use_speaker_boost": true, "speed": 1.0 }
+    "ajustes": {
+      "stability": 0.5,
+      "similarity_boost": 0.85,
+      "use_speaker_boost": true,
+      "speed": 1
+    },
+    "reutilizar": true
   },
   "tramos_voz": [
-    { "id": "v1", "inicio": 0.05, "fin_max": 5.4, "texto": "[serious] Tengo una pizzería. Y durante años jugué una partida... que no podía ganar." },
-    { "id": "v2", "inicio": 5.6, "fin_max": 11.6, "texto": "[serious] Yo ponía el horno, la masa y las horas. Otro se quedaba el cliente... y un trozo de cada pedido." },
-    { "id": "v3", "inicio": 11.8, "fin_max": 17.4, "texto": "[confident] Hasta que cambié las reglas. Nivel uno: mi propia app. Cada pedido, directo a mi horno." },
-    { "id": "v4", "inicio": 17.6, "fin_max": 22.6, "texto": "[confident] Nivel dos: mis clientes. Su nombre, sus puntos. Y vuelven." },
-    { "id": "v5", "inicio": 22.8, "fin_max": 27.4, "texto": "[confident] Nivel tres: la caja entera. Cada pedido, completo para mí." },
-    { "id": "v6", "inicio": 27.6, "fin_max": 32.8, "texto": "[serious] Puedes seguir jugando con las reglas de otro... o ganar con las tuyas." },
-    { "id": "v7", "inicio": 33.0, "fin_max": 37.8, "texto": "[confident] Este mes elegimos diez pizzerías. Comenta APP." }
+    {
+      "id": "v1",
+      "inicio": 0.05,
+      "fin_max": 4.19,
+      "texto": "[serious] Tengo una pizzería. Y durante años jugué una partida... que no podía ganar."
+    },
+    {
+      "id": "v2",
+      "inicio": 4.45,
+      "fin_max": 9.82,
+      "texto": "[serious] Yo ponía el horno, la masa y las horas. Otro se quedaba el cliente... y un trozo de cada pedido."
+    },
+    {
+      "id": "v3",
+      "inicio": 10.1,
+      "fin_max": 15,
+      "texto": "[confident] Hasta que cambié las reglas. Nivel uno: mi propia app. Cada pedido, directo a mi horno."
+    },
+    {
+      "id": "v4",
+      "inicio": 15.3,
+      "fin_max": 19.08,
+      "texto": "[confident] Nivel dos: mis clientes. Su nombre, sus puntos. Y vuelven."
+    },
+    {
+      "id": "v5",
+      "inicio": 19.4,
+      "fin_max": 22.94,
+      "texto": "[confident] Nivel tres: la caja entera. Cada pedido, completo para mí."
+    },
+    {
+      "id": "v6",
+      "inicio": 23.3,
+      "fin_max": 26.77,
+      "texto": "[serious] Puedes seguir jugando con las reglas de otro... o ganar con las tuyas."
+    },
+    {
+      "id": "v7",
+      "inicio": 27.2,
+      "fin_max": 30.62,
+      "texto": "[confident] Este mes elegimos diez pizzerías. Comenta APP."
+    }
   ],
   "musica": {
     "api": true,
@@ -25,10 +66,33 @@
     "prompt": "Dark cinematic chiptune trap hybrid for a high-impact social media ad, 88 bpm, continuous and present from the first second to the last with no silences or breaks. Opens with a moody 8-bit arpeggio over deep sub-bass and a slow heavy kick, serious and tense like the start of a boss level. Around 12 seconds hard trap drums and a driving retro synth bass enter, building level by level with rising 8-bit melodies. Around 27 seconds a short dramatic pause-like drop with a single low hit, then a powerful triumphant finale mixing epic synths and chiptune leads. Instrumental only, no vocals, mixed to sit under a male voiceover."
   },
   "sfx_api": [
-    { "id": "moneda_8bit", "prompt": "retro 8-bit video game coin pickup sound, bright and short", "segundos": 0.5 },
-    { "id": "nivel_8bit", "prompt": "retro 8-bit video game level up jingle, triumphant, short", "segundos": 1.5 },
-    { "id": "perder_8bit", "prompt": "retro 8-bit video game damage hit, life lost, descending blip", "segundos": 0.7 },
-    { "id": "pixel_aparece", "prompt": "retro 8-bit blocks building up quickly, digital blips rising", "segundos": 1.0 }
+    {
+      "id": "moneda_8bit",
+      "prompt": "retro 8-bit video game coin pickup sound, bright and short",
+      "segundos": 0.5
+    },
+    {
+      "id": "nivel_8bit",
+      "prompt": "retro 8-bit video game level up jingle, triumphant, short",
+      "segundos": 1.5
+    },
+    {
+      "id": "perder_8bit",
+      "prompt": "retro 8-bit video game damage hit, life lost, descending blip",
+      "segundos": 0.7
+    },
+    {
+      "id": "pixel_aparece",
+      "prompt": "retro 8-bit blocks building up quickly, digital blips rising",
+      "segundos": 1
+    }
   ],
-  "qc": { "lufs": -14, "tolerancia_lufs": 1, "true_peak_max": -1, "lra_max": 11, "congelado_max_s": 0.6, "negro_max_s": 0.1 }
+  "qc": {
+    "lufs": -14,
+    "tolerancia_lufs": 1,
+    "true_peak_max": -1,
+    "lra_max": 11,
+    "congelado_max_s": 0.6,
+    "negro_max_s": 0.1
+  }
 }
